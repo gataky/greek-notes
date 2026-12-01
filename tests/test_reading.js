@@ -28,6 +28,20 @@ check("split: Latin and numbers aren't words", words("Το iPhone 15 κοστί�
 check("split: the pieces give back the text", R.split("Α, β.\n\nγ!").map(p => p.map(x => x.text).join("")), ["Α, β.", "γ!"]);
 check("split: an empty text", R.split("  \n "), []);
 
+// ---------- The list for the sheet ----------
+
+check("sheet: rows for columns C–H, examples and notes empty", R.sheetRows([
+  { word: "σπίτι", english: "house, home", pos: "noun", attributes: "neuter" },
+  { word: "αργά", english: "slowly\tlate\n", pos: "adverb", attributes: "" },
+]), "house, home\tσπίτι\t\t\tnoun\tneuter\nslowly late\tαργά\t\t\tadverb\t");
+check("sheet: parts of speech", ["adj", "participle", "adv", "prep_phrase", "name", "verb"].map(R.sheetPos),
+  ["adjective", "adjective", "adverb", "prepositional phrase", "noun", "verb"]);
+check("sheet: meanings lose their explanations and full stops",
+  ["house, home (structure built or serving as an abode of human beings)", "doctor, healer.", "to sleep (to rest) (intransitive).", "slowly", "(of time) late"].map(R.sheetGloss),
+  ["house, home", "doctor, healer", "to sleep", "slowly", "(of time) late"]);
+check("sheet: genders", ["neuter (plural σπίτια)", "masculine or feminine (plural γιατροί)", "masculine or neuter", ""].map(R.nounAttributes),
+  ["neuter", "invariable", "", ""]);
+
 initSqlJs().then(SQL => {
   const gz = fs.readFileSync(path.join(__dirname, "../docs/data/lemma_greek_en.db.gz"));
   const dict = D.open(new SQL.Database(zlib.gunzipSync(gz)));

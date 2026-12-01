@@ -122,6 +122,34 @@ a.w:hover { text-decoration: underline; }
 .read-text .w.unknown { cursor: default; background: none; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
 @media (max-width: 560px) { .read-text { padding: 16px 18px; font-size: 20px; } }
 
+/* The text, with the list for the sheet beside it; under it on narrower screens */
+.read-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .read-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* The list for the vocabulary sheet: words added from their cards, copied as rows for C–H */
+.sheet { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet-head h2 { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sheet-head h2 span { margin-left: 6px; letter-spacing: 0; color: var(--accent); }
+.icon-button { display: flex; padding: 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.icon-button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.icon-button:disabled { color: var(--line); cursor: default; }
+.sheet-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.sheet-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sheet-items li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; padding: 6px 0 6px 12px; }
+.sheet-items li + li { border-top: 1px solid var(--line); }
+.sheet-items li::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 2px; background: var(--pos); }
+.sl-word { font: 400 20px/1.2 var(--display); color: var(--ink); text-decoration: none; }
+.sl-word:hover { color: var(--accent); }
+.sl-meta { color: var(--muted); font-size: 12px; }
+.sl-gloss { grid-column: 1; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-remove { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; padding: 4px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
+.sl-remove:hover { color: var(--ink); background: var(--accent-soft); }
+.sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: 13px; color: var(--muted); }
+.link-button { padding: 0; border: 0; background: none; color: var(--accent); font: 600 13px var(--body); cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+.link-button[hidden] { display: none; }
+
 /* A tapped word's card, under the word (or over it, near the bottom of the window) */
 .word-card { position: absolute; z-index: 5; width: min(400px, 100%); max-height: 420px; overflow-y: auto; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.18); }
 .word-card[hidden] { display: none; }
@@ -169,20 +197,41 @@ footer a { color: inherit; }
 
   <!-- Reading mode (reading.js): a pasted text with every Greek word tappable -->
   <section id="reader" class="view" hidden>
-    <div id="read-edit" class="read-edit">
-      <textarea id="read-input" lang="el" rows="12" spellcheck="false" aria-label="Greek text to read"
-        placeholder="Paste Greek text here: an article, a page of a book, a message…"></textarea>
-      <div class="read-actions">
-        <button type="button" class="button primary" id="read-go">Read</button>
-        <button type="button" class="button" id="read-cancel" hidden>Cancel</button>
+    <div class="read-layout">
+      <div class="read-main">
+        <div id="read-edit" class="read-edit">
+          <textarea id="read-input" lang="el" rows="12" spellcheck="false" aria-label="Greek text to read"
+            placeholder="Paste Greek text here: an article, a page of a book, a message…"></textarea>
+          <div class="read-actions">
+            <button type="button" class="button primary" id="read-go">Read</button>
+            <button type="button" class="button" id="read-cancel" hidden>Cancel</button>
+          </div>
+        </div>
+        <div id="read-view" hidden>
+          <div class="read-bar">
+            <span id="read-count"></span>
+            <button type="button" class="button" id="read-edit-button">Edit text</button>
+          </div>
+          <article id="read-text" class="read-text" lang="el"></article>
+        </div>
       </div>
-    </div>
-    <div id="read-view" hidden>
-      <div class="read-bar">
-        <span id="read-count"></span>
-        <button type="button" class="button" id="read-edit-button">Edit text</button>
-      </div>
-      <article id="read-text" class="read-text" lang="el"></article>
+      <!-- The list for the vocabulary sheet: words added with + on their cards -->
+      <aside class="sheet" aria-labelledby="sheet-title">
+        <div class="sheet-head">
+          <h2 id="sheet-title">For the sheet <span id="sheet-count"></span></h2>
+          <button type="button" class="icon-button" id="sheet-copy" aria-label="Copy the rows for the sheet" title="Copy the rows for the sheet" disabled>
+            <!-- Material Symbols' "content_copy" (Apache 2.0) -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="22" width="22" fill="currentColor" aria-hidden="true"><path d="M9,18q-0.82,0-1.41-0.59T7,16V4Q7,3.17 7.59,2.59T9,2h9q0.82,0 1.41,0.59T20,4V16q0,0.82-0.59,1.41T18,18H9Zm0-2h9V4H9V16ZM5,22q-0.83,0-1.41-0.59T3,20V6H5V20H16v2H5Zm4-6V4V16Z"/></svg>
+          </button>
+        </div>
+        <p class="sheet-hint" id="sheet-hint"></p>
+        <ul class="sheet-items" id="sheet-items"></ul>
+        <div class="sheet-foot">
+          <span id="sheet-status" role="status"></span>
+          <button type="button" class="link-button" id="sheet-clear" hidden>Clear all</button>
+          <button type="button" class="link-button" id="sheet-undo" hidden>Undo</button>
+        </div>
+      </aside>
     </div>
     <div id="word-card" class="word-card" role="dialog" aria-label="Word" hidden></div>
   </section>
@@ -482,12 +531,16 @@ const PIN = '<svg class="off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24
 
 const pinHTML = word => `<button type="button" class="pin" data-pin="${esc(word)}" aria-pressed="${SavedWords.has(word)}" aria-label="Save ${esc(word)}" title="Save for later">${PIN}</button>`;
 
-// What the list shows for a word: its first meaning without its labels, and its colour.
+// An entry's first meaning without its labels: "(transitive) to write" -> "to write".
+function firstGloss(entry) {
+  const sense = entry?.senses.find(s => !s.isReference) || entry?.senses[0];
+  return (sense?.gloss || "").replace(/^(\s*\([^)]*\))+\s*/, "");
+}
+
+// What the list shows for a word: its first meaning and its colour.
 function savedItem(found) {
   const entry = found.entries[0];
-  const sense = entry?.senses.find(s => !s.isReference) || entry?.senses[0];
-  const gloss = (sense?.gloss || "").replace(/^(\s*\([^)]*\))+\s*/, "");
-  return { word: found.word, gloss, pos: POS_COLOURS[entry?.pos] || "other" };
+  return { word: found.word, gloss: firstGloss(entry), pos: POS_COLOURS[entry?.pos] || "other" };
 }
 
 // In an entry and in reading mode's word card.
@@ -503,6 +556,150 @@ document.addEventListener("click", e => {
 addEventListener("saved-words", () => {
   document.querySelectorAll("[data-pin]").forEach(pin => pin.setAttribute("aria-pressed", SavedWords.has(pin.dataset.pin)));
 });
+
+// ---------- The list for the vocabulary sheet (reading mode) ----------
+
+// Words added with + on their cards in reading mode, copied as rows for the words tab's columns
+// C–H (Reading.sheetRows). Oldest first, the order they're pasted in. One item per headword and
+// part of speech, so μικρός can go in as an adjective and as a noun. Each is worked out when it's
+// added, since entry ids change between dictionary builds: { word, english, pos, attributes,
+// colour }, pos in the sheet's words. Per device, in localStorage, and kept after copying.
+const SHEET_KEY = "gdict-sheet";
+let sheetCleared = null;   // what Clear all took, until Undo or the next add
+
+function sheetList() {
+  try {
+    const items = JSON.parse(localStorage.getItem(SHEET_KEY) || "[]");
+    return Array.isArray(items) ? items.filter(i => i && typeof i.word === "string") : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function writeSheet(items) {
+  try {
+    if (items.length) localStorage.setItem(SHEET_KEY, JSON.stringify(items));
+    else localStorage.removeItem(SHEET_KEY);
+  } catch (err) {}
+  drawSheet();
+}
+
+const sameItem = (a, b) => a.word === b.word && a.pos === b.pos;
+
+// A verb's class for the attributes column (a1, b1, c1…): the word list's, else the pattern the
+// engine reads from its ending. Contracted verbs are told apart as the aspect forks do: b1 if
+// the 2nd singular can be -άς (μιλάς), b2 if it's only -είς (μπορείς).
+function verbClass(word) {
+  const listed = sheet.find(v => v.greek === word);
+  if (listed?.class) return listed.class;
+  let c = VerbForms.verbToShow(word, { sheet, forms, formsLoaded, guess: () => dict.principalParts(word) })?.conjugation;
+  try { c = c || GreekVerbs.conjugate({ greek: word }); } catch (err) { return ""; }
+  if (c.pattern !== "b1" && c.pattern !== "b2") return c.pattern || "";
+  const second = (c.indicative.present.continuous[1] || []).map(f => GreekVerbs.strip(f.replace("|", "")));
+  return second.some(f => f.endsWith("ας")) ? "b1" : second.length ? "b2" : c.pattern;
+}
+
+function sheetItem(word, entry) {
+  const colour = POS_COLOURS[entry.pos] || "other";
+  const attributes = colour === "noun" ? Reading.nounAttributes(entry.head)
+    : entry.pos === "verb" ? verbClass(word)
+    : "";
+  return { word, english: Reading.sheetGloss(firstGloss(entry)), pos: Reading.sheetPos(entry.pos), attributes, colour };
+}
+
+// Material Symbols' "add" and "check" (Apache 2.0)
+const ADD = '<svg class="off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor" aria-hidden="true"><path d="M11,13H5V11h6V5h2v6h6v2H13v6H11V13Z"/></svg>'
+  + '<svg class="on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor" aria-hidden="true"><path d="M9.55,18L3.85,12.3l1.43-1.43l4.27,4.27l9.18-9.18l1.43,1.43L9.55,18Z"/></svg>';
+
+// The + on a word's card, for its entry there (the one whose table has the written form).
+function sheetButtonHTML(word, entry) {
+  const on = sheetList().some(i => sameItem(i, { word, pos: Reading.sheetPos(entry.pos) }));
+  return `<button type="button" class="pin" data-sheet-word="${esc(word)}" data-sheet-entry="${esc(entry.id)}" data-sheet-pos="${esc(Reading.sheetPos(entry.pos))}"
+    aria-pressed="${on}" aria-label="Add ${esc(word)} to the list for the sheet" title="Add to the list for the sheet">${ADD}</button>`;
+}
+
+document.addEventListener("click", e => {
+  const button = e.target.closest("[data-sheet-word]");
+  if (!button) return;
+  const word = button.dataset.sheetWord, pos = button.dataset.sheetPos;
+  const items = sheetList();
+  if (items.some(i => sameItem(i, { word, pos }))) return writeSheet(items.filter(i => !sameItem(i, { word, pos })));
+  const entry = dict.lookup(word)?.entries.find(en => String(en.id) === button.dataset.sheetEntry);
+  if (!entry) return;
+  sheetCleared = null;
+  writeSheet([...items, sheetItem(word, entry)]);
+});
+
+function drawSheet() {
+  const items = sheetList();
+  $("sheet-count").textContent = items.length || "";
+  $("sheet-copy").disabled = !items.length;
+  $("sheet-hint").textContent = items.length
+    ? "Copy, then paste into column C of the words tab. Each row fills english, greek, part of speech and attributes, with examples and notes left empty."
+    : "Tap a word, then + on its card to add it here, ready to paste into the vocabulary sheet.";
+  $("sheet-items").innerHTML = items.map((item, i) => {
+    const meta = [item.pos, item.attributes].filter(Boolean).join(" · ");
+    return `<li class="pos-${esc(item.colour || "other")}">
+      <span><a class="sl-word" lang="el" href="${wordHref(item.word)}">${esc(item.word)}</a> <span class="sl-meta">${esc(meta)}</span></span>
+      <span class="sl-gloss" title="${esc(item.english)}">${esc(item.english)}</span>
+      <button type="button" class="sl-remove" data-remove="${i}" aria-label="Remove ${esc(item.word)}" title="Remove">${CLOSE}</button>
+    </li>`;
+  }).join("");
+  $("sheet-clear").hidden = !items.length;
+  $("sheet-undo").hidden = !sheetCleared;
+  if (sheetCleared) $("sheet-status").textContent = "Cleared.";
+  else if ($("sheet-status").textContent === "Cleared.") $("sheet-status").textContent = "";
+  document.querySelectorAll("[data-sheet-word]").forEach(b => b.setAttribute("aria-pressed",
+    items.some(i => sameItem(i, { word: b.dataset.sheetWord, pos: b.dataset.sheetPos }))));
+}
+
+$("sheet-items").addEventListener("click", e => {
+  const remove = e.target.closest("[data-remove]");
+  if (!remove) return;
+  const items = sheetList();
+  items.splice(+remove.dataset.remove, 1);
+  writeSheet(items);
+});
+
+$("sheet-clear").addEventListener("click", () => {
+  sheetCleared = sheetList();
+  writeSheet([]);
+});
+$("sheet-undo").addEventListener("click", () => {
+  const items = sheetCleared;
+  sheetCleared = null;
+  writeSheet(items || []);
+});
+
+let copiedTimer = 0;
+$("sheet-copy").addEventListener("click", async () => {
+  const items = sheetList();
+  if (!items.length) return;
+  const ok = await copyText(Reading.sheetRows(items));
+  sheetCleared = null;
+  $("sheet-undo").hidden = true;
+  $("sheet-status").textContent = ok ? `Copied ${items.length} ${items.length === 1 ? "row" : "rows"}.` : "Couldn't copy.";
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => { $("sheet-status").textContent = ""; }, 3000);
+});
+
+// The clipboard API, else a hidden textarea and the older copy command.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {}
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.cssText = "position: fixed; top: 0; left: 0; opacity: 0;";
+  document.body.append(area);
+  area.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) {}
+  area.remove();
+  return ok;
+}
 
 // The hash is the open headword, or "read" for reading mode, so Back goes from a word's full
 // entry to the text. No headword is spelled "read".
@@ -697,6 +894,9 @@ $("word-card").addEventListener("click", e => {
   // Leaving for a full entry: remember where the text was, for Back.
   if (e.target.closest(".wc-open")) readScroll = viewport().host.scrollY;
 });
+$("sheet-items").addEventListener("click", e => {
+  if (e.target.closest(".sl-word")) readScroll = viewport().host.scrollY;
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape" && activeWord) closeWordCard(); });
 document.addEventListener("click", e => {
   if (activeWord && !e.target.closest(".word-card, #read-text .w")) closeWordCard();
@@ -744,7 +944,7 @@ function wordCardItem({ word, written, particle }) {
     <div class="wc-head">
       <span class="wc-word" lang="el">${art ? `<span class="art">${art}</span> ` : ""}${esc(word)}</span>
       <span class="wc-pos ${posClass(entry.pos)}">${esc(posName(entry.pos))}</span>
-      ${pinHTML(word)}
+      ${pinHTML(word)}${sheetButtonHTML(word, entry)}
     </div>
     ${label ? `<p class="wc-form"><span lang="el">${esc(written)}</span>: ${esc(label)}</p>` : ""}
     <ol class="wc-senses">${senses.map(s => `<li>${glossHTML(s.gloss)}</li>`).join("")}</ol>
@@ -762,7 +962,10 @@ function placeWordCard(span) {
   reader.style.minHeight = "";
   const word = span.getBoundingClientRect(), box = reader.getBoundingClientRect();
   const width = card.offsetWidth, height = card.offsetHeight;
-  const left = Math.max(0, Math.min(word.left - box.left + word.width / 2 - width / 2, box.width - width));
+  // Inside the text's width, so it doesn't cover the list for the sheet beside it.
+  const text = $("read-text").getBoundingClientRect();
+  const min = Math.max(0, text.left - box.left), max = Math.max(min, Math.min(text.right, box.right) - box.left - width);
+  const left = Math.max(min, Math.min(word.left - box.left + word.width / 2 - width / 2, max));
   card.style.left = left + "px";
   const { host, offset, edge } = viewport();
   const below = word.bottom + 6, above = word.top - 6 - height;
@@ -783,6 +986,7 @@ function placeWordCard(span) {
 window.addEventListener("hashchange", showHash);
 
 setMode(location.hash === "#" + READ ? "read" : "lookup");   // while the dictionary opens
+drawSheet();
 start();
 </script>
 </body>

@@ -10,6 +10,9 @@
 //                           { label, entryId }: which form of the headword was written, and the
 //                           entry whose table has it ("" and null for the headword itself)
 //   labelOf(tagSets)        Wiktionary's tags as a label
+//   sheetRows(items)        the list for the vocabulary sheet, as rows to paste into its columns C–H
+//   sheetPos(pos), nounAttributes(head), sheetGloss(gloss)
+//                           a part of speech, a noun's gender and a meaning in the sheet's words
 
 (function (root) {
   "use strict";
@@ -141,7 +144,41 @@
     return unique.length > 3 ? unique.slice(0, 3).join(" · ") + " …" : unique.join(" · ");
   }
 
-  const api = { split, candidates, describe, labelOf, PARTICLES };
+  // ---------- The list for the vocabulary sheet ----------
+
+  // The words the learner adds from a word's card, copied as rows for the words tab's columns
+  // C–H: english, greek, examples, notes, part of speech, attributes. Tab-separated, so a paste
+  // into column C fills the cells across and the rows down. Examples and notes are left empty
+  // for the learner to write. Items are { word, english, pos, attributes }, with pos already in
+  // the sheet's words (sheetPos()).
+
+  // The dictionary's parts of speech in the sheet's words: adjective, adverb, preposition...
+  const SHEET_POS = {
+    adj: "adjective", participle: "adjective", adv: "adverb", prep: "preposition", conj: "conjunction",
+    pron: "pronoun", prep_phrase: "prepositional phrase", name: "noun", num: "numeral",
+    intj: "interjection", det: "determiner",
+  };
+  const sheetPos = pos => SHEET_POS[pos] || String(pos || "").replace(/_/g, " ");
+
+  // A noun's attributes from its headword line: its gender, or invariable for ο/η γιατρός.
+  function nounAttributes(head) {
+    const m = /^((?:masculine|feminine|neuter)(?: or (?:masculine|feminine|neuter))*)\b/.exec(head || "");
+    if (!m) return "";
+    if (!m[1].includes(" or ")) return m[1];
+    return m[1] === "masculine or feminine" ? "invariable" : "";
+  }
+
+  // A meaning trimmed for the english column: without the explanation in brackets after it or a
+  // full stop. "house, home (structure built or serving as an abode…)" -> "house, home".
+  const sheetGloss = gloss => String(gloss || "").replace(/(\s*\([^()]*\))+\s*\.?\s*$/, "").replace(/\.$/, "").trim();
+
+  // A tab or line break inside a cell would split it.
+  const sheetCell = s => String(s ?? "").replace(/\s+/g, " ").trim();
+  const sheetRows = items => items
+    .map(i => [i.english, i.word, "", "", i.pos, i.attributes].map(sheetCell).join("\t"))
+    .join("\n");
+
+  const api = { split, candidates, describe, labelOf, PARTICLES, sheetPos, nounAttributes, sheetGloss, sheetRows };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Reading = api;
 })(this);
