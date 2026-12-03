@@ -54,6 +54,7 @@ extra_javascript:
   - javascripts/drill-frame.js
   - javascripts/app-bar.js
   - javascripts/saved-words.js
+  - javascripts/sheet-list.js
   - javascripts/tables.js
   - javascripts/pwa.js
 

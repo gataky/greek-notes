@@ -82,6 +82,12 @@ body[data-md-color-scheme="slate"] .app-bar__to-light { display: flex !important
 @media (max-width: 380px) {
   .app-bar__back span { display: none; }
 }
+/* Phones, with the dictionary's six buttons: tighter buttons and the back link's arrow only, so
+   the title still fits */
+@media (max-width: 480px) {
+  .app-bar:has(.app-bar__actions > :nth-child(6)) .app-bar__back span { display: none; }
+  .app-bar:has(.app-bar__actions > :nth-child(6)) .app-bar__button { padding: 6px; }
+}
 
 /* ---------- About: the page's description, under the bar ---------- */
 

@@ -8,6 +8,7 @@ const zlib = require("zlib");
 const initSqlJs = require("../docs/vendor/sql.js/sql-wasm.js");
 const D = require("../docs/javascripts/greek-dictionary.js");
 const R = require("../docs/javascripts/reading.js");
+const S = require("../docs/javascripts/sheet-list.js");
 
 let failures = 0, checks = 0;
 const check = (label, got, expected) => {
@@ -30,16 +31,16 @@ check("split: an empty text", R.split("  \n "), []);
 
 // ---------- The list for the sheet ----------
 
-check("sheet: rows for columns C–H, examples and notes empty", R.sheetRows([
+check("sheet: rows for columns C–H, examples and notes empty", S.rows([
   { word: "σπίτι", english: "house, home", pos: "noun", attributes: "neuter" },
   { word: "αργά", english: "slowly\tlate\n", pos: "adverb", attributes: "" },
 ]), "house, home\tσπίτι\t\t\tnoun\tneuter\nslowly late\tαργά\t\t\tadverb\t");
-check("sheet: parts of speech", ["adj", "participle", "adv", "prep_phrase", "name", "verb"].map(R.sheetPos),
+check("sheet: parts of speech", ["adj", "participle", "adv", "prep_phrase", "name", "verb"].map(S.sheetPos),
   ["adjective", "adjective", "adverb", "prepositional phrase", "noun", "verb"]);
 check("sheet: meanings lose their explanations and full stops",
-  ["house, home (structure built or serving as an abode of human beings)", "doctor, healer.", "to sleep (to rest) (intransitive).", "slowly", "(of time) late"].map(R.sheetGloss),
+  ["house, home (structure built or serving as an abode of human beings)", "doctor, healer.", "to sleep (to rest) (intransitive).", "slowly", "(of time) late"].map(S.sheetGloss),
   ["house, home", "doctor, healer", "to sleep", "slowly", "(of time) late"]);
-check("sheet: genders", ["neuter (plural σπίτια)", "masculine or feminine (plural γιατροί)", "masculine or neuter", ""].map(R.nounAttributes),
+check("sheet: genders", ["neuter (plural σπίτια)", "masculine or feminine (plural γιατροί)", "masculine or neuter", ""].map(S.nounAttributes),
   ["neuter", "invariable", "", ""]);
 
 initSqlJs().then(SQL => {

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../stylesheets/aspect-fork.css">
 <script src="../javascripts/greek-font.js"></script>
 <script src="../javascripts/saved-words.js"></script>
+<script src="../javascripts/sheet-list.js"></script>
 <style>
 /* The colours, the part-of-speech and gender ones included, are theme.css's; the fonts are
    verb-grid.css's. */
@@ -65,6 +66,9 @@
 /* One section per part of speech: heading, headword line, senses, then its own tables */
 .entry { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .entry + .entry { border-top: 2px solid var(--line); margin-top: 10px; padding-top: 22px; }
+/* The part of speech, with the + that adds this entry to the list for the sheet */
+.entry-head { display: flex; align-items: center; gap: 4px; margin: 0 0 2px; }
+.entry .entry-head .pos { margin: 0; }
 .entry .pos { font-size: 20px; font-weight: 600; line-height: 1.2; margin: 0 0 2px; padding-left: 10px; border-left: 4px solid var(--pos, var(--accent)); }
 .entry .head { color: var(--muted); font-size: 15px; margin: 0; max-width: 75ch; }
 .head .gender { font-size: 14px; font-weight: 600; padding: 1px 9px; border-radius: 999px; }
@@ -428,7 +432,7 @@ function headHTML(entry) {
   return genders + linkWords(entry.head.slice(m[1].length));
 }
 
-// One section per entry: its part of speech, headword line, senses and etymology, then its own
+// One section per entry: its part of speech (with the + for the list for the sheet), headword line, senses and etymology, then its own
 // tables, so καλός the adjective is followed by the adjective's declension and καλός the noun by
 // the noun's. The conjugation goes with the first verb entry, or after them all when the word
 // list has the verb but the dictionary doesn't call any entry a verb.
@@ -448,7 +452,7 @@ function entryHTML(found) {
       + declensionHTML(nouns.filter(t => t.entry === entry.id))
       + adjectiveHTML(adjectives.filter(t => t.entry === entry.id));
     return `<section class="entry">
-      <h3 class="pos ${posClass(entry.pos)}">${esc(posName(entry.pos))}</h3>
+      <div class="entry-head"><h3 class="pos ${posClass(entry.pos)}">${esc(posName(entry.pos))}</h3>${sheetButtonHTML(found.word, entry)}</div>
       ${entry.head ? `<p class="head">${headHTML(entry)}</p>` : ""}
       <ol class="senses">${senses}</ol>${etymology}${tables}</section>`;
   }).join("");
@@ -557,34 +561,13 @@ addEventListener("saved-words", () => {
   document.querySelectorAll("[data-pin]").forEach(pin => pin.setAttribute("aria-pressed", SavedWords.has(pin.dataset.pin)));
 });
 
-// ---------- The list for the vocabulary sheet (reading mode) ----------
+// ---------- The list for the vocabulary sheet (sheet-list.js) ----------
 
-// Words added with + on their cards in reading mode, copied as rows for the words tab's columns
-// C–H (Reading.sheetRows). Oldest first, the order they're pasted in. One item per headword and
-// part of speech, so μικρός can go in as an adjective and as a noun. Each is worked out when it's
-// added, since entry ids change between dictionary builds: { word, english, pos, attributes,
-// colour }, pos in the sheet's words. Per device, in localStorage, and kept after copying.
-const SHEET_KEY = "gdict-sheet";
-let sheetCleared = null;   // what Clear all took, until Undo or the next add
-
-function sheetList() {
-  try {
-    const items = JSON.parse(localStorage.getItem(SHEET_KEY) || "[]");
-    return Array.isArray(items) ? items.filter(i => i && typeof i.word === "string") : [];
-  } catch (err) {
-    return [];
-  }
-}
-
-function writeSheet(items) {
-  try {
-    if (items.length) localStorage.setItem(SHEET_KEY, JSON.stringify(items));
-    else localStorage.removeItem(SHEET_KEY);
-  } catch (err) {}
-  drawSheet();
-}
-
-const sameItem = (a, b) => a.word === b.word && a.pos === b.pos;
+// Words added with the + next to an entry's part of speech or on reading mode's word cards, one
+// item per headword and part of speech. The bar's button lists them on any tab, and reading mode
+// shows them beside the text too. Each item is worked out here when it's added, since entry ids
+// change between dictionary builds.
+let sheetCleared = null;   // what the reader's Clear all took, until Undo or the next add
 
 // A verb's class for the attributes column (a1, b1, c1…): the word list's, else the pattern the
 // engine reads from its ending. Contracted verbs are told apart as the aspect forks do: b1 if
@@ -601,105 +584,91 @@ function verbClass(word) {
 
 function sheetItem(word, entry) {
   const colour = POS_COLOURS[entry.pos] || "other";
-  const attributes = colour === "noun" ? Reading.nounAttributes(entry.head)
+  const attributes = colour === "noun" ? SheetList.nounAttributes(entry.head)
     : entry.pos === "verb" ? verbClass(word)
     : "";
-  return { word, english: Reading.sheetGloss(firstGloss(entry)), pos: Reading.sheetPos(entry.pos), attributes, colour };
+  return { word, english: SheetList.sheetGloss(firstGloss(entry)), pos: SheetList.sheetPos(entry.pos), attributes, colour };
 }
 
 // Material Symbols' "add" and "check" (Apache 2.0)
 const ADD = '<svg class="off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor" aria-hidden="true"><path d="M11,13H5V11h6V5h2v6h6v2H13v6H11V13Z"/></svg>'
   + '<svg class="on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor" aria-hidden="true"><path d="M9.55,18L3.85,12.3l1.43-1.43l4.27,4.27l9.18-9.18l1.43,1.43L9.55,18Z"/></svg>';
 
-// The + on a word's card, for its entry there (the one whose table has the written form).
+// The + for one entry of a headword: next to its part of speech in the full entry, and on a word's
+// card in reading mode (the entry whose table has the written form).
 function sheetButtonHTML(word, entry) {
-  const on = sheetList().some(i => sameItem(i, { word, pos: Reading.sheetPos(entry.pos) }));
-  return `<button type="button" class="pin" data-sheet-word="${esc(word)}" data-sheet-entry="${esc(entry.id)}" data-sheet-pos="${esc(Reading.sheetPos(entry.pos))}"
-    aria-pressed="${on}" aria-label="Add ${esc(word)} to the list for the sheet" title="Add to the list for the sheet">${ADD}</button>`;
+  const pos = SheetList.sheetPos(entry.pos);
+  return `<button type="button" class="pin" data-sheet-word="${esc(word)}" data-sheet-entry="${esc(entry.id)}" data-sheet-pos="${esc(pos)}"
+    aria-pressed="${SheetList.has(word, pos)}" aria-label="Add ${esc(word)} (${esc(posName(entry.pos))}) to the list for the sheet" title="Add to the list for the sheet">${ADD}</button>`;
 }
 
 document.addEventListener("click", e => {
   const button = e.target.closest("[data-sheet-word]");
   if (!button) return;
   const word = button.dataset.sheetWord, pos = button.dataset.sheetPos;
-  const items = sheetList();
-  if (items.some(i => sameItem(i, { word, pos }))) return writeSheet(items.filter(i => !sameItem(i, { word, pos })));
+  if (SheetList.has(word, pos)) return SheetList.remove(word, pos);
   const entry = dict.lookup(word)?.entries.find(en => String(en.id) === button.dataset.sheetEntry);
   if (!entry) return;
   sheetCleared = null;
-  writeSheet([...items, sheetItem(word, entry)]);
+  SheetList.add(sheetItem(word, entry));
 });
 
+// The list beside reading mode's text, and every + on the page.
 function drawSheet() {
-  const items = sheetList();
+  const items = SheetList.list();
   $("sheet-count").textContent = items.length || "";
   $("sheet-copy").disabled = !items.length;
   $("sheet-hint").textContent = items.length
     ? "Copy, then paste into column C of the words tab. Each row fills english, greek, part of speech and attributes, with examples and notes left empty."
-    : "Tap a word, then + on its card to add it here, ready to paste into the vocabulary sheet.";
-  $("sheet-items").innerHTML = items.map((item, i) => {
+    : "Tap a word, then + on its card to add it here, ready to paste into the vocabulary sheet. The + next to a part of speech in a word's entry adds it too.";
+  $("sheet-items").innerHTML = items.map(item => {
     const meta = [item.pos, item.attributes].filter(Boolean).join(" · ");
     return `<li class="pos-${esc(item.colour || "other")}">
       <span><a class="sl-word" lang="el" href="${wordHref(item.word)}">${esc(item.word)}</a> <span class="sl-meta">${esc(meta)}</span></span>
       <span class="sl-gloss" title="${esc(item.english)}">${esc(item.english)}</span>
-      <button type="button" class="sl-remove" data-remove="${i}" aria-label="Remove ${esc(item.word)}" title="Remove">${CLOSE}</button>
+      <button type="button" class="sl-remove" data-remove="${esc(item.word)}" data-pos="${esc(item.pos)}" aria-label="Remove ${esc(item.word)}" title="Remove">${CLOSE}</button>
     </li>`;
   }).join("");
   $("sheet-clear").hidden = !items.length;
   $("sheet-undo").hidden = !sheetCleared;
   if (sheetCleared) $("sheet-status").textContent = "Cleared.";
   else if ($("sheet-status").textContent === "Cleared.") $("sheet-status").textContent = "";
-  document.querySelectorAll("[data-sheet-word]").forEach(b => b.setAttribute("aria-pressed",
-    items.some(i => sameItem(i, { word: b.dataset.sheetWord, pos: b.dataset.sheetPos }))));
+  document.querySelectorAll("[data-sheet-word]").forEach(b =>
+    b.setAttribute("aria-pressed", items.some(i => i.word === b.dataset.sheetWord && i.pos === b.dataset.sheetPos)));
 }
+
+// Added or removed here, in the bar's dialog or in another tab.
+addEventListener("sheet-list", () => {
+  if (sheetCleared && SheetList.list().length) sheetCleared = null;
+  drawSheet();
+});
 
 $("sheet-items").addEventListener("click", e => {
   const remove = e.target.closest("[data-remove]");
-  if (!remove) return;
-  const items = sheetList();
-  items.splice(+remove.dataset.remove, 1);
-  writeSheet(items);
+  if (remove) SheetList.remove(remove.dataset.remove, remove.dataset.pos);
 });
 
 $("sheet-clear").addEventListener("click", () => {
-  sheetCleared = sheetList();
-  writeSheet([]);
+  sheetCleared = SheetList.list();
+  SheetList.clear();
 });
 $("sheet-undo").addEventListener("click", () => {
   const items = sheetCleared;
   sheetCleared = null;
-  writeSheet(items || []);
+  SheetList.restore(items);
 });
 
 let copiedTimer = 0;
 $("sheet-copy").addEventListener("click", async () => {
-  const items = sheetList();
+  const items = SheetList.list();
   if (!items.length) return;
-  const ok = await copyText(Reading.sheetRows(items));
+  const ok = await SheetList.copy(items);
   sheetCleared = null;
   $("sheet-undo").hidden = true;
   $("sheet-status").textContent = ok ? `Copied ${items.length} ${items.length === 1 ? "row" : "rows"}.` : "Couldn't copy.";
   clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => { $("sheet-status").textContent = ""; }, 3000);
 });
-
-// The clipboard API, else a hidden textarea and the older copy command.
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch (err) {}
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.cssText = "position: fixed; top: 0; left: 0; opacity: 0;";
-  document.body.append(area);
-  area.select();
-  let ok = false;
-  try { ok = document.execCommand("copy"); } catch (err) {}
-  area.remove();
-  return ok;
-}
 
 // The hash is the open headword, or "read" for reading mode, so Back goes from a word's full
 // entry to the text. No headword is spelled "read".

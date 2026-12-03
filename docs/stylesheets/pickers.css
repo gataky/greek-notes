@@ -123,3 +123,12 @@
 .saved__clear[hidden] { display: none; }
 .saved p.saved__empty { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 8px 0; color: var(--muted); }
 .saved__undo { padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; }
+
+/* The dictionary's list for the vocabulary sheet (javascripts/sheet-list.js): the saved words'
+   dialog, with each word's part of speech and attributes beside it, its meaning under it, and a
+   copy button. */
+.sheet-list h2 span { margin-left: 6px; color: var(--accent); letter-spacing: 0; }
+.sheet-list__word { flex-direction: column; align-items: stretch; gap: 0; }
+.sheet-list__meta { color: var(--muted); font-size: 12px; }
+.sheet-list .saved__gloss { display: block; }
+.sheet-list .saved__clear:disabled { color: var(--line); cursor: default; }
