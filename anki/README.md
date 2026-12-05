@@ -37,16 +37,15 @@ verbs:
 ```
 
 - Notes are matched in Anki by the present (or verb + sentence), so nothing is written to the sheet. The export decides which verbs are in (the sheet's active verbs, plus the study plan's others such as είμαι), the sheet must list them as verbs (`part of speech` = verb), and it gives their meaning.
-- **Study plan:** the repo's `docs/data/study-plan.json` puts verbs in weeks, and the aspect sentences in one week of their own. Notes are tagged `plan::week-1`, `plan::week-2`, … and `plan::later` for verbs the plan doesn't list. To release the plan a week at a time:
+- **Study plan:** the repo's `docs/data/study-plan.json` puts verbs in weeks, and the aspect sentences in one week of their own. Notes are tagged `plan::week-1`, `plan::week-2`, … and `plan::later` for verbs the plan doesn't list. Its `current` week is released and later weeks stay suspended, on every push. To move on a week, from the repo root:
 
   ```sh
-  make push-verbs WEEK=1 DRY=1   # preview
-  make push-verbs WEEK=1         # weeks after 1 are suspended
-  make push-verbs WEEK=2         # next week: unsuspends week 2
-  make push-verbs WEEK=all       # everything
+  make week WEEK=2 DRY=1   # preview
+  make week WEEK=2         # set the week in study-plan.json and push: unsuspends week 2
+  make week WEEK=all       # everything
   ```
 
-  The week is saved in `~/.config/sync/verbs-week`, so `make push-verbs` and `make anki` keep it. Only new cards are suspended or unsuspended. A card you've reviewed is left alone, even if you go back a week.
+  Then commit and push `docs/data/study-plan.json` and `exports/anki-verbs.json`, and the site's verb timeline drill follows. `./sync verbs --week n` overrides the week for one push. Only new cards are suspended or unsuspended. A card you've reviewed is left alone, even if you go back a week.
 - A note is updated only when its content changed. Your own tags (marked, leech) are kept.
 - Notes that are no longer in the export are listed, never deleted.
 - New notes are created in the study plan's order (by week), then regular groups first and irregular last, which becomes Anki's new-card order.

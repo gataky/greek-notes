@@ -43,7 +43,7 @@ make install   # uv sync
 make serve     # dev server at http://127.0.0.1:8000
 make build     # mkdocs build --strict (CI fails on any warning)
 make check     # all tests, the Go tests, then strict build: what CI runs before deploying, plus Go
-make test      # build_themes.py --check, then node tests/test_verbs.js, test_verb_forms.js, test_voice_sentences.js, test_aspect_sentences.js, test_aspect_forks.js, test_verb_buckets.js, test_nouns.js, test_numbers.js, test_pronoun_sentences.js, test_preposition_sentences.js, test_dictionary.js and test_reading.js
+make test      # build_themes.py --check, then node tests/test_verbs.js, test_verb_forms.js, test_voice_sentences.js, test_aspect_sentences.js, test_aspect_forks.js, test_verb_buckets.js, test_verb_timeline.js, test_nouns.js, test_numbers.js, test_pronoun_sentences.js, test_preposition_sentences.js, test_dictionary.js and test_reading.js
 make dump      # print every verb's conjugations for review
 make themes    # write the colour themes into theme.css and palette.js from scripts/build_themes.py
 make sync      # pull verbs, nouns and adjectives from the Google Sheet into docs/data/verbs.json, words.json and declensions.json, then test
@@ -59,6 +59,7 @@ make anki-test   # go test ./... in anki/
 make push-words  # anki/sync push: the words tab to the Greek deck
 make push-verbs  # anki-verbs, then anki/sync verbs --cards exports/anki-verbs.json
 make anki        # sync, push-words, push-verbs: the whole flow after editing the sheet
+make week WEEK=n # move the study plan to week n (or all): set it in study-plan.json, push-verbs; commit and push for the drill
 make upgrade   # uv lock --upgrade
 ```
 
@@ -194,7 +195,7 @@ The labs app's first page: every active dictionary verb as a flow chart (d3-sank
 
 The Anki sync tool in `anki/` pushes a "Greek Verbs" deck from this file with `./sync verbs` (`make push-verbs`). The cards show what the site shows, so the forms and highlights are worked out here in JavaScript rather than ported to Go.
 
-- **Study plan** (`docs/data/study-plan.json`): the owner's weeks for learning the past tense, each with its focus and verbs in teaching order, and one `aspect: true` week for the cloze sentences. Each verb gets `week` (unlisted verbs get `plan.later`, the week after the last), and each sentence the later of its verb's week and the aspect week. A listed verb that isn't active in the sheet (είμαι, έρχομαι, κάθομαι, γίνομαι) still gets a card: `analyse()` draws no fork for it, so its 1st singular forms come straight from `verbToShow()`, unhighlighted, in the irregular or no-perfective group. The script fails if a listed verb has no card.
+- **Study plan** (`docs/data/study-plan.json`): the owner's weeks for learning the past tense, each with its focus and verbs in teaching order, and one `aspect: true` week for the cloze sentences. `current` is the week reached, the one source for both Anki and the verb timeline drill: `make week WEEK=n` (or `all`) rewrites that line (`build_anki_verbs.js --week n`), rebuilds the export and pushes the verbs, and a commit and push deploys the drill. `noSimple` lists verbs the plan teaches with one past (θέλω), which the drill doesn't ask the simple forms of. Each verb gets `week` (unlisted verbs get `plan.later`, the week after the last), and each sentence the later of its verb's week and the aspect week. A listed verb that isn't active in the sheet (είμαι, έρχομαι, κάθομαι, γίνομαι) still gets a card: `analyse()` draws no fork for it, so its 1st singular forms come straight from `verbToShow()`, unhighlighted, in the irregular or no-perfective group. The script fails if a listed verb has no card.
 - **Verbs:** the word list's active verbs and the plan's, by week, in the plan's order within a week, then the unlisted ones in `AspectFork.GROUPS` order (regular groups first, irregular last). That becomes Anki's new-card order for notes created after this. Each has its 1st singular present, past continuous, aorist and `θα` future, plain and as `markHTML()` spans, the group's name, rule and note, and the fork's notes.
 - **`recognize`** is the form for an aorist → present card, set for the irregular, strong and no-perfective groups.
 - **`example`** is the verb's past simple sentence from `aspect-sentences.json`.
@@ -209,7 +210,7 @@ A Go CLI (cobra) that reads the sheet through the Sheets API with a service acco
 - **Config and secrets** are in `~/.config/sync/` (`config.yaml`, `service-account.json`, TTS keys), never in the repo, which is public. The sheet ID stays in that config for the Go tool and the skills.
 - **`./sync push`** (`make push-words`): one note per row of the words tab in the "Greek" deck, with change detection by checksum and Greek audio from ElevenLabs or Google TTS.
 - **`./sync verbs`** (`make push-verbs`): the "Greek Verbs" deck from `exports/anki-verbs.json`. `--cards` sets the file, else `verbs.cards_path` in the config. Run it after `push`, since a verb's present reuses the vocabulary card's audio. The export decides which verbs are in; the sheet must list them as verbs, and gives their meaning.
-  - **Study plan:** notes are tagged `plan::week-N` (`plan::later` for unlisted verbs). `make push-verbs WEEK=n` (`--week n`, or `all`) unsuspends the new cards of weeks 1 to n and suspends later weeks' new cards, and saves n in `~/.config/sync/verbs-week` so every later push keeps it (a dry run doesn't save it). Without a saved week, nothing is suspended. Cards that have been reviewed are never suspended or unsuspended. AnkiConnect can't reposition new cards, so notes created before the plan keep their old new-card order within a week.
+  - **Study plan:** notes are tagged `plan::week-N` (`plan::later` for unlisted verbs). Every push follows the export's `plan.current`: it unsuspends the new cards of weeks 1 to it and suspends later weeks' new cards (`later` releases everything; 0 suspends nothing). `--week n` overrides it for one push, which `make week WEEK=n DRY=1` uses to preview. Cards that have been reviewed are never suspended or unsuspended. AnkiConnect can't reposition new cards, so a note's place in the new-card queue is set when it's created.
 - Both the site (`scripts/build_verbs.py`, CSV export) and the tool (Sheets API) read the words tab, with their own filters. A column change in the sheet has to be checked against both, and against the skills.
 - Go code and tests: `anki/internal/` (anki, sheets, sync, verbs, tts, mapper, ...), `anki/pkg/models/`. `.github/workflows/anki.yml` runs `go vet`, `go test` and a build on changes to `anki/`, `exports/` or the export script.
 - `anki/internal/verbs/export_test.go` decodes the committed `exports/anki-verbs.json` strictly, so a field the script writes but Go doesn't read, or a required field left empty, fails the Go tests. Rebuild the export (`make anki-verbs`) before running them after changing the script.
@@ -267,6 +268,17 @@ The word list's active verbs, sorted by what the perfective stem does with σ, t
 - **`tests/test_verb_buckets.js`**: every group is in one bucket, hand-checked verbs land where they should, and every active verb gets a bucket, a reason with no bracket marks, and a future its own answer passes. `make sync` and `make verb-forms` run it.
 - **Page:** a group is picked first, weighted by the square root of its size and by misses, then one of its verbs, unseen ones first; missed verbs come back a few turns later. Rounds of 10 end with the missed pairs to say out loud. After each answer, the continuous (present, θα + present, past continuous) and simple (θα, να, aorist) forms side by side, with the fork's highlights. Chips choose which groups' verbs come up; all six buttons stay. Marking works as in the other drills.
 - Progress is per device, in localStorage (`gvb-history`, `gvb-seen`, `gvb-settings`).
+
+## Verb timeline drill (`docs/drills/verb-timeline.md`, `docs/apps/verb-timeline.html`)
+
+The study plan's verbs, up to its `current` week, so a `make week` moves the drill with the Anki deck. Two ways to practise: an English verb ("you (pl) were writing") with four Greek cards, or a Greek form and the verb's empty grid of persons by cells, to tap where it goes. Either way the grid fills in afterwards, with the asked cell and a wrong pick marked.
+
+- **Cells:** the verb grid's five, in its timeline order: past simple, past continuous, present, future continuous, future simple. The page draws them as a strip of slots under past, now and future, the asked one filled: a dot for the simple aspect, a line for the continuous, in the aspect colours (`--warn`, `--accent`). Persons get an icon, one figure or two, and "you" a sg/pl tag. Before the plan's aspect week only the simple past and future and the present are asked, plus the only past and future of a verb with no simple forms (ήμουν, είχα), which are labelled just Past and Future.
+- **Forms** come from `verbToShow()`, so the verb tables' cells, every spelling accepted. Where the dictionary lists another present first (πηγαίνω for πάω), the present and continuous future use the headword's (πάω, πας). A form in two places (κάνω's έκανα, είναι) is right in either.
+- **English** is built from `docs/data/verb-english.json`: each plan verb's base, past and -ing, with the 3rd singular by rule, `stative` for verbs whose continuous English is wrong (used to see, will understand), and `cells` for phrases no rule makes (μπορώ: can, could). A new plan verb needs an entry there.
+- **`verb-timeline.js`** (browser and Node): `planState()`, `verbOf()`, `drillCells()`, `english()`, `placesOf()`, `choices()` (the other aspect, the other number, the same person's other tenses, then the rest; no repeated text, no wrong card that's a right spelling) and `mistake()` (number, person, aspect, tense, other).
+- **Page:** the newest week's verbs half the time when earlier weeks are on; cells and persons weighted by misses, the second persons a little more; misses come back a few questions later. Chips turn weeks and the two directions on or off. Progress per device in localStorage (`gvt-settings`, `gvt-history`).
+- **`tests/test_verb_timeline.js`**: every plan verb has English and a form in every drilled cell, hand-checked forms and English, the cards for every cell and person, κάνω and είναι's double places, and the plan's weeks. `make sync` and `make verb-forms` run it.
 
 ## Noun drills (`docs/drills/noun-gender.md`, `agreement.md`, `numbers.md`, `prepositions.md`)
 

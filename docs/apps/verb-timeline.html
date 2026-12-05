@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verb Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="../stylesheets/theme.css">
+<script src="../javascripts/palette.js"></script>
+<link rel="stylesheet" href="../stylesheets/drill.css">
+<script src="../javascripts/greek-font.js"></script>
+<style>
+/* The aspects, as on the verb grid and the aspect forks: continuous the accent, simple the warm
+   colour. A dot is the simple aspect (one finished event), a line the continuous (ongoing). */
+.mark { display: inline-block; vertical-align: middle; flex: none; }
+.mark.simple { width: 12px; height: 12px; border-radius: 50%; background: var(--warn); }
+.mark.continuous { width: 26px; height: 5px; border-radius: 3px; background: var(--accent); }
+
+/* The timeline: past, now and future, each a group of slots, the asked one filled in its
+   aspect's colour and the others faint */
+.timeline { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.strip { display: flex; align-items: flex-start; gap: 14px; }
+.strip .seg { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.strip .slots { display: flex; gap: 5px; }
+.strip .tick { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.strip .slot { width: 50px; height: 30px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.strip .slot .mark { opacity: .4; }
+.strip .slot.on .mark { opacity: 1; }
+.strip .slot.on.simple { border-color: var(--warn); background: var(--warn-soft); }
+.strip .slot.on.continuous { border-color: var(--accent); background: var(--accent-soft); }
+.strip .seg.now .slot { border-style: dashed; }
+.strip .seg.now .slot.on { border-style: solid; }
+.cell-name { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.cell-name.simple { color: var(--warn); }
+.cell-name.continuous { color: var(--accent); }
+
+/* The person: one figure or two, and the pronoun */
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.who svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+.who .num { font-size: .62em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; }
+.english .who { color: var(--accent); font-weight: 600; }
+.prompt .verbline { font-size: 15px; color: var(--muted); margin: 0; }
+.prompt .verbline .g { font-size: 19px; color: var(--ink); }
+
+/* The panel is a .wrap too; without a width its auto margins size it to the grid, not the screen */
+#panel-drill { width: 100%; }
+.card > *, .reveal > *, .prompt > * { min-width: 0; }
+.choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice { font-size: 26px; overflow-wrap: anywhere; }
+
+/* The verb's grid: tap a cell, then it fills with the forms */
+.grid-wrap { overflow-x: auto; }
+table.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; }
+.vgrid th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 4px; text-align: center; vertical-align: bottom; }
+.vgrid th .mark { display: block; margin: 0 auto 6px; }
+.vgrid th.simple { color: var(--warn); }
+.vgrid th.continuous { color: var(--accent); }
+.vgrid td.p { font-size: 14px; color: var(--muted); white-space: nowrap; padding-right: 6px; position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.vgrid td.p .who { gap: 5px; }
+.vgrid td.p svg { width: 16px; height: 16px; }
+.vgrid td.p .num { font-size: 10px; padding: 0 5px; }
+.vgrid td.f { padding: 0; }
+.vgrid .spot { appearance: none; width: 100%; min-width: 56px; min-height: 40px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg);
+  color: var(--ink); font: 400 18px var(--display); padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+.vgrid .spot:hover:not(:disabled) { border-color: var(--accent); }
+.vgrid .spot:disabled { cursor: default; }
+.vgrid .spot.filled { font-size: 16px; padding: 6px 5px; min-height: 36px; }
+.vgrid td.simple .spot.filled { background: color-mix(in srgb, var(--warn-soft) 45%, var(--bg)); }
+.vgrid .spot.asked { outline: 2px solid var(--ink); outline-offset: 1px; }
+.vgrid .spot.right { border-color: var(--good); background: var(--good-soft); }
+.vgrid .spot.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.vgrid .spot .pre { color: var(--muted); }
+
+/* The timeline tab */
+.legend { display: grid; grid-template-columns: 36px 1fr; gap: 10px 14px; align-items: center; margin: 0; }
+.legend dt { display: flex; justify-content: center; }
+.legend dd { margin: 0; font-size: 15px; }
+.weeks { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.weeks li { display: flex; flex-direction: column; gap: 2px; }
+.weeks .wk { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.weeks li.now .wk { color: var(--accent); }
+.weeks li.later { opacity: .5; }
+.weeks .vs { font-family: var(--display); font-size: 18px; }
+.slip { grid-template-columns: auto 1fr 1fr; }
+.slip .rl { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 480px) {
+  .choice { font-size: 20px; padding: 12px 6px; }
+  .vgrid .spot { font-size: 16px; min-width: 44px; padding: 6px 4px; }
+  .strip .slot { width: 36px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Verbs · the study plan</div>
+    <h1>Verb Timeline</h1>
+    <p class="sub">The verbs of your study plan, up to this week. Pick the Greek for an English verb, or tap where a Greek form sits in its verb's grid. A dot is the simple aspect, a line the continuous.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-drill" aria-selected="true" aria-controls="panel-drill">Drill</button>
+    <button class="tab" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan">The timeline</button>
+  </nav>
+
+  <section id="panel-drill" role="tabpanel" aria-labelledby="tab-drill" class="wrap">
+    <div class="card">
+      <div class="prompt">
+        <div class="prompt-top">
+          <span class="eyebrow" id="ask">Pick the Greek</span>
+          <span class="counter" id="counter"></span>
+        </div>
+        <p class="english" id="english" aria-live="polite">Loading verbs…</p>
+        <p class="big" id="word" lang="el" hidden></p>
+        <div class="timeline" id="timeline" hidden></div>
+        <p class="verbline" id="verbline" hidden></p>
+      </div>
+
+      <div class="choices" id="choices" hidden></div>
+      <div class="grid-wrap" id="grid" hidden></div>
+
+      <div id="feedback" class="feedback" hidden></div>
+      <div class="reveal" id="reveal" hidden>
+        <div class="grid-wrap" id="revealGrid"></div>
+      </div>
+
+      <div class="actions">
+        <div class="stats">
+          <span>Correct <b id="sCorrect">0</b> / <b id="sTotal">0</b></span>
+          <span>Streak <b id="sStreak">0</b></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" type="button" id="show" disabled>Show answer</button>
+          <button class="btn" type="button" id="next" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Practise</h2>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="opt-en"> English → pick the Greek</label>
+        <label class="chip"><input type="checkbox" id="opt-grid"> Greek → tap the grid</label>
+      </div>
+      <p class="help">Keys 1 to 4 pick a card. In the grid, a form that fits two places (κάνατε, both pasts) is right in either.</p>
+    </div>
+
+    <div class="section">
+      <h2>Which weeks</h2>
+      <div class="chips" id="weekChips"></div>
+      <p class="help" id="weekInfo"></p>
+    </div>
+
+    <div class="section">
+      <h2>Where you slip</h2>
+      <p class="help" id="slipInfo"></p>
+      <div class="slip" id="slip" hidden></div>
+      <ul class="errs" id="errs" hidden></ul>
+      <button class="linkbtn" type="button" id="reset" hidden>Reset these stats</button>
+    </div>
+  </section>
+
+  <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <div class="wrap" style="gap:16px">
+      <div class="tips">
+        <strong>Reading the timeline</strong>
+        <dl class="legend">
+          <dt><span class="mark simple"></span></dt><dd><b>Simple</b>: one finished event, seen as a whole. <span class="g" lang="el">Χθες έγραψα ένα γράμμα.</span></dd>
+          <dt><span class="mark continuous"></span></dt><dd><b>Continuous</b>: ongoing, repeated or a habit. <span class="g" lang="el">Έγραφα κάθε μέρα.</span></dd>
+          <dt><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-one"/></svg></span></dt><dd>One person: I, you (sg), he/she/it.</dd>
+          <dt><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-many"/></svg></span></dt><dd>More than one: we, you (pl), they.</dd>
+        </dl>
+        <div id="legendStrip"></div>
+        <p style="margin:0">Where it sits: the past on the left, now in the middle, the future on the right. The filled slot is the one asked, here the past continuous. A verb with one past and one future (ήμουν, θα είμαι) has a line in each.</p>
+      </div>
+      <div class="tips">
+        <strong>Your study plan</strong>
+        <p class="help" id="planInfo" style="margin:0"></p>
+        <ul class="weeks" id="weeks"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-one" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.6 3.6-8 8-8s8 3.4 8 8z"/></symbol>
+  <symbol id="i-many" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.4"/><circle cx="16.5" cy="7" r="3"/><path d="M1 21c0-4.2 3.1-7.2 7-7.2s7 3 7 7.2z"/><path d="M13.6 13.4c.9-.4 1.9-.6 2.9-.6 3.7 0 6.5 2.8 6.5 6.6h-6.6c-.4-2.4-1.3-4.4-2.8-6z"/></symbol>
+</svg>
+
+<script src="../javascripts/greek-verbs.js"></script>
+<script src="../javascripts/verb-forms.js"></script>
+<script src="../javascripts/voice-drill.js"></script>
+<script src="../javascripts/verb-timeline.js"></script>
+<script src="../javascripts/drill-kit.js"></script>
+<script>
+"use strict";
+const VT = window.VerbTimeline, K = window.DrillKit, $ = K.$;
+const tablesHref = greek => `../notes/tools/verb-tables/#${encodeURIComponent(greek)}`;
+
+let settings = { en: true, grid: true, offWeeks: [], ...K.store.get("gvt-settings", {}) };
+let history = K.store.get("gvt-history", []);  // [{ v, c, p, d: "en" | "grid", r: "right" | a mistake | "shown" }]
+let plan = null, state = null, verbs = [], retry = [], recent = [];
+let item = null, stage = "idle";  // idle | ask | done
+const session = K.score();
+const saveSettings = () => K.store.set("gvt-settings", settings);
+
+// ---------- Loading ----------
+
+const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
+Promise.all([json("../data/verbs.json"), json("../data/verb-forms.json").catch(() => ({})), json("../data/study-plan.json"), json("../data/verb-english.json")])
+  .then(([sheet, forms, p, english]) => { build(sheet, forms, p, english.verbs); renderOptions(); renderPlan(); renderSlips(); next(); })
+  .catch(() => { $("english").textContent = "Couldn't load the verbs. Open this page through the site (make serve), not straight from disk."; });
+
+function build(sheet, forms, p, english) {
+  plan = p;
+  state = VT.planState(p);
+  for (const { greek, week } of state.verbs) {
+    const v = VT.verbOf(greek, { sheet, forms, english: english[greek], noSimple: state.noSimple });
+    if (!v || !v.english) continue;
+    v.week = week;
+    v.drill = VT.drillCells(v, state.aspectOn);
+    verbs.push(v);
+  }
+  const weeks = new Set(verbs.map(v => v.week));
+  settings.offWeeks = settings.offWeeks.filter(w => weeks.has(w));
+}
+
+const weekOn = w => !settings.offWeeks.includes(w);
+const pool = () => verbs.filter(v => weekOn(v.week));
+const directions = () => [settings.en && "en", settings.grid && "grid"].filter(Boolean);
+
+// ---------- Pieces ----------
+
+const icon = person => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${VT.plural(person) ? "i-many" : "i-one"}"/></svg>`;
+function whoHTML(person) {
+  const n = VT.numberTag(person);
+  return `<span class="who">${icon(person)}${K.esc(VT.WHO[person])}${n ? `<span class="num">${n}</span>` : ""}</span>`;
+}
+const whoText = person => VT.WHO[person] + (VT.numberTag(person) ? ` (${VT.numberTag(person)})` : "");
+const mark = cell => `<span class="mark ${VT.CELL[cell].aspect}"></span>`;
+
+// The timeline: the cells, grouped under past, now and future, the one asked filled. Without
+// simple forms (είμαι), it's three lines.
+function stripHTML(have, on, label) {
+  const slot = id => `<span class="slot ${VT.CELL[id].aspect}${id === on ? " on" : ""}">${mark(id)}</span>`;
+  const seg = (name, ids) => `<span class="seg ${name}"><span class="slots">${ids.map(slot).join("")}</span><span class="tick">${name}</span></span>`;
+  return `<div class="strip" role="img" aria-label="${K.esc(label || "")}">${seg("past", have.filter(id => id.startsWith("past")))}${seg("now", ["present"])}${seg("future", have.filter(id => id.startsWith("future")))}</div>`;
+}
+function timelineHTML(verb, cell) {
+  const label = VT.cellLabel(verb, cell);
+  return stripHTML(VT.timelineCells(verb), cell, label) + `<span class="cell-name ${VT.CELL[cell].aspect}">${K.esc(label)}</span>`;
+}
+
+// The verb's grid: persons down, the drilled cells across. With places, the buttons wait for a
+// tap; filled shows the forms, marking right and wrong places.
+function gridHTML(verb, { filled = false, right = [], wrong = null, asked = null } = {}) {
+  const is = (list, cell, person) => list.some(x => x.cell === cell && x.person === person);
+  const head = verb.drill.map(c => `<th class="${VT.CELL[c].aspect}" scope="col">${mark(c)}${VT.CELL[c].short}</th>`).join("");
+  const rows = VT.PERSONS.map(person => `<tr><td class="p">${whoHTML(person)}</td>${verb.drill.map(cell => {
+    const f = VT.formAt(verb, cell, person);
+    const cls = ["spot", filled && "filled", is(right, cell, person) && "right", wrong && wrong.cell === cell && wrong.person === person && "wrong",
+      asked && asked.cell === cell && asked.person === person && "asked"].filter(Boolean).join(" ");
+    const text = filled ? f.show.replace(/^θα /, '<span class="pre">θα </span>') : "";
+    const label = `${whoText(person)}, ${VT.cellLabel(verb, cell)}`;
+    return `<td class="f ${VT.CELL[cell].aspect}"><button class="${cls}" type="button" lang="el" data-cell="${cell}" data-person="${person}" aria-label="${label}"${filled ? " disabled" : ""}>${text}</button></td>`;
+  }).join("")}</tr>`).join("");
+  return `<table class="vgrid"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---------- Choosing ----------
+
+// The current week's verbs half the time, when earlier weeks are on too; then a cell and a person
+// weighted by how often you miss them, the second persons a little more. A miss comes back a few
+// questions later.
+function pickItem() {
+  const due = retry.findIndex(r => r.due <= session.q && weekOn(r.it.verb.week));
+  if (due >= 0) return retry.splice(due, 1)[0].it;
+  const list = pool();
+  const newest = Math.max(...list.map(v => v.week));
+  const fresh = list.filter(v => v.week === newest), older = list.filter(v => v.week !== newest);
+  let from = older.length && Math.random() < 0.5 ? older : fresh;
+  const notRecent = from.filter(v => !recent.includes(v.greek));
+  if (notRecent.length) from = notRecent;
+  const verb = K.pick(from);
+  recent = [...recent, verb.greek].slice(-Math.min(3, list.length - 1));
+
+  const rows = history.slice(-300);
+  const miss = test => { const mine = rows.filter(test); return mine.length ? mine.filter(r => r.r !== "right").length / mine.length : 0.3; };
+  const cell = K.weighted(verb.drill, c => 1 + 3 * miss(r => r.c === c));
+  const person = K.weighted(VT.PERSONS, p => (p[0] === "2" ? 1.5 : 1) * (1 + 2 * miss(r => r.p === p)));
+  return { verb, cell, person, dir: K.pick(directions()) };
+}
+
+// ---------- One question ----------
+
+function next() {
+  if (!verbs.length) return;
+  if (!pool().length || !directions().length) { $("english").textContent = !directions().length ? "Turn on at least one way to practise." : "Turn on at least one week."; return; }
+  item = pickItem();
+  session.q++;
+  stage = "ask";
+  const { verb, cell, person, dir } = item;
+  item.form = VT.formAt(verb, cell, person).show;
+  $("counter").textContent = `Week ${verb.week}`;
+  $("feedback").hidden = true; $("reveal").hidden = true;
+  $("show").disabled = false; $("next").disabled = true;
+
+  if (dir === "en") {
+    const e = VT.english(verb, cell, person);
+    $("ask").textContent = "Pick the Greek";
+    $("english").innerHTML = `${whoHTML(person)} ${K.esc(e.verb)}`;
+    $("english").hidden = false; $("word").hidden = true;
+    $("timeline").innerHTML = timelineHTML(verb, cell); $("timeline").hidden = false;
+    $("verbline").innerHTML = `<span class="g" lang="el">${K.esc(verb.greek)}</span> · ${K.esc(verb.gloss)}`; $("verbline").hidden = false;
+    item.cards = VT.choices(verb, { cell, person }, verb.drill);
+    $("choices").innerHTML = item.cards.map((c, i) => `<button class="choice" type="button" lang="el" data-i="${i}" title="${i + 1}">${K.esc(c.text)}</button>`).join("");
+    for (const b of $("choices").children) b.addEventListener("click", () => pickCard(Number(b.dataset.i)));
+    $("choices").hidden = false; $("grid").hidden = true;
+    K.focus($("choices").children[0]);
+  } else {
+    $("ask").textContent = "Where does it go?";
+    $("word").textContent = item.form; $("word").hidden = false; $("english").hidden = true;
+    $("timeline").hidden = true;
+    $("verbline").innerHTML = `<span class="g" lang="el">${K.esc(verb.greek)}</span> · ${K.esc(verb.gloss)}`; $("verbline").hidden = false;
+    item.places = VT.placesOf(verb, item.form, verb.drill);
+    $("grid").innerHTML = gridHTML(verb);
+    for (const b of $("grid").querySelectorAll(".spot")) b.addEventListener("click", () => tap(b.dataset.cell, b.dataset.person));
+    $("grid").hidden = false; $("choices").hidden = true;
+  }
+}
+
+function pickCard(i) {
+  if (stage !== "ask" || item.dir !== "en") return;
+  const card = item.cards[i];
+  for (const [j, b] of [...$("choices").children].entries()) {
+    b.disabled = true;
+    if (item.cards[j].right) b.className = "choice right";
+    else if (j === i) b.className = "choice wrong";
+  }
+  const result = card.right ? "right" : VT.mistake(item, card);
+  finish(result, card.right ? null : { cell: card.cell, person: card.person });
+}
+
+function tap(cell, person) {
+  if (stage !== "ask" || item.dir !== "grid") return;
+  const right = item.places.some(x => x.cell === cell && x.person === person);
+  finish(right ? "right" : VT.mistake(item, { cell, person }), right ? null : { cell, person });
+}
+
+function showAnswer() {
+  if (stage !== "ask") return;
+  if (item.dir === "en") for (const [j, b] of [...$("choices").children].entries()) { b.disabled = true; if (item.cards[j].right) b.className = "choice right"; }
+  finish("shown", null);
+}
+
+// What the feedback says about a wrong pick.
+const nameOf = cell => VT.cellLabel(item.verb, cell).toLowerCase();
+function explain(result, wrong) {
+  const t = item, at = nameOf(t.cell), it = wrong && nameOf(wrong.cell);
+  const form = wrong && VT.formAt(t.verb, wrong.cell, wrong.person).show;
+  switch (result) {
+    case "number": return `${form} is ${whoText(wrong.person)}. This one is ${whoText(t.person)}.`;
+    case "person": return `${form} is ${whoText(wrong.person)}. This one is ${whoText(t.person)}.`;
+    case "aspect": return `Right tense, other aspect: ${form} is the ${it}. This one is the ${at}.`;
+    case "tense": return `${form} is the ${it}. This one is the ${at}.`;
+    case "other": return `${form} is ${whoText(wrong.person)}, ${it}. This one is ${whoText(t.person)}, ${at}.`;
+    default: return "";
+  }
+}
+
+function finish(result, wrong) {
+  stage = "done";
+  const ok = result === "right";
+  session.add(ok);
+  if (!ok) retry.push({ it: { ...item }, due: session.q + 3 + Math.floor(Math.random() * 4) });
+  history = [...history, { v: item.verb.greek, c: item.cell, p: item.person, d: item.dir, r: result }].slice(-500);
+  K.store.set("gvt-history", history); renderSlips();
+
+  const label = `${whoText(item.person)}, ${nameOf(item.cell)}`;
+  const also = item.dir === "grid" && item.places.length > 1
+    ? `${item.form} also fits: ${item.places.filter(x => x.cell !== item.cell || x.person !== item.person).map(x => `${whoText(x.person)}, ${nameOf(x.cell)}`).join("; ")}.` : "";
+  if (ok) K.feedback($("feedback"), { kind: "good", title: "Σωστά!", msg: [item.dir === "grid" ? `${label}: ${VT.englishText(item.verb, item.cell, item.person)}.` : "", also] });
+  else if (result === "shown") K.feedback($("feedback"), { kind: "warn", title: `${label}: ${VT.englishText(item.verb, item.cell, item.person)}`, msg: "This one will come back later.", answer: item.form });
+  else K.feedback($("feedback"), { kind: "bad", title: "Not quite.", msg: [explain(result, wrong), "It will come back later."], answer: item.form });
+
+  // The whole grid, filled, with the asked place and a wrong pick marked.
+  const right = item.dir === "grid" ? item.places : [{ cell: item.cell, person: item.person }];
+  $("grid").hidden = true;
+  $("revealGrid").innerHTML = gridHTML(item.verb, { filled: true, right, wrong, asked: { cell: item.cell, person: item.person } })
+    + `<p class="help" style="margin:10px 0 0;font-size:14px"><a href="${tablesHref(item.verb.greek)}" target="_top" style="color:var(--accent)">All of ${K.esc(item.verb.greek)}'s forms</a></p>`;
+  $("reveal").hidden = false;
+  $("show").disabled = true; $("next").disabled = false;
+  K.focus($("next"));
+}
+
+// ---------- Panels ----------
+
+function renderOptions() {
+  for (const k of ["en", "grid"]) $("opt-" + k).checked = settings[k];
+  const box = $("weekChips"); box.innerHTML = "";
+  const weeks = [...new Set(verbs.map(v => v.week))].sort((a, b) => a - b);
+  for (const w of weeks) {
+    const n = verbs.filter(v => v.week === w).length;
+    const chip = document.createElement("label"); chip.className = "chip";
+    const input = document.createElement("input"); input.type = "checkbox"; input.checked = weekOn(w);
+    input.addEventListener("change", () => {
+      settings.offWeeks = input.checked ? settings.offWeeks.filter(x => x !== w) : [...settings.offWeeks, w];
+      saveSettings(); weekInfo();
+      if (stage !== "done" && (!item || !weekOn(item.verb.week))) next();
+    });
+    const count = document.createElement("span"); count.style.color = "var(--muted)"; count.textContent = n;
+    chip.append(input, `Week ${w}`, count);
+    box.append(chip);
+  }
+  weekInfo();
+}
+
+function weekInfo() {
+  const n = pool().length;
+  const aspect = state.aspectOn ? "" : ` The continuous past and future join in week ${state.aspectWeek}, as in your Anki deck.`;
+  $("weekInfo").textContent = (n ? `${n} verb${n === 1 ? "" : "s"}, up to week ${state.current} of your study plan.` : "Turn on at least one week.") + aspect;
+}
+
+function setOption(key, value) {
+  settings[key] = value; saveSettings();
+  if (stage !== "done") next();
+}
+
+function renderPlan() {
+  $("legendStrip").innerHTML = stripHTML(VT.CELLS.map(c => c.id), "past-continuous", "");
+  $("planInfo").textContent = `You're in week ${state.current}. Each week adds its verbs here and releases their cards in your Anki deck.`;
+  $("weeks").innerHTML = plan.weeks.map(w => {
+    const cls = w.week === state.current ? "now" : w.week > state.current ? "later" : "";
+    const what = w.verbs.length ? `<span class="vs" lang="el">${w.verbs.map(K.esc).join(", ")}</span>` : w.aspect ? "<span>The continuous past and future join the drill.</span>" : "";
+    return `<li class="${cls}"><span class="wk">Week ${w.week}${w.week === state.current ? " · now" : ""}</span><span>${K.esc(w.focus)}</span>${what}</li>`;
+  }).join("");
+}
+
+const MISTAKES = [["number", "Singular / plural"], ["person", "Wrong person"], ["aspect", "Continuous / simple"], ["tense", "Wrong tense"], ["other", "Person and tense"], ["shown", "Shown"]];
+
+function renderSlips() {
+  const rows = history.slice(-300).filter(r => VT.CELL[r.c]);
+  const has = rows.length > 0;
+  $("slipInfo").textContent = has
+    ? `Your last ${rows.length} answer${rows.length === 1 ? "" : "s"} on this device. Cells and persons you miss come up more often.`
+    : "Answer a few and this shows which cells trip you up.";
+  $("slip").hidden = !has; $("errs").hidden = !has; $("reset").hidden = !has;
+  if (!has) return;
+  const grid = $("slip"); grid.innerHTML = "";
+  grid.append(K.div("h", ""), K.div("h", "Pick the Greek"), K.div("h", "Tap the grid"));
+  for (const c of VT.CELLS) {
+    const mine = rows.filter(r => r.c === c.id);
+    if (!mine.length) continue;
+    const label = K.div("rl", ""); label.innerHTML = `${mark(c.id)} ${c.label}`;
+    grid.append(label, K.rateCell(mine.filter(r => r.d === "en"), r => r.r === "right"), K.rateCell(mine.filter(r => r.d === "grid"), r => r.r === "right"));
+  }
+  K.errList($("errs"), MISTAKES.map(([k, label]) => [label, rows.filter(r => r.r === k).length]));
+}
+
+// ---------- Wiring ----------
+
+$("show").addEventListener("click", showAnswer);
+$("next").addEventListener("click", next);
+for (const k of ["en", "grid"]) $("opt-" + k).addEventListener("change", e => setOption(k, e.target.checked));
+$("reset").addEventListener("click", () => { history = []; K.store.set("gvt-history", history); renderSlips(); });
+document.addEventListener("keydown", e => {
+  if (stage !== "ask" || item.dir !== "en" || $("panel-drill").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^[1-4]$/.test(e.key) && item.cards[Number(e.key) - 1]) { e.preventDefault(); pickCard(Number(e.key) - 1); }
+});
+K.enterForNext(() => stage === "done", "panel-drill", next);
+K.tabs([["drill", "tab-drill", "panel-drill"], ["plan", "tab-plan", "panel-plan"]]);
+</script>
+</body>
+</html>

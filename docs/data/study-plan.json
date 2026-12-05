@@ -1,5 +1,7 @@
 {
-"about": "The order the Greek Verbs deck in Anki releases its cards: scripts/build_anki_verbs.js gives each verb and sentence its week, and `make push-verbs WEEK=n` releases weeks 1 to n. Verbs not listed here come after the last week. A listed verb that isn't an active verb in the sheet (είμαι, έρχομαι) gets a card anyway.",
+"about": "The past-tense study plan. `make week WEEK=n` sets current: Anki's Greek Verbs deck releases weeks 1 to n (scripts/build_anki_verbs.js gives each card its week), and the verb timeline drill asks their verbs. Verbs not listed here come after the last week. A listed verb that isn't an active verb in the sheet (είμαι, έρχομαι) gets a card anyway. noSimple: verbs the plan teaches with one past and one future, though the dictionary has simple forms (θέλησα).",
+"current": 1,
+"noSimple": ["θέλω"],
 "weeks": [
 {"week": 1, "focus": "Endings, stress rule, one-form verbs", "verbs": ["είμαι", "έχω", "θέλω", "ξέρω"]},
 {"week": 2, "focus": "Regular -ω pasts from the future stem", "verbs": ["αγοράζω", "διαβάζω", "αρχίζω", "παίζω", "αλλάζω", "δουλεύω", "ταξιδεύω", "γράφω", "πληρώνω", "κλείνω", "ανοίγω", "ψάχνω"]},

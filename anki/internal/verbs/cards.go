@@ -25,10 +25,11 @@ type Export struct {
 
 // Plan is the study plan's weeks (docs/data/study-plan.json). Every verb and sentence has a week:
 // the plan's, or Later for the verbs it doesn't list. The sync tags notes with their week and
-// releases weeks 1 to n (`sync verbs --week n`), keeping the rest suspended.
+// releases weeks 1 to Current, keeping the rest suspended.
 type Plan struct {
-	Weeks []PlanWeek `json:"weeks"`
-	Later int        `json:"later"` // the week after the last, for verbs the plan doesn't list
+	Weeks   []PlanWeek `json:"weeks"`
+	Later   int        `json:"later"`   // the week after the last, for verbs the plan doesn't list
+	Current int        `json:"current"` // the week reached (`make week`), 0 for none; Later releases everything
 }
 
 // PlanWeek is one week of the plan.

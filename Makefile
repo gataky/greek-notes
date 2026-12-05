@@ -11,13 +11,12 @@ DICT_URL    := https://github.com/gataky/greek-notes/releases/download/dictionar
 DICT_SHA256 := c2c15db29f60f070f045dd86102a55e7d86e1078e06925acb0989b022cb1d4e8
 
 # The Anki sync tool (Go) in anki/. Its config and keys live in ~/.config/sync/, not here.
-# DRY=1 makes the push targets preview what they'd change. WEEK=n (or all) makes push-verbs
-# release the study plan (docs/data/study-plan.json) up to week n; the week is saved for later pushes.
+# DRY=1 makes the push targets preview what they'd change.
 ANKI        := anki/sync
 DRY_RUN     := $(if $(DRY),--dry-run)
 
 .DEFAULT_GOAL := help
-.PHONY: help install upgrade themes sync fetch-dictionary dictionary publish-dictionary verb-forms declensions anki-verbs anki-build anki-test push-words push-verbs anki test dump serve build check clean sheet aspect-map
+.PHONY: help install upgrade themes sync fetch-dictionary dictionary publish-dictionary verb-forms declensions anki-verbs anki-build anki-test push-words push-verbs week anki test dump serve build check clean sheet aspect-map
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -38,6 +37,7 @@ sync: fetch-dictionary ## Pull verbs, nouns and adjectives from the Google Sheet
 	@$(NODE) tests/test_aspect_sentences.js
 	@$(NODE) tests/test_aspect_forks.js
 	@$(NODE) tests/test_verb_buckets.js
+	@$(NODE) tests/test_verb_timeline.js
 	@$(NODE) tests/test_nouns.js
 	@$(NODE) tests/test_preposition_sentences.js
 	@$(NODE) scripts/build_anki_verbs.js
@@ -75,6 +75,7 @@ verb-forms: ## Copy our verbs' forms from the dictionary into verb-forms.json (D
 	@$(NODE) tests/test_aspect_sentences.js
 	@$(NODE) tests/test_aspect_forks.js
 	@$(NODE) tests/test_verb_buckets.js
+	@$(NODE) tests/test_verb_timeline.js
 	@$(NODE) scripts/build_anki_verbs.js
 	@$(MAKE) --no-print-directory fetch-dictionary && $(NODE) scripts/build_aspect_map.js
 
@@ -101,8 +102,20 @@ anki-test: ## Run the Anki sync tool's Go tests
 push-words: anki-build ## Push the words tab to the Greek deck in Anki (DRY=1 to preview)
 	$(ANKI) push $(DRY_RUN)
 
-push-verbs: anki-build anki-verbs ## Push exports/anki-verbs.json to the Greek Verbs deck (DRY=1 to preview, WEEK=n to release the study plan to week n)
-	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" $(if $(WEEK),--week $(WEEK)) $(DRY_RUN)
+push-verbs: anki-build anki-verbs ## Push exports/anki-verbs.json to the Greek Verbs deck (DRY=1 to preview)
+	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" $(DRY_RUN)
+
+# One step for the study plan: Anki's cards and the verb timeline drill both follow its current week.
+week: ## Move the study plan to WEEK=n (or all): release its cards in Anki and its verbs in the drill (DRY=1 to preview)
+	@test -n "$(WEEK)" || { echo "Usage: make week WEEK=n (or WEEK=all), DRY=1 to preview"; exit 2; }
+ifdef DRY
+	$(MAKE) anki-build anki-verbs
+	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" --week $(WEEK) --dry-run
+else
+	node scripts/build_anki_verbs.js --week $(WEEK)
+	$(MAKE) push-verbs
+	@echo "Now commit docs/data/study-plan.json and exports/anki-verbs.json and push, so the drill follows."
+endif
 
 anki: sync push-words push-verbs ## After editing the sheet: pull it, check it, push both decks (DRY=1 to preview)
 
@@ -117,6 +130,7 @@ test: fetch-dictionary ## Check the conjugation engine, the verb forms, the dril
 	$(NODE) tests/test_aspect_sentences.js
 	$(NODE) tests/test_aspect_forks.js
 	$(NODE) tests/test_verb_buckets.js
+	$(NODE) tests/test_verb_timeline.js
 	$(NODE) tests/test_nouns.js
 	$(NODE) tests/test_numbers.js
 	$(NODE) tests/test_pronoun_sentences.js

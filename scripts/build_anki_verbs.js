@@ -1,6 +1,7 @@
 // Writes exports/anki-verbs.json: the word list's active verbs as Anki cards, for the
 // "Greek verb" and "Greek aspect" note types that anki/ pushes (`make push-verbs`).
-//   node scripts/build_anki_verbs.js      (make anki-verbs)
+//   node scripts/build_anki_verbs.js              (make anki-verbs)
+//   node scripts/build_anki_verbs.js --week 3     (make week WEEK=3: sets study-plan.json's current week first)
 //
 // Nothing here is new data. Each verb's forms, group and highlighted letters are the aspect
 // fork's (aspect-fork.js on verbToShow()'s merge of the dictionary's cells), so the cards show
@@ -10,8 +11,8 @@
 //
 // The study plan (study-plan.json) gives each verb a week: its own, or the one after the last
 // for verbs it doesn't list. Sentences come out in the plan's aspect week, or with their verb if
-// that's later. `make push-verbs WEEK=n` releases weeks 1 to n in Anki and keeps the rest
-// suspended. Verbs come out by week, in the plan's order within a week, and the unlisted ones in
+// that's later. The plan's current week (`make week WEEK=n`) is released in Anki and the
+// later weeks are kept suspended. Verbs come out by week, in the plan's order within a week, and the unlisted ones in
 // the aspect forks page's group order, regular groups first and irregular last, so Anki's
 // new-card queue follows it. The file is committed, so a diff shows which cards a push will change.
 
@@ -25,6 +26,25 @@ const VD = require("../docs/javascripts/voice-drill.js");
 const DATA = path.join(__dirname, "../docs/data");
 const OUT = path.join(__dirname, "../exports/anki-verbs.json");
 const read = file => JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
+
+// --week n (or all) sets the plan's current week, editing only that line of the hand-laid file.
+const weekArg = process.argv.indexOf("--week");
+if (weekArg > 0) {
+  const value = process.argv[weekArg + 1] || "";
+  if (!/^([1-9]\d*|all)$/.test(value)) {
+    console.error(`--week must be a week number from 1, or "all", not "${value}"`);
+    process.exit(2);
+  }
+  const file = path.join(DATA, "study-plan.json");
+  const text = fs.readFileSync(file, "utf8");
+  const next = text.replace(/^"current": .*,$/m, `"current": ${value === "all" ? '"all"' : value},`);
+  if (next === text && !text.includes(`"current": ${value === "all" ? '"all"' : value},`)) {
+    console.error(`Couldn't find the "current" line in ${file}`);
+    process.exit(2);
+  }
+  fs.writeFileSync(file, next);
+  console.log(`Study plan: week ${value}`);
+}
 const sheet = read("verbs.json");
 const forms = read("verb-forms.json");
 const sentences = read("aspect-sentences.json").filter(s => s.tense === "past");
@@ -197,7 +217,9 @@ const strip = x => { const { order, ...rest } = x; return rest; };
 const groups = AF.GROUPS.filter(g => verbs.some(v => v.group === g.id)).map(({ id, name, rule, note }) => ({ id, name, rule, note }));
 // One item per line, like the other data files, so diffs show which cards changed.
 const lines = list => list.map(x => JSON.stringify(strip(x))).join(",\n");
-const planJSON = JSON.stringify({ weeks: plan.weeks.map(({ week, focus }) => ({ week, focus })), later });
+// The current week as a number: "all" is the week after the last, which releases every verb.
+const current = plan.current === "all" ? later : Number(plan.current) || 0;
+const planJSON = JSON.stringify({ weeks: plan.weeks.map(({ week, focus }) => ({ week, focus })), later, current });
 const json = `{
 "plan": ${planJSON},
 "groups": [

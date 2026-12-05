@@ -246,7 +246,7 @@ func TestVerbPushNeedsCardsPath(t *testing.T) {
 // is passive in the sheet, as είμαι is: the export decides which verbs are in.
 func planExport() verbs.Export {
 	export := testExport()
-	export.Plan = &verbs.Plan{Weeks: []verbs.PlanWeek{{Week: 1, Focus: "One"}, {Week: 2, Focus: "Two"}}, Later: 3}
+	export.Plan = &verbs.Plan{Weeks: []verbs.PlanWeek{{Week: 1, Focus: "One"}, {Week: 2, Focus: "Two"}}, Later: 3, Current: 1}
 	export.Verbs[0].Week = 1
 	export.Verbs[1].Week = 2
 	export.Verbs[2].Week = 3
@@ -254,10 +254,13 @@ func planExport() verbs.Export {
 	return export
 }
 
-func newPlanPusher(t *testing.T, client *fakeVerbAnki, week int) (*VerbPusher, *bytes.Buffer) {
+// newPlanPusher pushes planExport() with the plan's current week set to current; week overrides it.
+func newPlanPusher(t *testing.T, client *fakeVerbAnki, current, week int) (*VerbPusher, *bytes.Buffer) {
 	t.Helper()
 	p, out := newTestVerbPusher(t, client, nil)
-	p.config.Verbs.CardsPath = writeExport(t, planExport())
+	export := planExport()
+	export.Plan.Current = current
+	p.config.Verbs.CardsPath = writeExport(t, export)
 	p.sheets.(*testutil.MockSheetsClient).Rows[2][3] = "passive"
 	p.Week = week
 	return p, out
@@ -265,7 +268,7 @@ func newPlanPusher(t *testing.T, client *fakeVerbAnki, week int) (*VerbPusher, *
 
 func TestVerbPushReleasesByWeek(t *testing.T) {
 	client := newFakeVerbAnki()
-	p, out := newPlanPusher(t, client, 1)
+	p, out := newPlanPusher(t, client, 1, 0)
 	if err := p.Push(false); err != nil {
 		t.Fatal(err)
 	}
@@ -285,7 +288,7 @@ func TestVerbPushReleasesByWeek(t *testing.T) {
 
 	// Week 2 releases πίνω and the sentence. Going back to week 1 suspends them again, unless
 	// they've been reviewed.
-	p2, _ := newPlanPusher(t, client, 2)
+	p2, _ := newPlanPusher(t, client, 2, 0)
 	if err := p2.Push(false); err != nil {
 		t.Fatal(err)
 	}
@@ -293,7 +296,7 @@ func TestVerbPushReleasesByWeek(t *testing.T) {
 		t.Errorf("week 2: πίνω %v, sentence %v still suspended", pino.suspended, cloze.suspended)
 	}
 	pino.reviewed = true
-	p3, _ := newPlanPusher(t, client, 1)
+	p3, _ := newPlanPusher(t, client, 2, 1) // --week 1 overrides the plan's week 2
 	if err := p3.Push(false); err != nil {
 		t.Fatal(err)
 	}
@@ -302,9 +305,10 @@ func TestVerbPushReleasesByWeek(t *testing.T) {
 	}
 }
 
+// A plan with no current week (an export from before `make week`) suspends nothing.
 func TestVerbPushWithoutWeekLeavesSuspensionAlone(t *testing.T) {
 	client := newFakeVerbAnki()
-	p, out := newPlanPusher(t, client, 0)
+	p, out := newPlanPusher(t, client, 0, 0)
 	if err := p.Push(false); err != nil {
 		t.Fatal(err)
 	}
@@ -317,7 +321,7 @@ func TestVerbPushWithoutWeekLeavesSuspensionAlone(t *testing.T) {
 		t.Errorf("output:\n%s", out)
 	}
 
-	all, _ := newPlanPusher(t, client, AllWeeks)
+	all, _ := newPlanPusher(t, client, 0, AllWeeks)
 	client.notes[1].suspended = true
 	if err := all.Push(false); err != nil {
 		t.Fatal(err)

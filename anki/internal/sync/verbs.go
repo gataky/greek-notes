@@ -40,10 +40,11 @@ const AllWeeks = 1 << 20
 // back to the sheet. A note is updated only when its fields or group tag differ. Notes whose verb
 // or sentence is gone are listed, never deleted, since that would lose their review history.
 //
-// With Week set, it follows the study plan: the new cards of weeks 1 to Week are unsuspended and
+// It follows the study plan's current week: the new cards of weeks 1 to it are unsuspended and
 // later weeks' new cards are suspended. Cards that have been reviewed are never touched.
 type VerbPusher struct {
-	// Week is the study plan's current week: 0 to leave suspension alone, AllWeeks for everything.
+	// Week overrides the study plan's current week for this push: 0 to use the plan's, AllWeeks
+	// for everything.
 	Week int
 
 	sheets SheetsClientInterface
@@ -435,16 +436,20 @@ func mergeTags(current, ours []string) []string {
 	return append(out, ours...)
 }
 
-// release follows the study plan: it unsuspends the new cards of weeks 1 to p.Week and suspends
-// the new cards of later weeks. Cards that have been reviewed are left as they are, so going back
-// a week never hides one, and neither does a card suspended by hand once it has been reviewed (a
-// leech). It returns a line for the summary.
+// release follows the study plan: it unsuspends the new cards of weeks 1 to the current week (or
+// p.Week) and suspends the new cards of later weeks. Cards that have been reviewed are left as they
+// are, so going back a week never hides one, and neither does a card suspended by hand once it has
+// been reviewed (a leech). It returns a line for the summary.
 func (p *VerbPusher) release(plan *verbs.Plan, noteWeeks map[int64]int, dryRun bool) (string, error) {
 	if plan == nil || len(noteWeeks) == 0 {
 		return "", nil
 	}
-	if p.Week <= 0 {
-		return "Study plan: no week chosen, so nothing is suspended. Start with `make push-verbs WEEK=1`.", nil
+	week := p.Week
+	if week <= 0 {
+		week = plan.Current
+	}
+	if week <= 0 {
+		return "Study plan: no week chosen, so nothing is suspended. Start with `make week WEEK=1`.", nil
 	}
 
 	cards, err := p.anki.CardsOfNotes(slices.Sorted(maps.Keys(noteWeeks)))
@@ -454,11 +459,10 @@ func (p *VerbPusher) release(plan *verbs.Plan, noteWeeks map[int64]int, dryRun b
 	var suspend, unsuspend []int64
 	toLearn, held := 0, 0
 	for _, c := range cards {
-		week := noteWeeks[c.NoteID]
-		if !c.New || week == 0 {
+		if !c.New || noteWeeks[c.NoteID] == 0 {
 			continue
 		}
-		if week <= p.Week {
+		if noteWeek := noteWeeks[c.NoteID]; noteWeek <= week {
 			toLearn++
 			if c.Suspended {
 				unsuspend = append(unsuspend, c.ID)
@@ -480,9 +484,9 @@ func (p *VerbPusher) release(plan *verbs.Plan, noteWeeks map[int64]int, dryRun b
 	}
 
 	where := "all weeks"
-	if p.Week < plan.Later {
-		where = fmt.Sprintf("week %d", p.Week)
-		if focus := plan.Focus(p.Week); focus != "" {
+	if week < plan.Later {
+		where = fmt.Sprintf("week %d", week)
+		if focus := plan.Focus(week); focus != "" {
 			where += " (" + focus + ")"
 		}
 	}
