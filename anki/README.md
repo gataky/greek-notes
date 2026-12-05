@@ -36,10 +36,20 @@ verbs:
   # cloze_deck: "Greek Verbs::Aspect"
 ```
 
-- Notes are matched in Anki by the present (or verb + sentence), so nothing is written to the sheet. The sheet decides which verbs are in (`part of speech` = verb, `voice` = active) and gives their meaning.
+- Notes are matched in Anki by the present (or verb + sentence), so nothing is written to the sheet. The export decides which verbs are in (the sheet's active verbs, plus the study plan's others such as είμαι), the sheet must list them as verbs (`part of speech` = verb), and it gives their meaning.
+- **Study plan:** the repo's `docs/data/study-plan.json` puts verbs in weeks, and the aspect sentences in one week of their own. Notes are tagged `plan::week-1`, `plan::week-2`, … and `plan::later` for verbs the plan doesn't list. To release the plan a week at a time:
+
+  ```sh
+  make push-verbs WEEK=1 DRY=1   # preview
+  make push-verbs WEEK=1         # weeks after 1 are suspended
+  make push-verbs WEEK=2         # next week: unsuspends week 2
+  make push-verbs WEEK=all       # everything
+  ```
+
+  The week is saved in `~/.config/sync/verbs-week`, so `make push-verbs` and `make anki` keep it. Only new cards are suspended or unsuspended. A card you've reviewed is left alone, even if you go back a week.
 - A note is updated only when its content changed. Your own tags (marked, leech) are kept.
 - Notes that are no longer in the export are listed, never deleted.
-- New notes are created regular groups first and irregular last, which becomes Anki's new-card order.
+- New notes are created in the study plan's order (by week), then regular groups first and irregular last, which becomes Anki's new-card order.
 - Each note is tagged `aspect::<group>` (`aspect::dentals`). A filtered deck on `tag:aspect::dentals` drills one group.
 - Audio uses the configured TTS provider. The present reuses the vocabulary card's file. The forms and sentences get files named `verbs-<hash>-<provider>.mp3`.
 

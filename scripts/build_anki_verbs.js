@@ -8,9 +8,12 @@
 // aspect drill's past-tense ones (aspect-sentences.json), with the answer found the way the
 // drill finds it.
 //
-// Verbs come out in the aspect forks page's group order, regular groups first and irregular
-// last, so Anki's new-card queue follows it. The file is committed, so a diff shows which cards
-// a push will change.
+// The study plan (study-plan.json) gives each verb a week: its own, or the one after the last
+// for verbs it doesn't list. Sentences come out in the plan's aspect week, or with their verb if
+// that's later. `make push-verbs WEEK=n` releases weeks 1 to n in Anki and keeps the rest
+// suspended. Verbs come out by week, in the plan's order within a week, and the unlisted ones in
+// the aspect forks page's group order, regular groups first and irregular last, so Anki's
+// new-card queue follows it. The file is committed, so a diff shows which cards a push will change.
 
 const fs = require("fs");
 const path = require("path");
@@ -25,6 +28,7 @@ const read = file => JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
 const sheet = read("verbs.json");
 const forms = read("verb-forms.json");
 const sentences = read("aspect-sentences.json").filter(s => s.tense === "past");
+const plan = read("study-plan.json");
 
 // Groups whose aorist doesn't look like the present, so reading it needs its own card.
 const RECOGNIZE = new Set(["irregular", "strong", "no-perf"]);
@@ -36,8 +40,34 @@ const REASONS = {
 const groupOrder = new Map(AF.GROUPS.map((g, i) => [g.id, i]));
 const problems = [];
 
+// Each listed verb's week and its place in that week. Unlisted verbs come in the week after the last.
+const planned = new Map();
+plan.weeks.forEach(w => w.verbs.forEach((verb, i) => {
+  if (planned.has(verb)) problems.push(`study-plan.json lists ${verb} twice`);
+  planned.set(verb, { week: w.week, index: i });
+}));
+const later = Math.max(...plan.weeks.map(w => w.week)) + 1;
+const aspectWeek = (plan.weeks.find(w => w.aspect) || { week: 1 }).week;
+
 // "*answered*" marks the verb in the drill's English; the card doesn't need the marks.
 const unmark = en => en.replace(/\*/g, "");
+
+// The card for a plan verb that isn't active (είμαι, έρχομαι). analyse() draws no fork for a
+// -μαι verb, so the card shows the dictionary's 1st singular forms with no highlights.
+function plainFork(conjugation) {
+  const first = (tense, aspect) => {
+    const forms = ((conjugation.indicative[tense] || {})[aspect] || [])[0] || [];
+    return forms.length ? VD.expand(forms[0])[0] : "";
+  };
+  const present = first("present", "continuous") || conjugation.greek;
+  const imperfect = first("past", "continuous");
+  const aorist = first("past", "simple");
+  return {
+    group: aorist ? "irregular" : "no-perf",
+    present, imperfect, aorist,
+    future: (aorist ? first("future", "simple") : "") || first("future", "continuous"),
+  };
+}
 
 // The answer word in a Greek sentence, wrapped as a cloze with the dictionary form as its
 // hint. The drill's answersIn() gives it lowercased, so it's found again in the original text
@@ -52,13 +82,49 @@ function cloze(s, conjugation) {
   return `${s.el.slice(0, index)}{{c1::${word}::${s.verb}}}${s.el.slice(index + word.length)}`;
 }
 
+// The irregular group's note is written for the aspect forks page, which draws no fork for them.
+const groupNote = group => group.note.replace("These don't get a fork: their stems", "Their stems");
+
+function plainVerb(entry, shown, inPlan) {
+  const f = plainFork(shown.conjugation);
+  const group = AF.GROUP[f.group];
+  return {
+    greek: entry.greek,
+    english: entry.english,
+    group: f.group,
+    groupName: group.name,
+    groupRule: group.rule,
+    groupNote: groupNote(group),
+    week: inPlan.week,
+    order: [inPlan.week, inPlan.index, 0],
+    present: f.present,
+    imperfect: f.imperfect,
+    aorist: f.aorist,
+    future: f.future,
+    marked: {
+      present: AF.markHTML(f.present),
+      imperfect: AF.markHTML(f.imperfect),
+      aorist: f.aorist ? AF.markHTML(f.aorist) : "",
+      future: AF.markHTML(f.future),
+    },
+    notes: [],
+    recognize: f.aorist || f.imperfect,
+    example: null,
+  };
+}
+
 const verbs = [];
 const clozes = [];
 const seen = new Set();
 sheet.forEach((entry, sheetIndex) => {
-  if (entry.voice !== "active" || seen.has(entry.greek)) return;
+  const inPlan = planned.get(entry.greek);
+  if ((entry.voice !== "active" && !inPlan) || seen.has(entry.greek)) return;
   seen.add(entry.greek);
   const shown = VF.verbToShow(entry.greek, { sheet, forms });
+  if (shown && entry.voice !== "active") {
+    verbs.push(plainVerb(entry, shown, inPlan));
+    return;
+  }
   const fork = shown && AF.analyse(shown.conjugation, shown.verb);
   if (!fork || fork.group === "missing") {
     problems.push(`${entry.greek}: the dictionary and the word list don't give its past and future forms, so it has no card`);
@@ -69,6 +135,8 @@ sheet.forEach((entry, sheetIndex) => {
   const notes = [...fork.notes];
   if (generated.length) notes.push(`Not in the dictionary, so generated by rule: the ${generated.join(", ")}.`);
 
+  const week = inPlan ? inPlan.week : later;
+  const order = inPlan ? [week, inPlan.index, 0] : [week, groupOrder.get(fork.group), sheetIndex];
   const own = sentences.filter(s => s.verb === entry.greek);
   const example = own.find(s => s.aspect === "simple") || own[0];
   for (const s of own) {
@@ -78,7 +146,7 @@ sheet.forEach((entry, sheetIndex) => {
       continue;
     }
     clozes.push({
-      verb: entry.greek, group: fork.group, order: [groupOrder.get(fork.group), sheetIndex],
+      verb: entry.greek, group: fork.group, week: Math.max(week, aspectWeek), order,
       aspect: s.aspect, reason: REASONS[s.reason] || s.reason,
       // The English keeps the drill's *marks* around the verb: the card shows it in bold, so
       // the front says who did it, which the Greek often doesn't.
@@ -94,8 +162,9 @@ sheet.forEach((entry, sheetIndex) => {
     groupName: group.name,
     groupRule: group.rule,
     // The irregular group's note is written for the aspect forks page, which draws no fork for them.
-    groupNote: group.note.replace("These don't get a fork: their stems", "Their stems"),
-    order: [groupOrder.get(fork.group), sheetIndex],
+    groupNote: groupNote(group),
+    week,
+    order,
     // 1st singular forms, plain and with the fork's highlights as HTML spans.
     present: fork.present ? AF.plainText(fork.present) : entry.greek,
     imperfect: AF.plainText(fork.imperfect),
@@ -114,16 +183,23 @@ sheet.forEach((entry, sheetIndex) => {
   });
 });
 
-const byOrder = (a, b) => a.order[0] - b.order[0] || a.order[1] - b.order[1];
+for (const [verb] of planned) {
+  if (!verbs.some(v => v.greek === verb)) problems.push(`${verb} is in study-plan.json but has no card: is it spelled as in the sheet?`);
+}
+
+const byOrder = (a, b) => a.order[0] - b.order[0] || a.order[1] - b.order[1] || a.order[2] - b.order[2];
 verbs.sort(byOrder);
-// Within a verb, the continuous sentence before the simple one, as the drill pairs them.
-clozes.sort((a, b) => byOrder(a, b) || (a.aspect === b.aspect ? 0 : a.aspect === "continuous" ? -1 : 1));
+// Sentences by week, then their verbs' order, the continuous sentence before the simple one, as
+// the drill pairs them.
+clozes.sort((a, b) => a.week - b.week || byOrder(a, b) || (a.aspect === b.aspect ? 0 : a.aspect === "continuous" ? -1 : 1));
 const strip = x => { const { order, ...rest } = x; return rest; };
 
 const groups = AF.GROUPS.filter(g => verbs.some(v => v.group === g.id)).map(({ id, name, rule, note }) => ({ id, name, rule, note }));
 // One item per line, like the other data files, so diffs show which cards changed.
 const lines = list => list.map(x => JSON.stringify(strip(x))).join(",\n");
+const planJSON = JSON.stringify({ weeks: plan.weeks.map(({ week, focus }) => ({ week, focus })), later });
 const json = `{
+"plan": ${planJSON},
 "groups": [
 ${lines(groups)}
 ],

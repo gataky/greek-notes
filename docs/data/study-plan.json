@@ -1,0 +1,12 @@
+{
+"about": "The order the Greek Verbs deck in Anki releases its cards: scripts/build_anki_verbs.js gives each verb and sentence its week, and `make push-verbs WEEK=n` releases weeks 1 to n. Verbs not listed here come after the last week. A listed verb that isn't an active verb in the sheet (είμαι, έρχομαι) gets a card anyway.",
+"weeks": [
+{"week": 1, "focus": "Endings, stress rule, one-form verbs", "verbs": ["είμαι", "έχω", "θέλω", "ξέρω"]},
+{"week": 2, "focus": "Regular -ω pasts from the future stem", "verbs": ["αγοράζω", "διαβάζω", "αρχίζω", "παίζω", "αλλάζω", "δουλεύω", "ταξιδεύω", "γράφω", "πληρώνω", "κλείνω", "ανοίγω", "ψάχνω"]},
+{"week": 3, "focus": "-άω / -ώ pasts in -ησα, plus exceptions", "verbs": ["μιλάω", "ρωτάω", "απαντάω", "τηλεφωνάω", "περπατάω", "ζω", "μπορώ", "ξεχνώ", "περνάω"]},
+{"week": 4, "focus": "Irregulars: daily life", "verbs": ["κάνω", "πάω", "λέω", "βλέπω", "τρώω", "πίνω"]},
+{"week": 5, "focus": "Irregulars: coming and going", "verbs": ["παίρνω", "βρίσκω", "έρχομαι", "φεύγω", "βγαίνω", "μαθαίνω", "καταλαβαίνω"]},
+{"week": 6, "focus": "Imperfect vs simple past: the aspect sentences", "aspect": true, "verbs": []},
+{"week": 7, "focus": "More verbs that follow known patterns, and two -ομαι verbs with active pasts", "verbs": ["ακούω", "δίνω", "βάζω", "στέλνω", "φέρνω", "μένω", "μπαίνω", "ανεβαίνω", "κατεβαίνω", "κάθομαι", "γίνομαι"]}
+]
+}

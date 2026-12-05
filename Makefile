@@ -11,7 +11,8 @@ DICT_URL    := https://github.com/gataky/greek-notes/releases/download/dictionar
 DICT_SHA256 := c2c15db29f60f070f045dd86102a55e7d86e1078e06925acb0989b022cb1d4e8
 
 # The Anki sync tool (Go) in anki/. Its config and keys live in ~/.config/sync/, not here.
-# DRY=1 makes the push targets preview what they'd change.
+# DRY=1 makes the push targets preview what they'd change. WEEK=n (or all) makes push-verbs
+# release the study plan (docs/data/study-plan.json) up to week n; the week is saved for later pushes.
 ANKI        := anki/sync
 DRY_RUN     := $(if $(DRY),--dry-run)
 
@@ -100,8 +101,8 @@ anki-test: ## Run the Anki sync tool's Go tests
 push-words: anki-build ## Push the words tab to the Greek deck in Anki (DRY=1 to preview)
 	$(ANKI) push $(DRY_RUN)
 
-push-verbs: anki-build anki-verbs ## Push exports/anki-verbs.json to the Greek Verbs deck (DRY=1 to preview)
-	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" $(DRY_RUN)
+push-verbs: anki-build anki-verbs ## Push exports/anki-verbs.json to the Greek Verbs deck (DRY=1 to preview, WEEK=n to release the study plan to week n)
+	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" $(if $(WEEK),--week $(WEEK)) $(DRY_RUN)
 
 anki: sync push-words push-verbs ## After editing the sheet: pull it, check it, push both decks (DRY=1 to preview)
 

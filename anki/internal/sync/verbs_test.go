@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -28,6 +29,8 @@ type fakeVerbAnki struct {
 type fakeNote struct {
 	deck, model string
 	info        anki.NoteInfo
+	// One card per note, as its ID: new until reviewed is set.
+	reviewed, suspended bool
 }
 
 func newFakeVerbAnki() *fakeVerbAnki { return &fakeVerbAnki{notes: map[int64]*fakeNote{}, nextID: 1} }
@@ -49,13 +52,28 @@ func (f *fakeVerbAnki) NotesOfType(model string) ([]anki.NoteInfo, error) {
 func (f *fakeVerbAnki) CreateNote(deck, model string, fields map[string]string, tags []string) (int64, error) {
 	id := f.nextID
 	f.nextID++
-	f.notes[id] = &fakeNote{deck, model, anki.NoteInfo{ID: id, Fields: fields, Tags: tags}}
+	f.notes[id] = &fakeNote{deck: deck, model: model, info: anki.NoteInfo{ID: id, Fields: fields, Tags: tags}}
 	return id, nil
 }
 func (f *fakeVerbAnki) UpdateNote(id int64, fields map[string]string, tags []string) error {
 	f.updates++
 	f.notes[id].info.Fields = fields
 	f.notes[id].info.Tags = tags
+	return nil
+}
+func (f *fakeVerbAnki) CardsOfNotes(ids []int64) ([]anki.CardInfo, error) {
+	var out []anki.CardInfo
+	for _, id := range ids {
+		if n, ok := f.notes[id]; ok {
+			out = append(out, anki.CardInfo{ID: id, NoteID: id, New: !n.reviewed, Suspended: n.suspended})
+		}
+	}
+	return out, nil
+}
+func (f *fakeVerbAnki) SetSuspended(cards []int64, suspend bool) error {
+	for _, id := range cards {
+		f.notes[id].suspended = suspend
+	}
 	return nil
 }
 func (f *fakeVerbAnki) StoreAudioFile(name string, data []byte) error {
@@ -156,7 +174,7 @@ func TestVerbPushCreatesThenLeavesUnchanged(t *testing.T) {
 	if len(tts.spoken) != 5 { // 2 presents, 2 form lists, 1 sentence
 		t.Errorf("spoke %v", tts.spoken)
 	}
-	if !strings.Contains(out.String(), "τρέχω is in anki-verbs.json but isn't an active verb in the sheet") {
+	if !strings.Contains(out.String(), "τρέχω is in anki-verbs.json but isn't a verb in the sheet") {
 		t.Errorf("output doesn't mention τρέχω:\n%s", out)
 	}
 
@@ -221,5 +239,90 @@ func TestVerbPushNeedsCardsPath(t *testing.T) {
 	p := NewVerbPusher(testSheet(), newFakeVerbAnki(), nil, &models.Config{}, logging.NewSyncLogger(logging.Silent, &bytes.Buffer{}), &bytes.Buffer{})
 	if err := p.Push(true); err == nil || !strings.Contains(err.Error(), "verbs.cards_path") {
 		t.Errorf("err = %v", err)
+	}
+}
+
+// The study plan: γράφω in week 1, πίνω in week 2, the sentence in week 2 (the aspect week). πίνω
+// is passive in the sheet, as είμαι is: the export decides which verbs are in.
+func planExport() verbs.Export {
+	export := testExport()
+	export.Plan = &verbs.Plan{Weeks: []verbs.PlanWeek{{Week: 1, Focus: "One"}, {Week: 2, Focus: "Two"}}, Later: 3}
+	export.Verbs[0].Week = 1
+	export.Verbs[1].Week = 2
+	export.Verbs[2].Week = 3
+	export.Cloze[0].Week = 2
+	return export
+}
+
+func newPlanPusher(t *testing.T, client *fakeVerbAnki, week int) (*VerbPusher, *bytes.Buffer) {
+	t.Helper()
+	p, out := newTestVerbPusher(t, client, nil)
+	p.config.Verbs.CardsPath = writeExport(t, planExport())
+	p.sheets.(*testutil.MockSheetsClient).Rows[2][3] = "passive"
+	p.Week = week
+	return p, out
+}
+
+func TestVerbPushReleasesByWeek(t *testing.T) {
+	client := newFakeVerbAnki()
+	p, out := newPlanPusher(t, client, 1)
+	if err := p.Push(false); err != nil {
+		t.Fatal(err)
+	}
+	grapho, pino, cloze := client.notes[1], client.notes[2], client.notes[3]
+	if pino.info.Fields["Present"] != "πίνω" {
+		t.Fatalf("πίνω (passive in the sheet, in the export) wasn't created: %+v", pino)
+	}
+	if grapho.suspended || !pino.suspended || !cloze.suspended {
+		t.Errorf("week 1: suspended γράφω %v, πίνω %v, sentence %v; want only the later weeks", grapho.suspended, pino.suspended, cloze.suspended)
+	}
+	if !slices.Contains(grapho.info.Tags, "plan::week-1") || !slices.Contains(cloze.info.Tags, "plan::week-2") {
+		t.Errorf("tags: γράφω %v, sentence %v", grapho.info.Tags, cloze.info.Tags)
+	}
+	if !strings.Contains(out.String(), "Study plan, week 1 (One): 1 new cards released, 2 held back; 0 unsuspended, 2 suspended.") {
+		t.Errorf("output:\n%s", out)
+	}
+
+	// Week 2 releases πίνω and the sentence. Going back to week 1 suspends them again, unless
+	// they've been reviewed.
+	p2, _ := newPlanPusher(t, client, 2)
+	if err := p2.Push(false); err != nil {
+		t.Fatal(err)
+	}
+	if pino.suspended || cloze.suspended {
+		t.Errorf("week 2: πίνω %v, sentence %v still suspended", pino.suspended, cloze.suspended)
+	}
+	pino.reviewed = true
+	p3, _ := newPlanPusher(t, client, 1)
+	if err := p3.Push(false); err != nil {
+		t.Fatal(err)
+	}
+	if pino.suspended || !cloze.suspended {
+		t.Errorf("back to week 1: πίνω (reviewed) suspended %v, sentence suspended %v", pino.suspended, cloze.suspended)
+	}
+}
+
+func TestVerbPushWithoutWeekLeavesSuspensionAlone(t *testing.T) {
+	client := newFakeVerbAnki()
+	p, out := newPlanPusher(t, client, 0)
+	if err := p.Push(false); err != nil {
+		t.Fatal(err)
+	}
+	for id, n := range client.notes {
+		if n.suspended {
+			t.Errorf("note %d suspended", id)
+		}
+	}
+	if !strings.Contains(out.String(), "no week chosen") {
+		t.Errorf("output:\n%s", out)
+	}
+
+	all, _ := newPlanPusher(t, client, AllWeeks)
+	client.notes[1].suspended = true
+	if err := all.Push(false); err != nil {
+		t.Fatal(err)
+	}
+	if client.notes[1].suspended {
+		t.Error("all weeks left γράφω suspended")
 	}
 }

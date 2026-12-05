@@ -25,7 +25,12 @@ type VerbAnkiClient interface {
 	CreateNote(deckName, modelName string, fields map[string]string, tags []string) (int64, error)
 	UpdateNote(noteID int64, fields map[string]string, tags []string) error
 	StoreAudioFile(filename string, audioData []byte) error
+	CardsOfNotes(noteIDs []int64) ([]anki.CardInfo, error)
+	SetSuspended(cardIDs []int64, suspend bool) error
 }
+
+// AllWeeks releases every week of the study plan, and the verbs it doesn't list.
+const AllWeeks = 1 << 20
 
 // VerbPusher pushes the verb deck: a "Greek verb" note for each active verb in the sheet, and a
 // "Greek aspect" cloze note for each of its past-tense sentences. The forms and sentences come
@@ -34,7 +39,13 @@ type VerbAnkiClient interface {
 // Notes are matched in Anki on a key field (the present, or verb|sentence), so nothing is written
 // back to the sheet. A note is updated only when its fields or group tag differ. Notes whose verb
 // or sentence is gone are listed, never deleted, since that would lose their review history.
+//
+// With Week set, it follows the study plan: the new cards of weeks 1 to Week are unsuspended and
+// later weeks' new cards are suspended. Cards that have been reviewed are never touched.
 type VerbPusher struct {
+	// Week is the study plan's current week: 0 to leave suspension alone, AllWeeks for everything.
+	Week int
+
 	sheets SheetsClientInterface
 	anki   VerbAnkiClient
 	tts    TTSClientInterface
@@ -108,11 +119,16 @@ func (p *VerbPusher) Push(dryRun bool) error {
 		}
 	}
 
-	verbCounts, err := p.syncNotes(verbs.VerbModelName, cfg.Deck, verbNotes, dryRun)
+	noteWeeks := make(map[int64]int)
+	verbCounts, err := p.syncNotes(verbs.VerbModelName, cfg.Deck, verbNotes, noteWeeks, dryRun)
 	if err != nil {
 		return err
 	}
-	clozeCounts, err := p.syncNotes(verbs.ClozeModelName, cfg.ClozeDeck, clozeNotes, dryRun)
+	clozeCounts, err := p.syncNotes(verbs.ClozeModelName, cfg.ClozeDeck, clozeNotes, noteWeeks, dryRun)
+	if err != nil {
+		return err
+	}
+	planLine, err := p.release(export.Plan, noteWeeks, dryRun)
 	if err != nil {
 		return err
 	}
@@ -123,6 +139,9 @@ func (p *VerbPusher) Push(dryRun bool) error {
 	}
 	fmt.Fprintf(p.out, "%sVerbs (%s): %s\n", prefix, cfg.Deck, verbCounts)
 	fmt.Fprintf(p.out, "%sAspect sentences (%s): %s\n", prefix, cfg.ClozeDeck, clozeCounts)
+	if planLine != "" {
+		fmt.Fprintf(p.out, "%s%s\n", prefix, planLine)
+	}
 	for _, n := range p.notices {
 		fmt.Fprintf(p.out, "  ! %s\n", n)
 	}
@@ -138,9 +157,15 @@ func (p *VerbPusher) notice(format string, args ...any) {
 	p.logger.Warn("%s", msg)
 }
 
-// readSheetVerbs returns the sheet's active verbs by their Greek. A verb on several rows gets its
+// sheetVerb is a verb in the sheet, with whether it's active.
+type sheetVerb struct {
+	verbs.SheetVerb
+	active bool
+}
+
+// readSheetVerbs returns the sheet's verbs by their Greek. A verb on several rows gets its
 // meanings joined, as greek-notes' verbs.json does, and the first examples given.
-func (p *VerbPusher) readSheetVerbs() (map[string]verbs.SheetVerb, error) {
+func (p *VerbPusher) readSheetVerbs() (map[string]sheetVerb, error) {
 	rows, err := p.sheets.ReadSheet(p.config.GoogleSheetID, p.config.SheetName)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read sheet: %w", err)
@@ -153,7 +178,7 @@ func (p *VerbPusher) readSheetVerbs() (map[string]verbs.SheetVerb, error) {
 		return nil, fmt.Errorf("sheet validation failed: %w", err)
 	}
 
-	out := make(map[string]verbs.SheetVerb)
+	out := make(map[string]sheetVerb)
 	for i := 1; i < len(rows); i++ {
 		if len(rows[i]) == 0 {
 			continue
@@ -162,8 +187,7 @@ func (p *VerbPusher) readSheetVerbs() (map[string]verbs.SheetVerb, error) {
 		if err != nil {
 			return nil, err
 		}
-		if !strings.EqualFold(strings.TrimSpace(card.PartOfSpeech), "verb") ||
-			!strings.EqualFold(strings.TrimSpace(card.Voice), "active") {
+		if !strings.EqualFold(strings.TrimSpace(card.PartOfSpeech), "verb") {
 			continue
 		}
 		greek := strings.TrimSpace(card.Greek)
@@ -178,34 +202,48 @@ func (p *VerbPusher) readSheetVerbs() (map[string]verbs.SheetVerb, error) {
 		if v.Examples == "" {
 			v.Examples = card.Examples
 		}
+		if strings.EqualFold(strings.TrimSpace(card.Voice), "active") {
+			v.active = true
+		}
 		out[greek] = v
 	}
 	return out, nil
 }
 
-// buildNotes joins the export with the sheet: a verb gets notes only if it's an active verb in both.
-func (p *VerbPusher) buildNotes(export *verbs.Export, sheetVerbs map[string]verbs.SheetVerb) (verbNotes, clozeNotes []verbs.Note) {
+// buildNotes joins the export with the sheet: a verb gets notes only if the sheet has it. The
+// export has the sheet's active verbs, and the study plan's other verbs (είμαι).
+func (p *VerbPusher) buildNotes(export *verbs.Export, sheetVerbs map[string]sheetVerb) (verbNotes, clozeNotes []verbs.Note) {
 	kept := make(map[string]bool)
 	for _, v := range export.Verbs {
 		sv, ok := sheetVerbs[v.Greek]
 		if !ok {
-			p.notice("%s is in anki-verbs.json but isn't an active verb in the sheet, so it's skipped (run `make sync` in greek-notes)", v.Greek)
+			p.notice("%s is in anki-verbs.json but isn't a verb in the sheet, so it's skipped (run `make sync` in greek-notes)", v.Greek)
 			continue
 		}
 		kept[v.Greek] = true
-		verbNotes = append(verbNotes, verbs.VerbNote(v, sv))
+		verbNotes = append(verbNotes, withWeekTag(export.Plan, verbs.VerbNote(v, sv.SheetVerb)))
 	}
 	for _, greek := range slices.Sorted(maps.Keys(sheetVerbs)) {
-		if !kept[greek] {
+		if sheetVerbs[greek].active && !kept[greek] {
 			p.notice("%s is an active verb in the sheet but not in anki-verbs.json yet (run `make sync` in greek-notes)", greek)
 		}
 	}
 	for _, c := range export.Cloze {
 		if kept[c.Verb] {
-			clozeNotes = append(clozeNotes, verbs.ClozeNote(c))
+			clozeNotes = append(clozeNotes, withWeekTag(export.Plan, verbs.ClozeNote(c)))
 		}
 	}
 	return verbNotes, clozeNotes
+}
+
+// withWeekTag adds the study plan's week tag to a note. An export without a plan adds none.
+func withWeekTag(plan *verbs.Plan, note verbs.Note) verbs.Note {
+	if plan != nil && note.Week > 0 {
+		note.Tags = append(note.Tags, plan.WeekTag(note.Week))
+	} else {
+		note.Week = 0
+	}
+	return note
 }
 
 // pendingAudio is a sound file a note refers to that isn't in Anki's media folder yet.
@@ -214,8 +252,8 @@ type pendingAudio struct {
 }
 
 // syncNotes creates and updates one note type's notes, in the given order (which becomes Anki's
-// new-card order for created notes).
-func (p *VerbPusher) syncNotes(model, deck string, notes []verbs.Note, dryRun bool) (noteCounts, error) {
+// new-card order for created notes). It records each note's study plan week in noteWeeks.
+func (p *VerbPusher) syncNotes(model, deck string, notes []verbs.Note, noteWeeks map[int64]int, dryRun bool) (noteCounts, error) {
 	var counts noteCounts
 	existing, err := p.anki.NotesOfType(model)
 	if err != nil {
@@ -250,6 +288,9 @@ func (p *VerbPusher) syncNotes(model, deck string, notes []verbs.Note, dryRun bo
 			}
 		}
 		tags := mergeTags(current.Tags, note.Tags)
+		if exists && note.Week > 0 {
+			noteWeeks[current.ID] = note.Week
+		}
 
 		if exists && len(pending) == 0 && fieldsMatch(current.Fields, fields) && tagsMatch(current.Tags, tags) {
 			counts.unchanged++
@@ -289,10 +330,14 @@ func (p *VerbPusher) syncNotes(model, deck string, notes []verbs.Note, dryRun bo
 			p.logger.Info("Updated %s %q", model, note.Label)
 			counts.updated++
 		} else {
-			if _, err := p.anki.CreateNote(deck, model, fields, tags); err != nil {
+			id, err := p.anki.CreateNote(deck, model, fields, tags)
+			if err != nil {
 				p.logger.Error("%s %q: %v", model, note.Label, err)
 				counts.failed++
 				continue
+			}
+			if note.Week > 0 {
+				noteWeeks[id] = note.Week
 			}
 			p.logger.Info("Created %s %q", model, note.Label)
 			counts.created++
@@ -378,15 +423,71 @@ func fieldsMatch(current, want map[string]string) bool {
 }
 
 // mergeTags keeps a note's own tags (marked, leech, anything added by hand) and replaces its
-// aspect:: tags with ours.
+// aspect:: and plan:: tags with ours.
 func mergeTags(current, ours []string) []string {
 	var out []string
 	for _, t := range current {
-		if !strings.HasPrefix(strings.ToLower(t), "aspect::") {
+		lower := strings.ToLower(t)
+		if !strings.HasPrefix(lower, "aspect::") && !strings.HasPrefix(lower, verbs.PlanTagPrefix) {
 			out = append(out, t)
 		}
 	}
 	return append(out, ours...)
+}
+
+// release follows the study plan: it unsuspends the new cards of weeks 1 to p.Week and suspends
+// the new cards of later weeks. Cards that have been reviewed are left as they are, so going back
+// a week never hides one, and neither does a card suspended by hand once it has been reviewed (a
+// leech). It returns a line for the summary.
+func (p *VerbPusher) release(plan *verbs.Plan, noteWeeks map[int64]int, dryRun bool) (string, error) {
+	if plan == nil || len(noteWeeks) == 0 {
+		return "", nil
+	}
+	if p.Week <= 0 {
+		return "Study plan: no week chosen, so nothing is suspended. Start with `make push-verbs WEEK=1`.", nil
+	}
+
+	cards, err := p.anki.CardsOfNotes(slices.Sorted(maps.Keys(noteWeeks)))
+	if err != nil {
+		return "", err
+	}
+	var suspend, unsuspend []int64
+	toLearn, held := 0, 0
+	for _, c := range cards {
+		week := noteWeeks[c.NoteID]
+		if !c.New || week == 0 {
+			continue
+		}
+		if week <= p.Week {
+			toLearn++
+			if c.Suspended {
+				unsuspend = append(unsuspend, c.ID)
+			}
+		} else {
+			held++
+			if !c.Suspended {
+				suspend = append(suspend, c.ID)
+			}
+		}
+	}
+	if !dryRun {
+		if err := p.anki.SetSuspended(unsuspend, false); err != nil {
+			return "", err
+		}
+		if err := p.anki.SetSuspended(suspend, true); err != nil {
+			return "", err
+		}
+	}
+
+	where := "all weeks"
+	if p.Week < plan.Later {
+		where = fmt.Sprintf("week %d", p.Week)
+		if focus := plan.Focus(p.Week); focus != "" {
+			where += " (" + focus + ")"
+		}
+	}
+	return fmt.Sprintf("Study plan, %s: %d new cards released, %d held back; %d unsuspended, %d suspended.",
+		where, toLearn, held, len(unsuspend), len(suspend)), nil
 }
 
 // tagsMatch compares tags as sets, ignoring case as Anki does.

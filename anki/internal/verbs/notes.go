@@ -29,6 +29,7 @@ type Note struct {
 	Fields map[string]string
 	Tags   []string
 	Audio  []Audio
+	Week   int // in the study plan, 0 for none
 }
 
 // KeyField is the field a note type's notes are matched on: a verb's present, or a sentence's verb|Greek.
@@ -99,6 +100,7 @@ func VerbNote(v Verb, sheet SheetVerb) Note {
 			{Field: "PresentAudio", Text: v.Present, Word: true},
 			{Field: "FormsAudio", Text: strings.Join(spoken, ", ")},
 		},
+		Week: v.Week,
 	}
 }
 
@@ -123,6 +125,7 @@ func ClozeNote(c Cloze) Note {
 		},
 		Tags:  []string{tagPrefix + c.Group},
 		Audio: []Audio{{Field: "Audio", Text: c.El}},
+		Week:  c.Week,
 	}
 }
 

@@ -17,10 +17,46 @@ import (
 
 // Export is the content of anki-verbs.json.
 type Export struct {
+	Plan   *Plan   `json:"plan"`
 	Groups []Group `json:"groups"`
 	Verbs  []Verb  `json:"verbs"`
 	Cloze  []Cloze `json:"cloze"`
 }
+
+// Plan is the study plan's weeks (docs/data/study-plan.json). Every verb and sentence has a week:
+// the plan's, or Later for the verbs it doesn't list. The sync tags notes with their week and
+// releases weeks 1 to n (`sync verbs --week n`), keeping the rest suspended.
+type Plan struct {
+	Weeks []PlanWeek `json:"weeks"`
+	Later int        `json:"later"` // the week after the last, for verbs the plan doesn't list
+}
+
+// PlanWeek is one week of the plan.
+type PlanWeek struct {
+	Week  int    `json:"week"`
+	Focus string `json:"focus"`
+}
+
+// WeekTag is the tag for a note in the given week: plan::week-3, or plan::later.
+func (p *Plan) WeekTag(week int) string {
+	if week >= p.Later {
+		return PlanTagPrefix + "later"
+	}
+	return fmt.Sprintf("%sweek-%d", PlanTagPrefix, week)
+}
+
+// Focus returns a week's focus, or "" for a week the plan doesn't have.
+func (p *Plan) Focus(week int) string {
+	for _, w := range p.Weeks {
+		if w.Week == week {
+			return w.Focus
+		}
+	}
+	return ""
+}
+
+// PlanTagPrefix groups the study plan's tags, so the browser can show a week: tag:plan::week-3.
+const PlanTagPrefix = "plan::"
 
 // Group is one of the aspect forks page's groups: how the present stem turns into the perfective one.
 type Group struct {
@@ -30,8 +66,8 @@ type Group struct {
 	Note string `json:"note"`
 }
 
-// Verb is an active verb with its 1st singular forms. Verbs are listed in learning order:
-// regular groups first, irregular last.
+// Verb is a verb with its 1st singular forms: an active verb, or one the study plan lists. Verbs
+// are listed in learning order: by study plan week, then regular groups first, irregular last.
 type Verb struct {
 	Greek     string   `json:"greek"`
 	English   string   `json:"english"`
@@ -39,6 +75,7 @@ type Verb struct {
 	GroupName string   `json:"groupName"`
 	GroupRule string   `json:"groupRule"`
 	GroupNote string   `json:"groupNote"`
+	Week      int      `json:"week"` // in the study plan
 	Present   string   `json:"present"`
 	Imperfect string   `json:"imperfect"`
 	Aorist    string   `json:"aorist"` // empty for verbs with no perfective (έχω)
@@ -68,6 +105,7 @@ type Example struct {
 type Cloze struct {
 	Verb   string `json:"verb"`
 	Group  string `json:"group"`
+	Week   int    `json:"week"`   // in the study plan: its verb's, or the plan's aspect week if later
 	Aspect string `json:"aspect"` // continuous or simple
 	Reason string `json:"reason"` // why this aspect, e.g. "a single, finished action"
 	El     string `json:"el"`

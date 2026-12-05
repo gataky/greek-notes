@@ -28,6 +28,21 @@ func TestCommittedExport(t *testing.T) {
 		t.Fatalf("%s doesn't match Export: %v", exportPath, err)
 	}
 
+	// Every verb and sentence is in a week of the study plan, or in the week after it.
+	if export.Plan == nil || len(export.Plan.Weeks) == 0 || export.Plan.Later <= export.Plan.Weeks[len(export.Plan.Weeks)-1].Week {
+		t.Fatalf("plan = %+v", export.Plan)
+	}
+	for _, v := range export.Verbs {
+		if v.Week < 1 || v.Week > export.Plan.Later {
+			t.Errorf("%s: week %d", v.Greek, v.Week)
+		}
+	}
+	for _, c := range export.Cloze {
+		if c.Week < 1 || c.Week > export.Plan.Later {
+			t.Errorf("cloze %q: week %d", c.El, c.Week)
+		}
+	}
+
 	groups := map[string]bool{}
 	for _, g := range export.Groups {
 		if g.ID == "" || g.Name == "" {
