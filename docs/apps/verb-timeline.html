@@ -121,11 +121,8 @@ table.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; }
       <div class="choices" id="choices" hidden></div>
       <div class="grid-wrap" id="grid" hidden></div>
 
-      <div id="feedback" class="feedback" hidden></div>
-      <div class="reveal" id="reveal" hidden>
-        <div class="grid-wrap" id="revealGrid"></div>
-      </div>
-
+      <!-- Under the cards or the grid, so Next is where the answer was tapped: on a phone the
+           feedback and the filled grid would push it below the fold. -->
       <div class="actions">
         <div class="stats">
           <span>Correct <b id="sCorrect">0</b> / <b id="sTotal">0</b></span>
@@ -136,6 +133,11 @@ table.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; }
           <button class="btn" type="button" id="next" disabled>Next</button>
         </div>
       </div>
+      <div id="feedback" class="feedback" hidden></div>
+      <div class="reveal" id="reveal" hidden>
+        <div class="grid-wrap" id="revealGrid"></div>
+      </div>
+
     </div>
 
     <div class="section">
@@ -294,6 +296,13 @@ function pickItem() {
 }
 
 // ---------- One question ----------
+
+// Next from the buttons or the keyboard: bring the question back into view if the filled grid
+// was scrolled to (nearest: no scroll when it's on screen; it reaches the page around the frame).
+function nextQuestion() {
+  next();
+  $("panel-drill").querySelector(".prompt").scrollIntoView({ block: "nearest" });
+}
 
 function next() {
   if (!verbs.length) return;
@@ -462,14 +471,14 @@ function renderSlips() {
 // ---------- Wiring ----------
 
 $("show").addEventListener("click", showAnswer);
-$("next").addEventListener("click", next);
+$("next").addEventListener("click", nextQuestion);
 for (const k of ["en", "grid"]) $("opt-" + k).addEventListener("change", e => setOption(k, e.target.checked));
 $("reset").addEventListener("click", () => { history = []; K.store.set("gvt-history", history); renderSlips(); });
 document.addEventListener("keydown", e => {
   if (stage !== "ask" || item.dir !== "en" || $("panel-drill").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   if (/^[1-4]$/.test(e.key) && item.cards[Number(e.key) - 1]) { e.preventDefault(); pickCard(Number(e.key) - 1); }
 });
-K.enterForNext(() => stage === "done", "panel-drill", next);
+K.enterForNext(() => stage === "done", "panel-drill", nextQuestion);
 K.tabs([["drill", "tab-drill", "panel-drill"], ["plan", "tab-plan", "panel-plan"]]);
 </script>
 </body>
