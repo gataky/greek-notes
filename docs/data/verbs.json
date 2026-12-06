@@ -160,5 +160,6 @@
 {"greek": "δανείζω", "english": "I lend", "class": "a1", "voice": "active", "future": "δανείσω", "aorist": "δάνεισα"},
 {"greek": "χαρίζω", "english": "I gift", "class": "a1", "voice": "active", "future": "χαρίσω", "aorist": "χάρισα"},
 {"greek": "σβήνω", "english": "I erase, put out", "class": "a1", "voice": "active", "future": "σβήσω", "aorist": "έσβησα"},
-{"greek": "σέρνω", "english": "I drag", "class": "a1", "voice": "active", "future": "σύρω", "aorist": "έσυρα"}
+{"greek": "σέρνω", "english": "I drag", "class": "a1", "voice": "active", "future": "σύρω", "aorist": "έσυρα"},
+{"greek": "χαλάω", "english": "to break, ruin, destroy, wreck, spoil", "class": "b1", "voice": "active", "future": "χαλάσω", "aorist": "χάλασα"}
 ]
