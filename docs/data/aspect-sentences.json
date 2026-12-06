@@ -591,5 +591,11 @@
 {"verb": "αγγίζω", "person": "3sg", "tense": "past", "aspect": "continuous", "reason": "ongoing", "en": "In the museum the child *was touching* everything.", "el": "Στο μουσείο το παιδί άγγιζε τα πάντα."},
 {"verb": "ευχαριστώ", "person": "3sg", "tense": "past", "aspect": "continuous", "reason": "repeated", "en": "My grandmother always *thanked* the doctor.", "el": "Η γιαγιά μου ευχαριστούσε πάντα τον γιατρό."},
 {"verb": "νομίζω", "person": "1sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "At first I *thought* it was a cat.", "el": "Στην αρχή νόμισα ότι ήταν μια γάτα."},
-{"verb": "πονάω", "person": "3sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "When I fell, my knee *hurt*.", "el": "Όταν έπεσα, πόνεσε το γόνατό μου."}
+{"verb": "πονάω", "person": "3sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "When I fell, my knee *hurt*.", "el": "Όταν έπεσα, πόνεσε το γόνατό μου."},
+{"verb": "χαλάω", "person": "3sg", "tense": "past", "aspect": "continuous", "reason": "repeated", "en": "My old car *used to break down* every winter.", "el": "Το παλιό μου αυτοκίνητο χαλούσε κάθε χειμώνα."},
+{"verb": "χαλάω", "person": "3sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "The washing machine *broke down* yesterday.", "el": "Το πλυντήριο χάλασε χθες."},
+{"verb": "χαλάω", "person": "3sg", "tense": "future", "aspect": "continuous", "reason": "repeated", "en": "The old computer *will break down* often.", "el": "Ο παλιός υπολογιστής θα χαλάει συχνά."},
+{"verb": "χαλάω", "person": "3sg", "tense": "future", "aspect": "simple", "reason": "once", "en": "If you (sg) leave the milk outside the fridge, it *will go off*.", "el": "Αν αφήσεις το γάλα έξω από το ψυγείο, θα χαλάσει."},
+{"verb": "χαλάω", "person": "2pl", "tense": "na", "aspect": "continuous", "reason": "repeated", "en": "I don't want you (pl) *to break* your toys.", "el": "Δεν θέλω να χαλάτε τα παιχνίδια σας."},
+{"verb": "χαλάω", "person": "1sg", "tense": "na", "aspect": "simple", "reason": "once", "en": "I don't want *to spoil* the celebration.", "el": "Δεν θέλω να χαλάσω τη γιορτή."}
 ]
