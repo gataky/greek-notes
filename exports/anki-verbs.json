@@ -1,5 +1,5 @@
 {
-"plan": {"weeks":[{"week":1,"focus":"Endings, stress rule, one-form verbs"},{"week":2,"focus":"Regular -ω pasts from the future stem"},{"week":3,"focus":"-άω / -ώ pasts in -ησα, plus exceptions"},{"week":4,"focus":"Irregulars: daily life"},{"week":5,"focus":"Irregulars: coming and going"},{"week":6,"focus":"Imperfect vs simple past: the aspect sentences"},{"week":7,"focus":"More verbs that follow known patterns, and two -ομαι verbs with active pasts"}],"later":8,"current":1},
+"plan": {"weeks":[{"week":1,"focus":"Endings, stress rule, one-form verbs"},{"week":2,"focus":"Regular -ω pasts from the future stem"},{"week":3,"focus":"-άω / -ώ pasts in -ησα, plus exceptions"},{"week":4,"focus":"Irregulars: daily life"},{"week":5,"focus":"Irregulars: coming and going"},{"week":6,"focus":"Imperfect vs simple past: the aspect sentences"},{"week":7,"focus":"More verbs that follow known patterns, and two -ομαι verbs with active pasts"}],"later":8,"current":2},
 "groups": [
 {"id":"labials","name":"Labials","rule":"-π  -β  -φ  -πτ  + σ → ψ","note":"Lip sounds fuse with σ into ψ."},
 {"id":"velars","name":"Velars","rule":"-κ  -γ  -χ  -χν  -σσ  + σ → ξ","note":"Throat sounds fuse with σ into ξ. With -χν the ν goes too."},

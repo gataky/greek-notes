@@ -1,6 +1,6 @@
 {
 "about": "The past-tense study plan. `make week WEEK=n` sets current: Anki's Greek Verbs deck releases weeks 1 to n (scripts/build_anki_verbs.js gives each card its week), and the verb timeline drill asks their verbs. Verbs not listed here come after the last week. A listed verb that isn't an active verb in the sheet (είμαι, έρχομαι) gets a card anyway. noSimple: verbs the plan teaches with one past and one future, though the dictionary has simple forms (θέλησα).",
-"current": 1,
+"current": 2,
 "noSimple": ["θέλω"],
 "weeks": [
 {"week": 1, "focus": "Endings, stress rule, one-form verbs", "verbs": ["είμαι", "έχω", "θέλω", "ξέρω"]},
