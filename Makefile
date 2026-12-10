@@ -120,6 +120,10 @@ test: fetch-dictionary ## Run every tests/test_*.js (T="nouns verbs" for some) a
 # compared. Carries on after a failure so one run lists every stale file. verb-forms takes
 # about a minute.
 check-data: fetch-dictionary ## Check the generated data files are up to date: declensions, verb forms, Anki verbs, aspect map
+	@echo "$(DICT_SHA256)  $(DICT_GZ)" | shasum -a 256 -c --status || { \
+		echo "check-data: $(DICT_GZ) isn't the pinned build, so the checks would compare against the wrong dictionary." >&2; \
+		echo "Delete it and run make fetch-dictionary, or publish it first (make publish-dictionary)." >&2; \
+		exit 1; }
 	@rc=0; \
 	$(NODE) scripts/build_declensions.js --check || rc=1; \
 	uv run python scripts/build_verb_forms.py --check || rc=1; \
