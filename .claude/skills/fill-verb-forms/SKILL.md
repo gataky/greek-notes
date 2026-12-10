@@ -1,6 +1,6 @@
 ---
 name: fill-verb-forms
-description: Fill in the Voice, Active Form, Future Simple, Aorist and Overrides columns (M–Q of the `words` tab) for Greek verbs in the vocabulary Google Sheet that feeds this Anki deck. Use this whenever the user wants verb forms, principal parts, conjugation columns or overrides added or updated for a Greek verb, mentions a sheet row that needs its verb columns filled, has just added new verbs to the sheet, or asks which verbs are missing forms, even if they don't name the columns.
+description: Fill in the Voice, Active Form, Future Simple, Aorist and Overrides columns (M–Q of the `words` tab) for Greek verbs in the vocabulary Google Sheet that feeds this Anki deck. Use this whenever the user wants verb forms, principal parts, conjugation columns or overrides added or updated for a Greek verb, mentions a sheet row that needs its verb columns filled, or asks which verbs are missing forms, even if they don't name the columns. For words just added to the sheet (after class), use add-words instead, which runs this as one of its steps.
 ---
 
 # Fill verb forms

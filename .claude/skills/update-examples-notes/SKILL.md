@@ -1,6 +1,6 @@
 ---
 name: update-examples-notes
-description: Review and improve the Examples and Notes columns (E and F of the `words` tab) for a row or range of rows in the Greek vocabulary Google Sheet that feeds this Anki deck. Use this whenever the user wants example sentences or notes checked, fixed, improved, added or updated for specific sheet rows, such as "update examples for rows 120-140" or "fix the notes on row 88", or asks whether a card's example sentence is right, even if they don't name the columns.
+description: Review and improve the Examples and Notes columns (E and F of the `words` tab) for a row or range of rows in the Greek vocabulary Google Sheet that feeds this Anki deck. Use this whenever the user wants example sentences or notes checked, fixed, improved, added or updated for specific sheet rows, such as "update examples for rows 120-140" or "fix the notes on row 88", or asks whether a card's example sentence is right, even if they don't name the columns. For words just added to the sheet (after class), use add-words instead, which runs this as one of its steps.
 ---
 
 # Update examples and notes
