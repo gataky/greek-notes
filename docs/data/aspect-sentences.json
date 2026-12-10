@@ -597,5 +597,17 @@
 {"verb": "χαλάω", "person": "3sg", "tense": "future", "aspect": "continuous", "reason": "repeated", "en": "The old computer *will break down* often.", "el": "Ο παλιός υπολογιστής θα χαλάει συχνά."},
 {"verb": "χαλάω", "person": "3sg", "tense": "future", "aspect": "simple", "reason": "once", "en": "If you (sg) leave the milk outside the fridge, it *will go off*.", "el": "Αν αφήσεις το γάλα έξω από το ψυγείο, θα χαλάσει."},
 {"verb": "χαλάω", "person": "2pl", "tense": "na", "aspect": "continuous", "reason": "repeated", "en": "I don't want you (pl) *to break* your toys.", "el": "Δεν θέλω να χαλάτε τα παιχνίδια σας."},
-{"verb": "χαλάω", "person": "1sg", "tense": "na", "aspect": "simple", "reason": "once", "en": "I don't want *to spoil* the celebration.", "el": "Δεν θέλω να χαλάσω τη γιορτή."}
+{"verb": "χαλάω", "person": "1sg", "tense": "na", "aspect": "simple", "reason": "once", "en": "I don't want *to spoil* the celebration.", "el": "Δεν θέλω να χαλάσω τη γιορτή."},
+{"verb": "μοιάζω", "person": "3sg", "tense": "past", "aspect": "continuous", "reason": "ongoing", "en": "When he was little, he *looked like* his grandfather.", "el": "Όταν ήταν μικρός, έμοιαζε στον παππού του."},
+{"verb": "μοιάζω", "person": "3sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "The baby *took after* its mother.", "el": "Το μωρό έμοιασε στη μητέρα του."},
+{"verb": "μοιάζω", "person": "2sg", "tense": "future", "aspect": "continuous", "reason": "ongoing", "en": "When you (sg) grow up, you *will look like* your father.", "el": "Όταν μεγαλώσεις, θα μοιάζεις στον πατέρα σου."},
+{"verb": "μοιάζω", "person": "3sg", "tense": "future", "aspect": "simple", "reason": "once", "en": "You (sg) will see, she *will take after* her grandmother.", "el": "Θα δεις, θα μοιάσει στη γιαγιά της."},
+{"verb": "μοιάζω", "person": "3sg", "tense": "na", "aspect": "continuous", "reason": "ongoing", "en": "My daughter wants *to look like* her mother.", "el": "Η κόρη μου θέλει να μοιάζει στη μητέρα της."},
+{"verb": "μοιάζω", "person": "3sg", "tense": "na", "aspect": "simple", "reason": "once", "en": "I hope the baby *takes after* its father.", "el": "Ελπίζω το μωρό να μοιάσει στον πατέρα του."},
+{"verb": "σπουδάζω", "person": "1sg", "tense": "past", "aspect": "continuous", "reason": "ongoing", "en": "When I *was studying*, I worked in the evenings.", "el": "Όταν σπούδαζα, δούλευα τα βράδια."},
+{"verb": "σπουδάζω", "person": "3sg", "tense": "past", "aspect": "simple", "reason": "once", "en": "My daughter *studied* in Italy.", "el": "Η κόρη μου σπούδασε στην Ιταλία."},
+{"verb": "σπουδάζω", "person": "3pl", "tense": "future", "aspect": "continuous", "reason": "ongoing", "en": "Next year my children *will be studying* in England.", "el": "Του χρόνου τα παιδιά μου θα σπουδάζουν στην Αγγλία."},
+{"verb": "σπουδάζω", "person": "1sg", "tense": "future", "aspect": "simple", "reason": "once", "en": "After school I *will study* in Athens.", "el": "Μετά το σχολείο θα σπουδάσω στην Αθήνα."},
+{"verb": "σπουδάζω", "person": "2sg", "tense": "na", "aspect": "continuous", "reason": "ongoing", "en": "Is it hard for you (sg) to work and *study*?", "el": "Είναι δύσκολο να δουλεύεις και να σπουδάζεις;"},
+{"verb": "σπουδάζω", "person": "3sg", "tense": "na", "aspect": "simple", "reason": "once", "en": "My son wants *to study* in Germany.", "el": "Ο γιος μου θέλει να σπουδάσει στη Γερμανία."}
 ]

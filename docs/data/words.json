@@ -266,7 +266,6 @@
 {"greek": "φτωχός", "english": "poor", "pos": "adjective", "tag": "adjective"},
 {"greek": "λιμάνι", "english": "port, harbour", "pos": "noun", "gender": "neuter", "tag": "transport"},
 {"greek": "θετικός", "english": "positive", "pos": "adjective", "tag": "adjective"},
-{"greek": "πιθανός", "english": "possible", "pos": "adjective", "tag": "adjective"},
 {"greek": "ταχυδρομείο", "english": "post office", "pos": "noun", "gender": "neuter", "tag": "city"},
 {"greek": "κατσαρόλα", "english": "saucepan, pot", "pos": "noun", "gender": "feminine", "tag": "home"},
 {"greek": "πατάτα", "english": "potato", "pos": "noun", "gender": "feminine", "tag": "food"},
@@ -741,5 +740,14 @@
 {"greek": "μακρόστενος", "english": "long and narrow, oblong", "pos": "adjective"},
 {"greek": "σχήμα", "english": "figure, shape", "pos": "noun", "gender": "neuter"},
 {"greek": "φύλλο", "english": "leaf (of plant, etc); blade", "pos": "noun", "gender": "neuter"},
-{"greek": "χωριό", "english": "village", "pos": "noun", "gender": "neuter"}
+{"greek": "χωριό", "english": "village", "pos": "noun", "gender": "neuter"},
+{"greek": "πιθανός", "english": "possible", "pos": "adjective", "tag": "adjective"},
+{"greek": "μαλακός", "english": "soft", "pos": "adjective"},
+{"greek": "μερικοί", "english": "some, a few; partial", "pos": "adjective"},
+{"greek": "σκληρός", "english": "hard", "pos": "adjective"},
+{"greek": "μείγμα", "english": "mixture, a combination of materials", "pos": "noun", "gender": "neuter"},
+{"greek": "σπόρος", "english": "seed", "pos": "noun", "gender": "masculine"},
+{"greek": "ουρά", "english": "tail", "pos": "noun", "gender": "feminine"},
+{"greek": "παρέα", "english": "company of friends, fellowship, party", "pos": "noun", "gender": "feminine"},
+{"greek": "εστιατόριο", "english": "restaurant", "pos": "noun", "gender": "neuter"}
 ]

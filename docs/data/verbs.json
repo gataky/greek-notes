@@ -161,5 +161,8 @@
 {"greek": "χαρίζω", "english": "I gift", "class": "a1", "voice": "active", "future": "χαρίσω", "aorist": "χάρισα"},
 {"greek": "σβήνω", "english": "I erase, put out", "class": "a1", "voice": "active", "future": "σβήσω", "aorist": "έσβησα"},
 {"greek": "σέρνω", "english": "I drag", "class": "a1", "voice": "active", "future": "σύρω", "aorist": "έσυρα"},
-{"greek": "χαλάω", "english": "to break, ruin, destroy, wreck, spoil", "class": "b1", "voice": "active", "future": "χαλάσω", "aorist": "χάλασα"}
+{"greek": "χαλάω", "english": "to break, ruin, destroy, wreck, spoil", "class": "b1", "voice": "active", "future": "χαλάσω", "aorist": "χάλασα"},
+{"greek": "μοιάζω", "english": "to look like, resemble, take after", "class": "a1", "voice": "active", "future": "μοιάσω", "aorist": "έμοιασα"},
+{"greek": "αισθάνομαι", "english": "to feel", "class": "c1", "voice": "deponent", "future": "αισθανθώ", "aorist": "αισθάνθηκα"},
+{"greek": "σπουδάζω", "english": "to study a subject at university", "class": "a1", "voice": "active", "future": "σπουδάσω", "aorist": "σπούδασα"}
 ]
