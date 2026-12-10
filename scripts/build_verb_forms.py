@@ -2,7 +2,12 @@
 """Build docs/data/verb-forms.json: the labelled forms of every verb in the lemma dictionary.
 
 Usage:
-    python3 scripts/build_verb_forms.py path/to/lemma_greek_en.db   (or: make verb-forms)
+    python3 scripts/build_verb_forms.py [path/to/lemma_greek_en.db[.gz]]   (or: make verb-forms)
+    python3 scripts/build_verb_forms.py --check                             (make check-data, CI)
+
+The database defaults to the pinned build in docs/data/ (lemma_greek_en.db.gz), so the file
+matches what CI checks. A gzipped database is unpacked to a temporary file first. --check
+writes nothing and fails if the committed file isn't what this would write.
 
 The verb tables page can't load the 22 MB dictionary, so this copies out just the cells its
 grid shows, for the sheet's verbs (keyed by the sheet's spelling) and every verb headword with a
@@ -16,10 +21,13 @@ first; [] means the form doesn't exist, null means the data doesn't say. Verbs w
 conjugation table are left out.
 """
 
+import gzip
 import json
 import re
+import shutil
 import sqlite3
 import sys
+import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -27,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERBS = ROOT / "docs" / "data" / "verbs.json"
 OUT = ROOT / "docs" / "data" / "verb-forms.json"
+PINNED = ROOT / "docs" / "data" / "lemma_greek_en.db.gz"
 
 SIX = [("first-person", "singular"), ("second-person", "singular"), ("third-person", "singular"),
        ("first-person", "plural"), ("second-person", "plural"), ("third-person", "plural")]
@@ -183,9 +192,24 @@ def verb_forms(verb, word, table, voice, problems):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    check = "--check" in args
+    paths = [a for a in args if a != "--check"]
+    if len(paths) > 1 or any(a.startswith("-") for a in paths):
         sys.exit(__doc__)
-    dictionary = Dictionary(sys.argv[1])
+    path = Path(paths[0]) if paths else PINNED
+    if path.suffix != ".gz":
+        return build(path, check)
+    # sqlite3 needs a real file
+    with tempfile.NamedTemporaryFile(suffix=".db") as db:
+        with gzip.open(path) as gz:
+            shutil.copyfileobj(gz, db)
+        db.flush()
+        return build(db.name, check)
+
+
+def build(db_path, check):
+    dictionary = Dictionary(db_path)
     verbs = json.loads(VERBS.read_text(encoding="utf-8"))
     problems, found, missing = defaultdict(list), {}, []
     for verb in verbs:
@@ -203,7 +227,14 @@ def main():
                 found[word] = verb_forms({"greek": word}, *match, defaultdict(list))
 
     lines = [f"{json.dumps(greek, ensure_ascii=False)}: {json.dumps(found[greek], ensure_ascii=False)}" for greek in sorted(found)]
-    OUT.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+    text = "{\n" + ",\n".join(lines) + "\n}\n"
+    if check:
+        if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
+            print(f"✓ {OUT.relative_to(ROOT)} is up to date")
+            return 0
+        print(f"✗ {OUT.relative_to(ROOT)} is out of date: run make verb-forms and commit it", file=sys.stderr)
+        return 1
+    OUT.write_text(text, encoding="utf-8")
 
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(found)} verbs")
     print(f"  sheet: {in_sheet} of {len(verbs)}. No table, so generated: {', '.join(missing) or 'none'}")
@@ -212,7 +243,8 @@ def main():
         print(f"{kind} (sheet verbs): {len(items)}")
         for item in items:
             print(f"  {item}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

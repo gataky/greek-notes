@@ -2,7 +2,9 @@
 
 SHEET_URL := https://docs.google.com/spreadsheets/d/1p39Sbnkx3G4swoSPJ2KKVKu-VwteKmaAQ9toFadd5cA/edit
 NODE      := node
-DICT_DB   := ../lemma/lemma_greek_en/lemma_greek_en.db
+# A new dictionary build, for make dictionary (DICT_DB=path overrides it). make verb-forms reads
+# the gzipped copy in docs/data/ instead, the one the build pins, unless DICT_DB is given.
+LEMMA_DB  := ../lemma/lemma_greek_en/lemma_greek_en.db
 
 # The dictionary isn't kept in git: it's an asset on a GitHub release, pinned here by URL and
 # checksum. `make publish-dictionary` uploads a new build and rewrites these two lines.
@@ -16,7 +18,7 @@ ANKI        := anki/sync
 DRY_RUN     := $(if $(DRY),--dry-run)
 
 .DEFAULT_GOAL := help
-.PHONY: help install upgrade themes sync fetch-dictionary dictionary publish-dictionary verb-forms declensions anki-verbs anki-build anki-test push-words push-verbs week anki test dump serve build check clean sheet aspect-map
+.PHONY: help install upgrade themes sync fetch-dictionary dictionary publish-dictionary verb-forms declensions anki-verbs anki-build anki-test push-words push-verbs week anki test dump serve build check clean sheet aspect-map check-data
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -32,14 +34,7 @@ sync: fetch-dictionary ## Pull verbs, nouns and adjectives from the Google Sheet
 	uv run python scripts/build_verbs.py
 	@$(NODE) scripts/build_declensions.js
 	@git diff --stat -- docs/data/verbs.json docs/data/words.json docs/data/declensions.json
-	@$(NODE) tests/test_verbs.js
-	@$(NODE) tests/test_voice_sentences.js
-	@$(NODE) tests/test_aspect_sentences.js
-	@$(NODE) tests/test_aspect_forks.js
-	@$(NODE) tests/test_verb_buckets.js
-	@$(NODE) tests/test_verb_timeline.js
-	@$(NODE) tests/test_nouns.js
-	@$(NODE) tests/test_preposition_sentences.js
+	@$(NODE) tests/run.js
 	@$(NODE) scripts/build_anki_verbs.js
 	@$(NODE) scripts/build_aspect_map.js
 
@@ -55,8 +50,8 @@ fetch-dictionary: ## Download the pinned dictionary into docs/data/ if it isn't 
 	fi
 
 dictionary: ## Copy in a new dictionary build (DICT_DB=path/to/lemma_greek_en.db), then check it
-	gzip -9 -n -c "$(DICT_DB)" > $(DICT_GZ)
-	@$(NODE) tests/test_dictionary.js
+	gzip -9 -n -c "$(or $(DICT_DB),$(LEMMA_DB))" > $(DICT_GZ)
+	@$(NODE) tests/run.js dictionary reading
 	@echo "Then run make verb-forms and make declensions, check the site, and run make publish-dictionary so the build uses it."
 
 publish-dictionary: ## Upload docs/data's dictionary as a new GitHub release and pin the build to it
@@ -68,22 +63,17 @@ publish-dictionary: ## Upload docs/data's dictionary as a new GitHub release and
 	&& sed -i.bak -e "s|^DICT_URL    := .*|DICT_URL    := $$URL|" -e "s|^DICT_SHA256 := .*|DICT_SHA256 := $$SHA|" Makefile \
 	&& rm Makefile.bak && echo "Pinned $$TAG. Commit the Makefile."
 
-verb-forms: ## Copy our verbs' forms from the dictionary into verb-forms.json (DICT_DB=path/to/lemma_greek_en.db)
-	uv run python scripts/build_verb_forms.py "$(DICT_DB)"
+verb-forms: fetch-dictionary ## Copy our verbs' forms from docs/data's dictionary into verb-forms.json (or DICT_DB=path/to/lemma_greek_en.db)
+	uv run python scripts/build_verb_forms.py $(DICT_DB)
 	@git diff --stat -- docs/data/verb-forms.json
-	@$(NODE) tests/test_verb_forms.js
-	@$(NODE) tests/test_aspect_sentences.js
-	@$(NODE) tests/test_aspect_forks.js
-	@$(NODE) tests/test_verb_buckets.js
-	@$(NODE) tests/test_verb_timeline.js
+	@$(NODE) tests/run.js
 	@$(NODE) scripts/build_anki_verbs.js
-	@$(MAKE) --no-print-directory fetch-dictionary && $(NODE) scripts/build_aspect_map.js
+	@$(NODE) scripts/build_aspect_map.js
 
 declensions: fetch-dictionary ## Copy the word list's noun and adjective tables from the dictionary into declensions.json
 	$(NODE) scripts/build_declensions.js
 	@git diff --stat -- docs/data/declensions.json
-	@$(NODE) tests/test_nouns.js
-	@$(NODE) tests/test_preposition_sentences.js
+	@$(NODE) tests/run.js
 
 aspect-map: fetch-dictionary ## Write the aspect map's data (labs) into docs/data/aspect-map.json
 	$(NODE) scripts/build_aspect_map.js
@@ -112,7 +102,7 @@ ifdef DRY
 	$(MAKE) anki-build anki-verbs
 	$(ANKI) verbs --cards "$(CURDIR)/exports/anki-verbs.json" --week $(WEEK) --dry-run
 else
-	node scripts/build_anki_verbs.js --week $(WEEK)
+	$(NODE) scripts/build_anki_verbs.js --week $(WEEK)
 	$(MAKE) push-verbs
 	@echo "Now commit docs/data/study-plan.json and exports/anki-verbs.json and push, so the drill follows."
 endif
@@ -122,21 +112,20 @@ anki: sync push-words push-verbs ## After editing the sheet: pull it, check it, 
 themes: ## Write the colour themes into docs/stylesheets/theme.css and docs/javascripts/palette.js
 	python3 scripts/build_themes.py
 
-test: fetch-dictionary ## Check the conjugation engine, the verb forms, the drills, the aspect forks, the dictionary lookup and the themes
+test: fetch-dictionary ## Run every tests/test_*.js (T="nouns verbs" for some) and check the themes are up to date
 	python3 scripts/build_themes.py --check
-	$(NODE) tests/test_verbs.js
-	$(NODE) tests/test_verb_forms.js
-	$(NODE) tests/test_voice_sentences.js
-	$(NODE) tests/test_aspect_sentences.js
-	$(NODE) tests/test_aspect_forks.js
-	$(NODE) tests/test_verb_buckets.js
-	$(NODE) tests/test_verb_timeline.js
-	$(NODE) tests/test_nouns.js
-	$(NODE) tests/test_numbers.js
-	$(NODE) tests/test_pronoun_sentences.js
-	$(NODE) tests/test_preposition_sentences.js
-	$(NODE) tests/test_dictionary.js
-	$(NODE) tests/test_reading.js
+	$(NODE) tests/run.js $(T)
+
+# Each committed file that a script builds from other committed files, rebuilt in memory and
+# compared. Carries on after a failure so one run lists every stale file. verb-forms takes
+# about a minute.
+check-data: fetch-dictionary ## Check the generated data files are up to date: declensions, verb forms, Anki verbs, aspect map
+	@rc=0; \
+	$(NODE) scripts/build_declensions.js --check || rc=1; \
+	uv run python scripts/build_verb_forms.py --check || rc=1; \
+	$(NODE) scripts/build_anki_verbs.js --check || rc=1; \
+	$(NODE) scripts/build_aspect_map.js --check || rc=1; \
+	exit $$rc
 
 dump: ## Print every verb's conjugations, for reviewing
 	$(NODE) tests/test_verbs.js --dump
@@ -147,7 +136,7 @@ serve: fetch-dictionary ## Preview the site at http://127.0.0.1:8000 with live r
 build: fetch-dictionary ## Build the site into site/, failing on warnings like CI does
 	uv run mkdocs build --strict
 
-check: test anki-test build ## Everything CI checks before deploying, plus the Go tests
+check: test check-data anki-test build ## Everything CI checks before deploying, plus the Go tests
 
 clean: ## Remove the built site
 	rm -rf site

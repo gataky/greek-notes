@@ -2,6 +2,7 @@
 // "Greek verb" and "Greek aspect" note types that anki/ pushes (`make push-verbs`).
 //   node scripts/build_anki_verbs.js              (make anki-verbs)
 //   node scripts/build_anki_verbs.js --week 3     (make week WEEK=3: sets study-plan.json's current week first)
+//   node scripts/build_anki_verbs.js --check      (make check-data, CI: fail if the committed file is out of date)
 //
 // Nothing here is new data. Each verb's forms, group and highlighted letters are the aspect
 // fork's (aspect-fork.js on verbToShow()'s merge of the dictionary's cells), so the cards show
@@ -22,6 +23,7 @@ const VF = require("../docs/javascripts/verb-forms.js");
 const AF = require("../docs/javascripts/aspect-fork.js");
 const AD = require("../docs/javascripts/aspect-drill.js");
 const VD = require("../docs/javascripts/voice-drill.js");
+const { CHECK, writeOutput } = require("./output.js");
 
 const DATA = path.join(__dirname, "../docs/data");
 const OUT = path.join(__dirname, "../exports/anki-verbs.json");
@@ -29,6 +31,10 @@ const read = file => JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
 
 // --week n (or all) sets the plan's current week, editing only that line of the hand-laid file.
 const weekArg = process.argv.indexOf("--week");
+if (weekArg > 0 && CHECK) {
+  console.error("--check doesn't take --week: it checks the file against the plan as committed");
+  process.exit(2);
+}
 if (weekArg > 0) {
   const value = process.argv[weekArg + 1] || "";
   if (!/^([1-9]\d*|all)$/.test(value)) {
@@ -233,12 +239,11 @@ ${lines(clozes)}
 ]
 }
 `;
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, json);
+const wrote = writeOutput(OUT, json, "make anki-verbs");
 
 const counts = {};
 verbs.forEach(v => { counts[v.group] = (counts[v.group] || 0) + 1; });
-console.log(`Wrote ${path.relative(process.cwd(), OUT)}: ${verbs.length} verbs (${verbs.filter(v => v.recognize).length} with a recognition card), ${clozes.length} cloze sentences`);
-console.log("  " + groups.map(g => `${g.id} ${counts[g.id]}`).join(", "));
+if (wrote) console.log(`Wrote ${path.relative(process.cwd(), OUT)}: ${verbs.length} verbs (${verbs.filter(v => v.recognize).length} with a recognition card), ${clozes.length} cloze sentences`);
+if (wrote) console.log("  " + groups.map(g => `${g.id} ${counts[g.id]}`).join(", "));
 problems.forEach(p => console.log("  ! " + p));
 if (problems.length) process.exitCode = 1;

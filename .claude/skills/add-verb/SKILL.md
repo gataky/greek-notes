@@ -25,7 +25,7 @@ This downloads the sheet into `docs/data/verbs.json`, runs the checks, then rebu
 
 - `git diff --stat` on `verbs.json` should show the new verbs. If they're missing, check their `part of speech` is exactly `verb`.
 - `note: … have no aorist yet` lists verbs step 1 left incomplete. That's fine if you meant to, and should match your step 1 report.
-- It stops at the first failing check, so the export isn't rebuilt yet.
+- It runs every test, lists the failing ones at the end, and if any failed it stops before rebuilding the export.
   - `<verb> has no sentences` (test_aspect_sentences.js) is expected for a new active verb. Go on to step 4.
   - Any other failure means the sheet change broke existing data, for example a re-entered verb whose forms changed under its sentences. Stop and show the user. Don't edit old sentences or sheet rows to make it pass without asking.
 
@@ -34,8 +34,7 @@ This downloads the sheet into `docs/data/verbs.json`, runs the checks, then rebu
 The site and the Anki cards show the dictionary's forms from `docs/data/verb-forms.json`, which already has about 2,500 dictionary verbs. Check each new verb with `grep -c '^"<verb>":' docs/data/verb-forms.json`.
 
 - **In the file:** nothing to do.
-- **Not in the file, and `../lemma/lemma_greek_en/lemma_greek_en.db` exists:** run `make verb-forms`.
-- **Not in the file, and there's no database:** the verb shows the engine's forms, worked out from the sheet's columns. Tell the user, so they know those forms are only as good as step 1.
+- **Not in the file:** run `make verb-forms` (about a minute; it reads the pinned dictionary in `docs/data/`). If the verb still isn't there, the dictionary has no table for it and it shows the engine's forms, worked out from the sheet's columns. Tell the user, so they know those forms are only as good as step 1.
 
 ## 4. Sentences (active verbs only)
 

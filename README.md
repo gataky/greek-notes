@@ -54,7 +54,7 @@ The verb tables page reads `docs/data/verbs.json`, which comes from the words ta
 
 ```sh
 make sync        # pull the verbs into verbs.json and run the checks
-make verb-forms  # copy their forms from the dictionary into verb-forms.json (needs ../lemma's database)
+make verb-forms  # copy their forms from the dictionary into verb-forms.json
 ```
 
 Commit `verbs.json` and `verb-forms.json`, and push. The page shows the dictionary's forms wherever it has them. The sheet's columns only count for forms the dictionary doesn't have.

@@ -3,6 +3,7 @@
 //
 //   node scripts/build_aspect_map.js          (make aspect-map; make sync and make verb-forms run it)
 //   node scripts/build_aspect_map.js --print  also print the counts behind the flows
+//   node scripts/build_aspect_map.js --check  (make check-data, CI) fail if the committed file is out of date
 //
 // Every active verb in verb-forms.json goes through verbToShow() and aspect-fork.js's analyse(),
 // as on the aspect forks page, so the groups and markup are the site's. Each verb gets three
@@ -18,6 +19,7 @@ const zlib = require("zlib");
 const ROOT = path.join(__dirname, "..");
 const VF = require(path.join(ROOT, "docs/javascripts/verb-forms.js"));
 const AF = require(path.join(ROOT, "docs/javascripts/aspect-fork.js"));
+const { writeOutput } = require("./output.js");
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, "docs/data", file), "utf8"));
 const sheet = read("verbs.json");
 const forms = read("verb-forms.json");
@@ -131,8 +133,7 @@ function signature(r) {
   // Readable diffs: the endings and outcomes, then one verb per line
   const line = x => JSON.stringify(x);
   const json = `{"endings": ${line(ENDINGS)},\n"signatures": ${line(SIGNATURES)},\n"verbs": [\n${list.map(line).join(",\n")}\n]}\n`;
-  fs.writeFileSync(path.join(ROOT, "docs/data/aspect-map.json"), json);
-  console.log(`${list.length} verbs (${list.filter(v => v.list).length} in the word list) -> docs/data/aspect-map.json`);
+  if (writeOutput(path.join(ROOT, "docs/data/aspect-map.json"), json, "make aspect-map")) console.log(`${list.length} verbs (${list.filter(v => v.list).length} in the word list) -> docs/data/aspect-map.json`);
 
   if (process.argv.includes("--print")) {
     const count = {};

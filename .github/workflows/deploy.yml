@@ -35,21 +35,11 @@ jobs:
       - run: uv sync --locked
       # The dictionary isn't in git: download the build the Makefile pins, checking its SHA-256.
       - run: make fetch-dictionary
-      # theme.css and palette.js match scripts/build_themes.py's colours
-      - run: python3 scripts/build_themes.py --check
-      - run: node tests/test_verbs.js
-      - run: node tests/test_verb_forms.js
-      - run: node tests/test_voice_sentences.js
-      - run: node tests/test_aspect_sentences.js
-      - run: node tests/test_aspect_forks.js
-      - run: node tests/test_verb_buckets.js
-      - run: node tests/test_verb_timeline.js
-      - run: node tests/test_nouns.js
-      - run: node tests/test_numbers.js
-      - run: node tests/test_pronoun_sentences.js
-      - run: node tests/test_preposition_sentences.js
-      - run: node tests/test_dictionary.js
-      - run: node tests/test_reading.js
+      # theme.css and palette.js match build_themes.py's colours, then every tests/test_*.js
+      - run: make test
+      # The committed files built from other committed files (declensions, verb forms, Anki
+      # verbs, aspect map) match what their scripts would write now
+      - run: make check-data
       - run: uv run mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:

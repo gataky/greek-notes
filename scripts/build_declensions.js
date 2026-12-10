@@ -3,7 +3,8 @@
 // into docs/data/declensions.json, for the noun drills (noun gender, agreement, numbers,
 // prepositions). The cells are the dictionary page's own, from greek-dictionary.js's
 // declensions() and adjectiveDeclensions(), so the drills and the dictionary always agree.
-//   node scripts/build_declensions.js
+//   node scripts/build_declensions.js           (make declensions; make sync runs it)
+//   node scripts/build_declensions.js --check   (make check-data, CI: fail if the committed file is out of date)
 //
 // One word per line: { greek, pos, gender, cells }, greek spelled as in the word list. A noun's
 // cells are cases by numbers, an adjective's genders by cases by numbers, as the dictionary
@@ -21,6 +22,7 @@ const path = require("path");
 const zlib = require("zlib");
 const initSqlJs = require("../docs/vendor/sql.js/sql-wasm.js");
 const D = require("../docs/javascripts/greek-dictionary.js");
+const { writeOutput } = require("./output.js");
 
 const DATA = path.join(__dirname, "../docs/data");
 const OUT = path.join(DATA, "declensions.json");
@@ -69,7 +71,7 @@ initSqlJs().then(SQL => {
     else missing.push(w.greek);
   }
 
-  fs.writeFileSync(OUT, "[\n" + out.map(x => JSON.stringify(x)).join(",\n") + "\n]\n");
+  if (!writeOutput(OUT, "[\n" + out.map(x => JSON.stringify(x)).join(",\n") + "\n]\n", "make declensions")) return;
   console.log(`Wrote ${out.length} of ${words.length} nouns and adjectives to ${path.relative(process.cwd(), OUT)}`);
   if (missing.length) console.log(`No table for ${missing.length}: ${missing.join(", ")}`);
   if (disagree.length) console.log(`Gender from the word list, not the dictionary, for ${disagree.join(", ")}`);

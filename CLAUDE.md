@@ -26,7 +26,7 @@ hooks/                  MkDocs hooks: apps.py (which app a page is in), redirect
 scripts/                build_*.py, build_declensions.js: write the files in docs/data/; build_anki_verbs.js writes exports/
 exports/                data for anki/, not served by the site (anki-verbs.json)
 prototypes/             standalone HTML mock-ups kept for reference, not served (verb-grid-timeline.html)
-tests/                  node test_*.js, run by make test and CI
+tests/                  test_*.js, all run by tests/run.js (make test, CI); a new file is picked up without listing it
 sqlite-database.md      the lemma dictionary's developer guide (a copy)
 anki/                   the Anki sync tool (Go module, its own Makefile and README)
 .claude/skills/         add-verb (sheet → site → Anki), and the sheet editors it uses (fill-verb-forms, update-examples-notes)
@@ -42,15 +42,16 @@ Tools are pinned in `.tool-versions` (asdf: Python, Node, uv, Go); Python packag
 make install   # uv sync
 make serve     # dev server at http://127.0.0.1:8000
 make build     # mkdocs build --strict (CI fails on any warning)
-make check     # all tests, the Go tests, then strict build: what CI runs before deploying, plus Go
-make test      # build_themes.py --check, then node tests/test_verbs.js, test_verb_forms.js, test_voice_sentences.js, test_aspect_sentences.js, test_aspect_forks.js, test_verb_buckets.js, test_verb_timeline.js, test_nouns.js, test_numbers.js, test_pronoun_sentences.js, test_preposition_sentences.js, test_dictionary.js and test_reading.js
+make check     # test, check-data, the Go tests, then strict build: what CI runs before deploying, plus Go
+make test      # build_themes.py --check, then node tests/run.js: every tests/test_*.js (T="nouns verbs" for some)
+make check-data  # fail if a committed generated file is stale: declensions, verb-forms, anki-verbs, aspect-map (--check on each script; CI runs it; about a minute)
 make dump      # print every verb's conjugations for review
 make themes    # write the colour themes into theme.css and palette.js from scripts/build_themes.py
-make sync      # pull verbs, nouns and adjectives from the Google Sheet into docs/data/verbs.json, words.json and declensions.json, then test
+make sync      # pull verbs, nouns and adjectives from the Google Sheet into docs/data/verbs.json, words.json and declensions.json, run every test, then rebuild anki-verbs and aspect-map
 make fetch-dictionary  # download the pinned dictionary into docs/data/ (build, serve and test do this)
 make dictionary  # gzip a new lemma dictionary build into docs/data/, then test
 make publish-dictionary  # upload docs/data's dictionary as a GitHub release and pin the Makefile to it
-make verb-forms  # copy our verbs' forms from the dictionary into docs/data/verb-forms.json, then test
+make verb-forms  # copy our verbs' forms from docs/data's dictionary into docs/data/verb-forms.json, then test
 make declensions  # copy our nouns' and adjectives' tables from the dictionary into docs/data/declensions.json, then test
 make anki-verbs  # write the verb cards for anki/ into exports/anki-verbs.json (sync and verb-forms do too)
 make aspect-map  # write the aspect map's data into docs/data/aspect-map.json (sync and verb-forms do too)
@@ -65,7 +66,9 @@ make upgrade   # uv lock --upgrade
 
 The push targets take `DRY=1` (`--dry-run`) and need Anki running with AnkiConnect. Preview with `DRY=1` before pushing for the owner; a push writes to their Anki collection.
 
-There is no per-test runner: `tests/test_verbs.js` checks a table of hand-verified forms (`EXPECTED`) and prints each mismatch. To check one verb, add or edit its entry there.
+`node tests/run.js` runs every test file, carrying on past failures and listing them at the end; `node tests/run.js nouns verbs` (or `make test T="nouns verbs"`) runs some. Every target that runs tests runs them all (about 15 seconds), so there are no hand-kept lists. `tests/test_verbs.js` checks a table of hand-verified forms (`EXPECTED`) and prints each mismatch. To check one verb, add or edit its entry there.
+
+**Generated files** that are committed and built from other committed files (`declensions.json`, `verb-forms.json`, `exports/anki-verbs.json`, `aspect-map.json`) are checked by `make check-data` in CI: each script takes `--check`, rebuilds in memory and fails if the committed copy differs (`scripts/output.js` for the Node ones). A new script that writes a committed file should do the same and be added to `check-data`. `verbs.json` and `words.json` come from the sheet, so CI can't check them.
 
 uv is configured with `python-preference = "only-system"`, so it uses asdf's Python from `.tool-versions` (and setup-python's in CI) instead of downloading one. uv does not read `.tool-versions` itself. MkDocs is capped below 2.0 because Material doesn't support 2.0.
 
@@ -155,7 +158,7 @@ Data flows from the sheet and the dictionary to JSON to the browser. There is no
 5. **Pages:** `apps/verb-tables.html` (search, a list grouped by class, URL hash = current verb) and `apps/conjugation-patterns.html` (one regular example verb per class; the c3/c4 examples are defined inline because they aren't in the sheet).
 
 6. **`scripts/build_verb_forms.py`** (stdlib `sqlite3`, read-only) copies the grid's cells from the lemma database into the committed `verb-forms.json` (about 2,500 verbs, 2.9 MB, 320 KB gzipped), so the verb tables page doesn't load the dictionary. It has the sheet's verbs, keyed by the sheet's spelling, and every other verb headword it can find a table for. The verb tables page reads the forms; the dictionary page only reads which verbs are there.
-   - Refresh with `make verb-forms` (about a minute) after `make dictionary`, and after `make sync` adds verbs. A verb missing from the file just shows the engine's forms. `DICT_DB` sets the database path.
+   - Refresh with `make verb-forms` (about a minute) after `make dictionary`, and after `make sync` adds verbs. A verb missing from the file just shows the engine's forms. It reads docs/data's gzipped dictionary, the pinned build, so it matches what `make check-data` checks in CI; `DICT_DB=path` reads another (a `.db` or `.db.gz`).
    - Finding a table: the headword's own, then `form` (βοηθώ → βοηθάω), then the headword line's `active` link (σηκώνομαι → σηκώνω, whose passive cells are used), then the sheet's `active form`. With several tables, it takes the one listing the verb first.
    - The voice comes from which voice's present lists the verb, not from the sheet: deponents are tagged `passive`, but είμαι is `active`.
    - Rows tagged `rare`, `archaic` or `dated` are hidden unless the cell has nothing else. Elisions (`γράφ'`) are left out. The script prints anything it can't read.
