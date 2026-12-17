@@ -99,7 +99,8 @@ check(einai.map(x => x.person).join() === "3sg,3pl", `είναι fits ${einai.ma
 
 // The plan's week decides the verbs and the aspect.
 const w2 = VT.planState({ ...plan, current: 2 });
-check(w2.verbs.length === 16 && !w2.aspectOn, `week 2: ${w2.verbs.length} verbs, aspect ${w2.aspectOn}`);
+const w2Count = plan.weeks.filter(w => w.week <= 2).reduce((n, w) => n + w.verbs.length, 0);
+check(w2.verbs.length === w2Count && !w2.aspectOn, `week 2: ${w2.verbs.length} verbs, aspect ${w2.aspectOn}`);
 
 // Mistakes.
 const m = (tc, tp, pc, pp) => VT.mistake({ cell: tc, person: tp }, { cell: pc, person: pp });
