@@ -165,5 +165,6 @@
 {"greek": "δουλεύω", "english": "to function, work", "class": "a1", "voice": "active", "future": "δουλέψω", "aorist": "δούλεψα"},
 {"greek": "εργάζομαι", "english": "to work", "class": "c1", "voice": "deponent", "future": "εργαστώ", "aorist": "εργάστηκα"},
 {"greek": "γράφω", "english": "to write", "class": "a1", "voice": "active", "future": "γράψω", "aorist": "έγραψα"},
-{"greek": "γιορτάζομαι", "english": "to be celebrated", "class": "c1", "voice": "passive", "activeForm": "γιορτάζω", "future": "γιορταστώ", "aorist": "γιορτάστηκα"}
+{"greek": "γιορτάζομαι", "english": "to be celebrated", "class": "c1", "voice": "passive", "activeForm": "γιορτάζω", "future": "γιορταστώ", "aorist": "γιορτάστηκα"},
+{"greek": "γιορτάζω", "english": "to celebrate", "class": "a1", "voice": "active", "future": "γιορτάσω", "aorist": "γιόρτασα"}
 ]

@@ -441,5 +441,13 @@
 {"verb": "γίνομαι", "person": "1pl", "reason": "happens", "en": "We're becoming parents.", "el": "Γινόμαστε γονείς."},
 {"verb": "γίνομαι", "person": "3pl", "reason": "done", "en": "The reservations are made by phone.", "el": "Οι κρατήσεις γίνονται με το τηλέφωνο.", "note": "γίνομαι works as the passive of κάνω: reservations are \"made\"."},
 {"verb": "βλέπομαι", "person": "1pl", "reason": "each", "en": "We see each other at school.", "el": "Βλεπόμαστε στο σχολείο."},
-{"verb": "βλέπομαι", "person": "3pl", "reason": "each", "en": "My parents see each other at lunch.", "el": "Οι γονείς μου βλέπονται το μεσημέρι."}
+{"verb": "βλέπομαι", "person": "3pl", "reason": "each", "en": "My parents see each other at lunch.", "el": "Οι γονείς μου βλέπονται το μεσημέρι."},
+{"verb": "γιορτάζω", "person": "1sg", "reason": "object", "en": "I celebrate my name day in May.", "el": "Γιορτάζω τη γιορτή μου τον Μάιο.", "note": "η γιορτή is also your name day: the saint's day of your name."},
+{"verb": "γιορτάζω", "person": "2sg", "reason": "intransitive", "en": "Where are you (sg) celebrating on Sunday?", "el": "Πού γιορτάζεις την Κυριακή;"},
+{"verb": "γιορτάζω", "person": "3sg", "reason": "intransitive", "en": "Grandma has her name day today.", "el": "Η γιαγιά γιορτάζει σήμερα.", "note": "Said of a person, γιορτάζει means it's their name day."},
+{"verb": "γιορτάζω", "person": "1pl", "reason": "object", "en": "We're celebrating my mother's new job.", "el": "Γιορτάζουμε τη νέα δουλειά της μητέρας μου."},
+{"verb": "γιορτάζω", "person": "2pl", "reason": "intransitive", "en": "Are you (pl) celebrating at home or at the restaurant?", "el": "Γιορτάζετε στο σπίτι ή στο εστιατόριο;"},
+{"verb": "γιορτάζω", "person": "3pl", "reason": "object", "en": "The neighbours are celebrating their wedding in the square.", "el": "Οι γείτονες γιορτάζουν τον γάμο τους στην πλατεία."},
+{"verb": "γιορτάζομαι", "person": "3sg", "reason": "done", "en": "The wedding is being celebrated at the restaurant.", "el": "Ο γάμος γιορτάζεται στο εστιατόριο."},
+{"verb": "γιορτάζομαι", "person": "3pl", "reason": "done", "en": "In Greece, holidays are celebrated with the family.", "el": "Στην Ελλάδα οι γιορτές γιορτάζονται με την οικογένεια."}
 ]

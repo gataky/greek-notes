@@ -311,7 +311,7 @@
 {"greek":"κατεβάζω","english":"(transitive) to lower (to cause to descend)","f":436,"list":false,"group":"dentals","ending":"zeta","signature":"sigma","present":"κατεβάζω","imperfect":"κατέβαζα","aorist":"κατέβα{σ}α","dependent":"κατεβά{σ}ω"},
 {"greek":"απέχω","english":"","f":433,"list":false,"group":"no-perf","ending":"velar","signature":"none","present":"απέχω","imperfect":"απ[εί]χα","aorist":"","dependent":""},
 {"greek":"ταΐζω","english":"to feed","f":433,"list":false,"group":"dentals","ending":"zeta","signature":"sigma","present":"ταΐζω","imperfect":"τάιζα","aorist":"τάι{σ}α","dependent":"ταΐ{σ}ω"},
-{"greek":"γιορτάζω","english":"to celebrate","f":432,"list":false,"group":"dentals","ending":"zeta","signature":"sigma","present":"γιορτάζω","imperfect":"γιόρταζα","aorist":"γιόρτα{σ}α","dependent":"γιορτά{σ}ω"},
+{"greek":"γιορτάζω","english":"to celebrate","f":432,"list":true,"group":"dentals","ending":"zeta","signature":"sigma","present":"γιορτάζω","imperfect":"γιόρταζα","aorist":"γιόρτα{σ}α","dependent":"γιορτά{σ}ω"},
 {"greek":"ταιριάζω","english":"(intransitive, transitive) to match, go with, correspond with","f":431,"list":false,"group":"zeta-xi","ending":"zeta","signature":"xi","present":"ταιριάζω","imperfect":"ταίριαζα","aorist":"ταίρια{ξ}α","dependent":"ταιριά{ξ}ω"},
 {"greek":"γεμίζω","english":"to fill","f":424,"list":true,"group":"dentals","ending":"zeta","signature":"sigma","present":"γεμίζω","imperfect":"γέμιζα","aorist":"γέμι{σ}α","dependent":"γεμί{σ}ω"},
 {"greek":"αδικώ","english":"to do injustice","f":421,"list":false,"group":"b2","ending":"contracted","signature":"eta-sigma","present":"αδικώ","imperfect":"αδικ<ούσ>α","aorist":"αδίκ{ησ}α","dependent":"αδικ{ήσ}ω"},
