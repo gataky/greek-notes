@@ -166,5 +166,10 @@
 {"greek": "εργάζομαι", "english": "to work", "class": "c1", "voice": "deponent", "future": "εργαστώ", "aorist": "εργάστηκα"},
 {"greek": "γράφω", "english": "to write", "class": "a1", "voice": "active", "future": "γράψω", "aorist": "έγραψα"},
 {"greek": "γιορτάζομαι", "english": "to be celebrated", "class": "c1", "voice": "passive", "activeForm": "γιορτάζω", "future": "γιορταστώ", "aorist": "γιορτάστηκα"},
-{"greek": "γιορτάζω", "english": "to celebrate", "class": "a1", "voice": "active", "future": "γιορτάσω", "aorist": "γιόρτασα"}
+{"greek": "γιορτάζω", "english": "to celebrate", "class": "a1", "voice": "active", "future": "γιορτάσω", "aorist": "γιόρτασα"},
+{"greek": "φτάνω", "english": "to arrive", "class": "a1", "voice": "active", "future": "φτάσω", "aorist": "έφτασα"},
+{"greek": "βαστάω", "english": "to hold, contain", "class": "b1", "voice": "active", "future": "βαστάξω", "aorist": "βάσταξα"},
+{"greek": "ψιχαλίζω", "english": "to drizzle", "class": "a1", "voice": "active", "future": "ψιχαλίσω", "aorist": "ψιχάλισα", "overrides": "imp: —, —; imp-cont: —, —"},
+{"greek": "χιονίζω", "english": "to snow", "class": "a1", "voice": "active", "future": "χιονίσω", "aorist": "χιόνισα", "overrides": "imp: —, —; imp-cont: —, —"},
+{"greek": "αστράφτω", "english": "to flash (lightning), to sparkle", "class": "a1", "voice": "active", "future": "αστράψω", "aorist": "άστραψα"}
 ]
