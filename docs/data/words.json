@@ -242,7 +242,7 @@
 {"greek": "πιρούνι", "english": "fork", "pos": "noun", "gender": "neuter", "tag": "home"},
 {"greek": "κατάψυξη", "english": "freezer", "pos": "noun", "gender": "feminine", "tag": "home"},
 {"greek": "Παρασκευή", "english": "friday", "pos": "noun", "gender": "feminine", "tag": "time"},
-{"greek": "φίλη, φιλενάδα", "english": "friend, girlfriend", "pos": "noun", "gender": "feminine", "tag": "person"},
+{"greek": "φίλη", "english": "friend (female)", "pos": "noun", "gender": "feminine", "tag": "person"},
 {"greek": "φίλος", "english": "friend; boyfriend", "pos": "noun", "gender": "masculine", "tag": "person"},
 {"greek": "κήπος", "english": "garden", "pos": "noun", "gender": "masculine", "tag": "home"},
 {"greek": "σκόρδο", "english": "garlic", "pos": "noun", "gender": "neuter", "tag": "food"},
@@ -564,7 +564,7 @@
 {"greek": "ιατρείο", "english": "clinic", "pos": "noun", "gender": "neuter", "tag": "city"},
 {"greek": "γιατρός", "english": "doctor", "pos": "noun", "gender": "invariable", "tag": "occupation"},
 {"greek": "πολυθρόνα", "english": "armchair", "pos": "noun", "gender": "feminine", "tag": "home"},
-{"greek": "σόμπα, θέρμαση", "english": "heater", "pos": "noun", "gender": "feminine", "tag": "home"},
+{"greek": "σόμπα", "english": "heater, stove", "pos": "noun", "gender": "feminine", "tag": "home"},
 {"greek": "πορτατίφ", "english": "reading lamp", "pos": "noun", "gender": "neuter", "tag": "home"},
 {"greek": "βορράς", "english": "north", "pos": "noun", "gender": "masculine", "tag": "direction"},
 {"greek": "ανατολή", "english": "east", "pos": "noun", "gender": "feminine", "tag": "direction"},
@@ -774,5 +774,7 @@
 {"greek": "αστραπή", "english": "flash of lightning", "pos": "noun", "gender": "feminine", "tag": "nature"},
 {"greek": "κεραυνός", "english": "lightning bolt, thunderbolt", "pos": "noun", "gender": "masculine", "tag": "nature"},
 {"greek": "καταιγίδα", "english": "thunderstorm", "pos": "noun", "gender": "feminine", "tag": "nature"},
-{"greek": "κακοκαιρία", "english": "bad weather", "pos": "noun", "gender": "feminine", "tag": "nature"}
+{"greek": "κακοκαιρία", "english": "bad weather", "pos": "noun", "gender": "feminine", "tag": "nature"},
+{"greek": "φιλενάδα", "english": "friend (female)", "pos": "noun", "gender": "feminine", "tag": "person"},
+{"greek": "θέρμανση", "english": "heating", "pos": "noun", "gender": "feminine", "tag": "home"}
 ]
