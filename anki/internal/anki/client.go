@@ -308,7 +308,7 @@ func buildNoteFields(card *models.VocabCard, backField string) ankiconnect.Field
 		"ActiveForm":   card.ActiveForm,
 		"FutureSimple": card.FutureSimple,
 		"Aorist":       card.Aorist,
-		"Examples":     formatExamplesHTML(card.Examples),
+		"Examples":     formatExamplesHTML(card.Examples) + variantExamplesHTML(card.Variants),
 		"Notes":        formatNotesHTML(card.Notes),
 		"Variants":     formatVariantsHTML(card.Variants),
 	}
@@ -320,8 +320,8 @@ var variantLabels = map[string]string{
 	models.VariantOther:  "also",
 }
 
-// formatVariantsHTML lists a card's secondary words: the label, the word (with its article and gender
-// color for nouns) and its audio, followed by the word's own examples.
+// formatVariantsHTML lists a card's secondary words under the main word: the label, the word (with its
+// article and gender color for nouns) and its audio. Their examples go with the card's own examples.
 func formatVariantsHTML(variants []*models.Variant) string {
 	var out strings.Builder
 	for _, v := range variants {
@@ -334,10 +334,16 @@ func formatVariantsHTML(variants []*models.Variant) string {
 		if v.Audio != "" {
 			fmt.Fprintf(&out, ` [sound:%s]`, v.Audio)
 		}
-		if examples := formatExamplesHTML(v.Card.Examples); examples != "" {
-			fmt.Fprintf(&out, `<div class="variant-ex">%s</div>`, examples)
-		}
 		out.WriteString(`</div>`)
+	}
+	return out.String()
+}
+
+// variantExamplesHTML is the secondary words' examples, listed after the card's own.
+func variantExamplesHTML(variants []*models.Variant) string {
+	var out strings.Builder
+	for _, v := range variants {
+		out.WriteString(formatExamplesHTML(v.Card.Examples))
 	}
 	return out.String()
 }

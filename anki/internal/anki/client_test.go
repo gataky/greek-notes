@@ -258,13 +258,18 @@ func TestFormatVariantsHTML(t *testing.T) {
 	}
 
 	assert.Equal(t,
-		`<div class="variant"><span class="label">formal</span><span class="word ">θερμός</span> [sound:θερμός-gtts-1.mp3]`+
-			`<div class="variant-ex"><div class="ex"><span class="ex-el">Ο Ιούλιος είναι ένας θερμός μήνας.</span>`+
-			`<span class="ex-en">July is a hot month.</span></div></div></div>`+
+		`<div class="variant"><span class="label">formal</span><span class="word ">θερμός</span> [sound:θερμός-gtts-1.mp3]</div>`+
 			`<div class="variant"><span class="label">also</span><span class="word feminine">η καταιγίδα</span></div>`,
 		formatVariantsHTML(variants))
 	assert.Equal(t, "", formatVariantsHTML(nil))
 
-	fields := buildNoteFields(&models.VocabCard{English: "warm", Greek: "ζεστός", PartOfSpeech: "adjective", Variants: variants[:1]}, "ζεστός")
+	fields := buildNoteFields(&models.VocabCard{English: "warm", Greek: "ζεστός", PartOfSpeech: "adjective",
+		Examples: "Θέλω ένα ζεστό τσάι. — I want a hot tea.", Variants: variants[:1]}, "ζεστός")
 	assert.Contains(t, fields["Variants"], "θερμός")
+	assert.NotContains(t, fields["Variants"], "Ιούλιος", "a secondary word's example goes with the card's examples")
+	// The secondary word's example comes after the card's own, in the same markup
+	assert.Equal(t,
+		`<div class="ex"><span class="ex-el">Θέλω ένα ζεστό τσάι.</span><span class="ex-en">I want a hot tea.</span></div>`+
+			`<div class="ex"><span class="ex-el">Ο Ιούλιος είναι ένας θερμός μήνας.</span><span class="ex-en">July is a hot month.</span></div>`,
+		fields["Examples"])
 }

@@ -36,7 +36,8 @@ const (
 
 	partOfSpeechHTML = `<div class="pos">{{PartOfSpeech}}</div>`
 
-	// Variants lists the secondary words (formal or variant) shown under the main word.
+	// Variants lists the secondary words (formal or variant) shown under the main word; their examples
+	// are in Examples, after the card's own.
 	detailsHTML = `{{#Variants}}<div class="variants">{{Variants}}</div>{{/Variants}}` +
 		`<div class="grammar">` +
 		`{{#Attributes}}<span>{{Attributes}}</span>{{/Attributes}}` +
@@ -124,11 +125,6 @@ hr#answer {
 
 .variant + .variant {
 	margin-top: 8px;
-}
-
-.variant-ex .ex {
-	margin: 2px 0 0;
-	font-size: 16px;
 }
 
 .variant .word.masculine { color: #0969da; }
