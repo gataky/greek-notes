@@ -318,10 +318,26 @@ Your spreadsheet should have these columns (order doesn't matter):
 | Active Form | No | Active form of a passive verb, if one exists |
 | Future Simple | No | Perfective future of a verb, without θα (e.g. `γράψω`) |
 | Aorist | No | Simple past of a verb (e.g. `έγραψα`) |
+| Main Word | No | Makes this row a secondary word of another row: that row's Greek, exactly |
+| Variant Type | No | With Main Word: `formal` or `variant` |
 
 For nouns, the definite article (ο, η, το, or οι, τα when the attributes say `plural`) is derived from the
 gender in Attributes. It is shown in front of the Greek word, which is colored by gender, and included in the
 generated audio. Greek text that already starts with an article is left as-is.
+
+### Secondary words (formal forms and variants)
+
+When two Greek words mean the same thing (ζεστός and the more formal θερμός), an English → Greek card for
+each has two right answers. Instead, give the less everyday word a **Main Word** (`ζεστός`) and a
+**Variant Type** (`formal` or `variant`):
+
+- The secondary word gets no card. It shows on the back of the main word's cards, labelled "formal" or "also",
+  with its audio and its own examples.
+- If it already had a note, the next push deletes that note (and its review history) and clears its Anki ID.
+- Its row keeps a checksum, so the tool can tell when it changes; a change updates the main word's note.
+- The push stops before writing anything if a main word matches no row, matches several rows, or is itself a
+  secondary word.
+- Clearing Main Word and Variant Type gives the word its own card again on the next push, as a new card.
 
 ### Audio Regeneration
 
@@ -434,7 +450,7 @@ Service account credentials: `~/.config/sync/service-account.json`
 
 The tool uses SHA256 checksums of content fields to detect changes:
 
-- **Content fields**: English, Greek, Part of Speech, Attributes, Examples, Notes, Tag, Sub Tag 1, Sub Tag 2, Voice, Active Form, Future Simple, Aorist
+- **Content fields**: English, Greek, Part of Speech, Attributes, Examples, Notes, Tag, Sub Tag 1, Sub Tag 2, Voice, Active Form, Future Simple, Aorist, Main Word, Variant Type, and each secondary word's Greek, label and examples
 - **Excluded from checksum**: Anki ID, Checksum (itself), Row Number, Modified At
 
 ### Duplicate Detection
@@ -459,6 +475,7 @@ The tool automatically creates a "VocabSync" note type, and keeps an existing on
 - Article, Gender (derived from Attributes for nouns)
 - Attributes, Voice, ActiveForm, FutureSimple, Aorist
 - Examples, Notes
+- Variants (the secondary words shown on the back)
 
 Note types created by earlier versions also keep their old Grammar field; it is no longer used.
 

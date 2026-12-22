@@ -249,3 +249,22 @@ func TestBuildTagsEdgeCases(t *testing.T) {
 // - AddNote with non-nil audioData properly attaches audio to the note
 // - AddNote properly encodes audio data to base64
 // - AddNote sets correct filename and field ("Back") for audio attachment
+
+func TestFormatVariantsHTML(t *testing.T) {
+	variants := []*models.Variant{
+		{Card: &models.VocabCard{Greek: "θερμός", PartOfSpeech: "adjective", VariantType: "formal",
+			Examples: "Ο Ιούλιος είναι ένας θερμός μήνας. — July is a hot month."}, Audio: "θερμός-gtts-1.mp3"},
+		{Card: &models.VocabCard{Greek: "καταιγίδα", PartOfSpeech: "noun", Attributes: "feminine", VariantType: "variant"}},
+	}
+
+	assert.Equal(t,
+		`<div class="variant"><span class="label">formal</span><span class="word ">θερμός</span> [sound:θερμός-gtts-1.mp3]`+
+			`<div class="variant-ex"><div class="ex"><span class="ex-el">Ο Ιούλιος είναι ένας θερμός μήνας.</span>`+
+			`<span class="ex-en">July is a hot month.</span></div></div></div>`+
+			`<div class="variant"><span class="label">also</span><span class="word feminine">η καταιγίδα</span></div>`,
+		formatVariantsHTML(variants))
+	assert.Equal(t, "", formatVariantsHTML(nil))
+
+	fields := buildNoteFields(&models.VocabCard{English: "warm", Greek: "ζεστός", PartOfSpeech: "adjective", Variants: variants[:1]}, "ζεστός")
+	assert.Contains(t, fields["Variants"], "θερμός")
+}

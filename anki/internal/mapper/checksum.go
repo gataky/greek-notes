@@ -12,6 +12,7 @@ import (
 // - English, Greek, PartOfSpeech, Attributes, Examples, Tag, SubTag1, SubTag2
 // - Voice, ActiveForm (appended only when set, keeping older checksums stable)
 // - Notes, FutureSimple, Aorist (appended only when set, keeping older checksums stable)
+// - MainWord, VariantType, and the secondary words shown on the card (appended only when set)
 // Excluded fields (not part of checksum):
 // - RowNumber: positional metadata
 // - AnkiID: external identifier
@@ -37,6 +38,13 @@ func CalculateChecksum(card *models.VocabCard) string {
 	}
 	if card.Notes != "" || card.FutureSimple != "" || card.Aorist != "" {
 		content += fmt.Sprintf("|%s|%s|%s", card.Notes, card.FutureSimple, card.Aorist)
+	}
+	if card.MainWord != "" || card.VariantType != "" {
+		content += fmt.Sprintf("|main:%s|%s", card.MainWord, card.VariantType)
+	}
+	// The secondary words a card shows, and what the card shows of each (article, word, label, examples)
+	for _, v := range card.Variants {
+		content += fmt.Sprintf("|variant:%s|%s|%s|%s", NounArticle(v.Card), v.Card.Greek, v.Card.VariantType, v.Card.Examples)
 	}
 
 	// Compute SHA256 hash

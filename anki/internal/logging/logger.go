@@ -93,6 +93,9 @@ func (l *SyncLogger) PrintSummary(operation string) {
 		if updated := l.stats["updated"]; updated > 0 {
 			parts = append(parts, fmt.Sprintf("%d updated", updated))
 		}
+		if deleted := l.stats["deleted"]; deleted > 0 {
+			parts = append(parts, fmt.Sprintf("%d deleted (now shown on their main word's card)", deleted))
+		}
 		if unchanged := l.stats["unchanged"]; unchanged > 0 {
 			parts = append(parts, fmt.Sprintf("%d unchanged", unchanged))
 		}

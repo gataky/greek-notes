@@ -53,6 +53,10 @@ func RowToCard(row []any, headers map[string]int, rowNumber int) (*models.VocabC
 	card.ActiveForm, _ = getString(row, headers, "active form")
 	card.FutureSimple, _ = getString(row, headers, "future simple")
 	card.Aorist, _ = getString(row, headers, "aorist")
+	card.MainWord, _ = getString(row, headers, "main word")
+	card.MainWord = strings.TrimSpace(card.MainWord)
+	card.VariantType, _ = getString(row, headers, "variant type")
+	card.VariantType = strings.ToLower(strings.TrimSpace(card.VariantType))
 
 	return card, nil
 }
@@ -87,6 +91,8 @@ func CardToRow(card *models.VocabCard, headers map[string]int) []any {
 	setCell(row, headers, "active form", card.ActiveForm)
 	setCell(row, headers, "future simple", card.FutureSimple)
 	setCell(row, headers, "aorist", card.Aorist)
+	setCell(row, headers, "main word", card.MainWord)
+	setCell(row, headers, "variant type", card.VariantType)
 
 	return row
 }
@@ -230,6 +236,22 @@ func ValidateCard(card *models.VocabCard) error {
 	case "", "active", "passive", "deponent":
 	default:
 		return fmt.Errorf("Voice must be one of: active, passive, deponent (got %q)", card.Voice)
+	}
+
+	// A secondary word names its main word and says how it relates to it
+	switch card.VariantType {
+	case "", models.VariantFormal, models.VariantOther:
+	default:
+		return fmt.Errorf("Variant Type must be one of: %s, %s (got %q)", models.VariantFormal, models.VariantOther, card.VariantType)
+	}
+	if card.MainWord == "" && card.VariantType != "" {
+		return fmt.Errorf("Variant Type is set but Main Word is empty")
+	}
+	if card.MainWord != "" && card.VariantType == "" {
+		return fmt.Errorf("Main Word is set but Variant Type is empty (use %s or %s)", models.VariantFormal, models.VariantOther)
+	}
+	if card.MainWord != "" && card.MainWord == strings.TrimSpace(card.Greek) {
+		return fmt.Errorf("Main Word can't be the word itself")
 	}
 
 	return nil

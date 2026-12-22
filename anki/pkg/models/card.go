@@ -54,10 +54,40 @@ type VocabCard struct {
 	// Aorist is the simple past of a verb (e.g. έγραψα) - Optional
 	Aorist string
 
+	// MainWord is set on a secondary word: the Greek of the main word whose card shows it - Optional.
+	// A secondary word has no card of its own.
+	MainWord string
+
+	// VariantType says how a secondary word relates to its main word: formal or variant - Optional
+	VariantType string
+
+	// Variants are the secondary words shown on this card, filled in by the pusher (not a sheet column)
+	Variants []*Variant
+
 	// RegenTTS indicates whether to force audio regeneration
 	// Any non-empty value triggers regeneration, automatically cleared after success
 	RegenTTS string
 
 	// ModifiedAt is the last modification timestamp
 	ModifiedAt time.Time
+}
+
+// Variant types accepted in the sheet's "variant type" column.
+const (
+	VariantFormal = "formal"
+	VariantOther  = "variant"
+)
+
+// Variant is a secondary word shown on its main word's card.
+type Variant struct {
+	// Card is the secondary word's own sheet row
+	Card *VocabCard
+
+	// Audio is the filename of the secondary word's audio, if any
+	Audio string
+}
+
+// IsVariant reports whether the card is a secondary word, shown on another card instead of its own.
+func (c *VocabCard) IsVariant() bool {
+	return c.MainWord != ""
 }

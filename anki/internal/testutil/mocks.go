@@ -55,6 +55,25 @@ type MockAnkiClient struct {
 	DeckExists      bool            // If true, CreateDeck returns success without doing anything
 	ModelExists     bool            // If true, EnsureNoteType returns success without doing anything
 	AudioExists     map[string]bool // Audio files that exist (keyed by filename)
+	StoredAudio     map[string][]byte
+	DeletedNotes    []int64
+	DeleteErr       error // If set, DeleteNotes returns this error
+}
+
+func (m *MockAnkiClient) StoreAudioFile(filename string, audioData []byte) error {
+	if m.StoredAudio == nil {
+		m.StoredAudio = make(map[string][]byte)
+	}
+	m.StoredAudio[filename] = audioData
+	return nil
+}
+
+func (m *MockAnkiClient) DeleteNotes(noteIDs []int64) error {
+	if m.DeleteErr != nil {
+		return m.DeleteErr
+	}
+	m.DeletedNotes = append(m.DeletedNotes, noteIDs...)
+	return nil
 }
 
 // NewMockAnkiClient creates a new MockAnkiClient with default values.

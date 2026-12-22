@@ -25,6 +25,7 @@ var noteTypeFields = []string{
 	"Aorist",
 	"Examples",
 	"Notes",
+	"Variants",
 }
 
 // Template fragments shared by both card types. Empty optional fields render nothing.
@@ -35,7 +36,9 @@ const (
 
 	partOfSpeechHTML = `<div class="pos">{{PartOfSpeech}}</div>`
 
-	detailsHTML = `<div class="grammar">` +
+	// Variants lists the secondary words (formal or variant) shown under the main word.
+	detailsHTML = `{{#Variants}}<div class="variants">{{Variants}}</div>{{/Variants}}` +
+		`<div class="grammar">` +
 		`{{#Attributes}}<span>{{Attributes}}</span>{{/Attributes}}` +
 		`{{#Voice}}<span>{{Voice}}</span>{{/Voice}}` +
 		`{{#ActiveForm}}<span>active: {{ActiveForm}}</span>{{/ActiveForm}}` +
@@ -107,6 +110,31 @@ hr#answer {
 	margin: 16px auto;
 }
 
+.variants {
+	font-size: 20px;
+	margin-top: 6px;
+}
+
+.variant .label {
+	font-size: 13px;
+	font-style: italic;
+	color: #6e7781;
+	margin-right: 4px;
+}
+
+.variant + .variant {
+	margin-top: 8px;
+}
+
+.variant-ex .ex {
+	margin: 2px 0 0;
+	font-size: 16px;
+}
+
+.variant .word.masculine { color: #0969da; }
+.variant .word.feminine { color: #cf222e; }
+.variant .word.neuter { color: #1a7f37; }
+
 .grammar,
 .parts {
 	font-size: 15px;
@@ -169,7 +197,12 @@ hr#answer {
 .nightMode .target.feminine, .night_mode .target.feminine { color: #ff7b72; }
 .nightMode .target.neuter, .night_mode .target.neuter { color: #3fb950; }
 
+.nightMode .variant .word.masculine, .night_mode .variant .word.masculine { color: #58a6ff; }
+.nightMode .variant .word.feminine, .night_mode .variant .word.feminine { color: #ff7b72; }
+.nightMode .variant .word.neuter, .night_mode .variant .word.neuter { color: #3fb950; }
+
 .nightMode .pos, .night_mode .pos,
+.nightMode .variant .label, .night_mode .variant .label,
 .nightMode .ex-en, .night_mode .ex-en {
 	color: #8b949e;
 }

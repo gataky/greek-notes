@@ -17,12 +17,12 @@ The two editors this skill calls each end by saying not to push to Anki, or by r
 
 Read `google_sheet_id` and `sheet_name` from `~/.config/sync/config.yaml`. This repo is public, so the ID stays in that file. Load the Google Sheets `get_values` and `update_values` tools. If they're missing, ask the user to enable the Google Sheets connector and stop.
 
-Read row 1 of `words` and find the columns by header: `anki id` (A), `english` (C), `greek` (D), `examples` (E), `notes` (F), `part of speech` (G), `attributes` (H) and `tag`. If any of these is missing, or A, C, D, E, F, G or H has moved, stop and tell the user.
+Read row 1 of `words` and find the columns by header: `anki id` (A), `checksum` (B), `english` (C), `greek` (D), `examples` (E), `notes` (F), `part of speech` (G), `attributes` (H), `tag`, `main word` (R) and `variant type` (S). If any of these is missing, or A–H, R or S has moved, stop and tell the user.
 
-The new rows are the ones not yet pushed to Anki: Greek in D and a blank `anki id`. Pushing writes the Anki ID back, so this is exactly what came in since the last push.
+The new rows are the ones not yet pushed to Anki: Greek in D, and both `anki id` and `checksum` blank. Pushing writes them back. A secondary word (one with a `main word`) has no card of its own, so after a push it has a checksum but no Anki ID.
 
 - **The user names rows or words:** use those instead.
-- **Read:** `words!A:H` and the `tag` column. Array position + 1 is the row number.
+- **Read:** `words!A:H`, the `tag` column and `words!R:S`. Array position + 1 is the row number.
 - **No new rows and none named:** say so and stop. Still run `make sync` (step 5) if the user expected something on the site, since the words may be in Anki already but not on the site.
 
 List the new rows grouped by part of speech before going on, so the user sees what the run covers.
@@ -38,6 +38,7 @@ Check these for every new row, and collect anything that needs the user into the
   - Other parts of speech leave H as the sheet already does for them.
   - Propose a value where H is blank. Flag one that looks wrong; don't change it.
 - **Duplicates:** a new row whose Greek is already on an older row. Flag it, and don't process it further until the user says which row to keep.
+- **R and S, main word and variant type:** a new word that means the same as a word already on the sheet, so that its English prompt in Anki would have two right answers. Propose making the less everyday one secondary: R is the main word's Greek exactly as in its D, S is `formal` or `variant`. The secondary word gets no card; it shows, with its example, on the back of the main word's card. The main word must not itself have an R. If the two words differ in meaning, propose sharper English for one of them instead. Never choose a main word without the user's approval.
 - **The tag column:** new nouns have a tag in the sheet's existing vocabulary (read the distinct values). Propose one if it's blank. The agreement drill pairs adjectives with nouns by tag.
 
 ## 3. Examples, notes and the basics: one preview
@@ -45,8 +46,8 @@ Check these for every new row, and collect anything that needs the user into the
 Follow `.claude/skills/update-examples-notes/SKILL.md` steps 3 to 6 for the new rows, with these differences:
 
 - New rows often have a blank E. Write an example for each one that has none, following that skill's format rules. Its "review, don't rewrite" rule still applies to any text the user typed.
-- Add the step 2 proposals (G, H, tag) to the same preview, one line each, so the user approves everything for the sheet in one go.
-- Write E and F with that skill's step 5. Write G, H and the tag the same way: re-read D first, and send `null` for every cell that isn't changing.
+- Add the step 2 proposals (G, H, tag, R and S) to the same preview, one line each, so the user approves everything for the sheet in one go.
+- Write E and F with that skill's step 5. Write G, H, the tag, R and S the same way: re-read D first, and send `null` for every cell that isn't changing.
 
 Wait for the user's approval before writing anything.
 
@@ -99,7 +100,7 @@ Show the user one summary:
 
 - **The words, by part of speech:** the Greek, English, example and note. For each verb, also its present, past continuous, aorist and future, and its group.
 - **The drill sentences you wrote**, Greek and English.
-- **The dry run's counts for both decks.** Expect one note per new word, plus each new verb's card and cloze notes. Point out anything else that changes.
+- **The dry run's counts for both decks.** Expect one note per new word, plus each new verb's card and cloze notes. A new secondary word adds no note: its main word's note is updated instead. Point out anything else that changes, above all any deletions.
 
 Wait for approval, or for a correction. After a correction, go back to the step it belongs to: step 3 for examples, notes and basics, step 4 for verb columns, step 6 for sentences.
 

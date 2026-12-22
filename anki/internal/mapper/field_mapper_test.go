@@ -586,3 +586,29 @@ func TestRowToCard_NotesAndPrincipalParts(t *testing.T) {
 
 	assert.Equal(t, row, CardToRow(card, headers))
 }
+
+func TestRowToCard_MainWordAndVariantType(t *testing.T) {
+	headers := map[string]int{"english": 0, "greek": 1, "part of speech": 2, "main word": 3, "variant type": 4}
+	row := []any{"warm, hot", "θερμός", "adjective", " ζεστός ", "Formal"}
+
+	card, err := RowToCard(row, headers, 2)
+	assert.NoError(t, err)
+	assert.Equal(t, "ζεστός", card.MainWord)
+	assert.Equal(t, "formal", card.VariantType)
+	assert.True(t, card.IsVariant())
+	assert.NoError(t, ValidateCard(card))
+}
+
+func TestValidateCard_Variants(t *testing.T) {
+	base := func(mainWord, variantType string) *models.VocabCard {
+		return &models.VocabCard{English: "warm", Greek: "θερμός", PartOfSpeech: "adjective",
+			MainWord: mainWord, VariantType: variantType}
+	}
+	assert.NoError(t, ValidateCard(base("", "")))
+	assert.NoError(t, ValidateCard(base("ζεστός", "formal")))
+	assert.NoError(t, ValidateCard(base("ζεστός", "variant")))
+	assert.Error(t, ValidateCard(base("ζεστός", "")), "a main word needs a variant type")
+	assert.Error(t, ValidateCard(base("", "formal")), "a variant type needs a main word")
+	assert.Error(t, ValidateCard(base("ζεστός", "slang")), "unknown variant type")
+	assert.Error(t, ValidateCard(base("θερμός", "formal")), "a word can't be its own main word")
+}

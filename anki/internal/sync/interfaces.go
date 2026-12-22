@@ -21,6 +21,8 @@ type AnkiClientInterface interface {
 	AddNote(deckName, modelName string, card *models.VocabCard, audioData []byte, audioFilename string) (int64, error)
 	UpdateNoteFields(noteID int64, card *models.VocabCard, audioData []byte, audioFilename string) error
 	CheckAudioExists(filename string) (bool, error)
+	StoreAudioFile(filename string, audioData []byte) error
+	DeleteNotes(noteIDs []int64) error
 }
 
 // TTSClientInterface defines the methods needed from the TTS client.

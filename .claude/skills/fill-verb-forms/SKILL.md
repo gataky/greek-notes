@@ -13,7 +13,7 @@ Read `google_sheet_id` and `sheet_name` from `~/.config/sync/config.yaml`. This 
 
 Load the Google Sheets `get_values` and `update_values` tools. If they're missing, ask the user to enable the Google Sheets connector and stop.
 
-Read `words!M1:R1`. Expect `voice`, `active form`, `future simple`, `aorist`, `overrides`, `dictionary`. If the columns have moved, stop and tell the user: everything below assumes these positions.
+Read `words!M1:Q1`. Expect `voice`, `active form`, `future simple`, `aorist`, `overrides`. If the columns have moved, stop and tell the user: everything below assumes these positions.
 
 ## 2. Choose the rows
 

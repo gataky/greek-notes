@@ -233,12 +233,13 @@ func (c *AnkiClient) UpdateNoteFields(noteID int64, card *models.VocabCard, audi
 	return nil
 }
 
-// DeleteNote deletes a note from Anki by its ID.
-// Note: The ankiconnect library doesn't have a DeleteNotes method, so this is a placeholder.
-func (c *AnkiClient) DeleteNote(noteID int64) error {
-	// The ankiconnect library doesn't expose deleteNotes, so we'll need to work around this
-	// For now, return an error indicating this functionality needs implementation
-	return fmt.Errorf("delete note functionality not yet implemented in ankiconnect library")
+// DeleteNotes deletes notes, with their cards and review history, from Anki.
+// Their media files stay in the collection.
+func (c *AnkiClient) DeleteNotes(noteIDs []int64) error {
+	if len(noteIDs) == 0 {
+		return nil
+	}
+	return c.call("deleteNotes", map[string]any{"notes": noteIDs}, nil)
 }
 
 // CheckAudioExists checks if an audio file exists in Anki's media collection.
@@ -309,7 +310,36 @@ func buildNoteFields(card *models.VocabCard, backField string) ankiconnect.Field
 		"Aorist":       card.Aorist,
 		"Examples":     formatExamplesHTML(card.Examples),
 		"Notes":        formatNotesHTML(card.Notes),
+		"Variants":     formatVariantsHTML(card.Variants),
 	}
+}
+
+// variantLabels maps a variant type to the label shown in front of the secondary word.
+var variantLabels = map[string]string{
+	models.VariantFormal: "formal",
+	models.VariantOther:  "also",
+}
+
+// formatVariantsHTML lists a card's secondary words: the label, the word (with its article and gender
+// color for nouns) and its audio, followed by the word's own examples.
+func formatVariantsHTML(variants []*models.Variant) string {
+	var out strings.Builder
+	for _, v := range variants {
+		word := strings.TrimSpace(v.Card.Greek)
+		if article := mapper.NounArticle(v.Card); article != "" {
+			word = article + " " + word
+		}
+		fmt.Fprintf(&out, `<div class="variant"><span class="label">%s</span><span class="word %s">%s</span>`,
+			variantLabels[v.Card.VariantType], mapper.NounGender(v.Card), word)
+		if v.Audio != "" {
+			fmt.Fprintf(&out, ` [sound:%s]`, v.Audio)
+		}
+		if examples := formatExamplesHTML(v.Card.Examples); examples != "" {
+			fmt.Fprintf(&out, `<div class="variant-ex">%s</div>`, examples)
+		}
+		out.WriteString(`</div>`)
+	}
+	return out.String()
 }
 
 // formatExamplesHTML converts examples text to HTML format.

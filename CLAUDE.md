@@ -153,6 +153,7 @@ make dump               # print every verb's conjugation, for review
 **Sync tool** (`anki/`, Go, cobra). It reads the sheet through the Sheets API and writes to Anki through AnkiConnect. Nothing is pulled back. `anki/README.md` has the details.
 - Config and secrets live in `~/.config/sync/`, never in the repo, which is public.
 - `./sync push` writes the words tab to the "Greek" deck, with TTS audio.
+- A row with a `main word` (column R, with `variant type` `formal` or `variant` in S) is a secondary word: it has no card and shows on the back of its main word's card. A push deletes the note it had and clears its Anki ID; the site and the verb deck still use the row.
 - `./sync verbs` writes the export to the "Greek Verbs" deck. Run it after `push`, since it reuses the vocabulary cards' audio.
 - Notes are tagged `plan::week-N`. Each push unsuspends the new cards of weeks up to `current` and suspends later weeks' new cards. Reviewed cards are never touched.
 - The site (CSV export) and the tool (Sheets API) read the words tab with their own filters. Check a sheet column change against both, and against the skills.

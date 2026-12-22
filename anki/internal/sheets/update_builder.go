@@ -15,6 +15,16 @@ func BuildAnkiIDAndChecksumUpdate(rowNumber int, ankiID int64, checksum string) 
 	}
 }
 
+// BuildVariantUpdate creates updates for a secondary word's row: it has no note of its own, so its
+// Anki ID is cleared, and the checksum records that the row has been pushed.
+func BuildVariantUpdate(rowNumber int, checksum string) []CellUpdate {
+	row := rowNumber - 1
+	return []CellUpdate{
+		{Row: row, Column: ColAnkiID, Value: ""},
+		{Row: row, Column: ColChecksum, Value: checksum},
+	}
+}
+
 // BuildChecksumOnlyUpdate creates update for checksum column only.
 func BuildChecksumOnlyUpdate(rowNumber int, checksum string) []CellUpdate {
 	return []CellUpdate{{Row: rowNumber - 1, Column: ColChecksum, Value: checksum}}

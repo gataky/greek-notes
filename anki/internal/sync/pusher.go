@@ -115,11 +115,20 @@ func (p *Pusher) Push(dryRun bool) error {
 
 	p.logger.Info("Loaded %d cards from sheet", len(cards))
 
+	// Secondary words (formal or variant) are shown on their main word's card instead of their own
+	mains, variants, err := attachVariants(cards)
+	if err != nil {
+		return err
+	}
+	if len(variants) > 0 {
+		p.logger.Info("Found %d secondary words, shown on their main word's card", len(variants))
+	}
+
 	// Separate into new and existing cards
 	newCards := make([]*models.VocabCard, 0)
 	existingCards := make([]*models.VocabCard, 0)
 
-	for _, card := range cards {
+	for _, card := range mains {
 		if card.AnkiID == 0 {
 			newCards = append(newCards, card)
 		} else {
@@ -150,6 +159,16 @@ func (p *Pusher) Push(dryRun bool) error {
 
 	// Process existing cards - collect partial results even on error
 	existingCardUpdates, existingCardErr := p.updateExistingCards(existingCards, headers, dryRun)
+
+	// Delete the old notes of words that are now secondary words. Done after the main words are
+	// updated, so a word is never missing from both cards.
+	variantUpdates, variantErr := p.retireVariants(variants, dryRun)
+	if existingCardErr == nil {
+		existingCardErr = variantErr
+	} else if variantErr != nil {
+		existingCardErr = fmt.Errorf("%v; %v", existingCardErr, variantErr)
+	}
+	existingCardUpdates = append(existingCardUpdates, variantUpdates...)
 
 	// Write partial updates to Sheet even if there were errors
 	// This allows us to resume from where we left off on retry
@@ -334,6 +353,12 @@ func (p *Pusher) createNewCards(cards []*models.VocabCard, headers map[string]in
 			}
 		}
 
+		if err := p.attachVariantAudio(card, ttsEnabled); err != nil {
+			p.logger.Error("Failed to store secondary word audio for '%s' (row %d): %v", card.English, card.RowNumber, err)
+			errors = append(errors, fmt.Errorf("row %d ('%s'): %w", card.RowNumber, card.English, err))
+			continue
+		}
+
 		// Create note in Anki with audio
 		noteID, err := p.ankiClient.AddNote(
 			p.config.AnkiDeck,
@@ -356,6 +381,7 @@ func (p *Pusher) createNewCards(cards []*models.VocabCard, headers map[string]in
 
 		// Prepare updates for Anki ID and Checksum columns
 		updates = append(updates, sheets.BuildAnkiIDAndChecksumUpdate(card.RowNumber, noteID, card.StoredChecksum)...)
+		updates = append(updates, p.clearVariantRegen(card, headers, ttsEnabled)...)
 
 		// Clear RegenTTS flag if it was set
 		if ttsEnabled && strings.TrimSpace(card.RegenTTS) != "" {
@@ -392,7 +418,7 @@ func (p *Pusher) updateExistingCards(cards []*models.VocabCard, headers map[stri
 	for _, card := range cards {
 		// Check if card has changed or needs audio regeneration
 		hasChanged := mapper.HasChanged(card)
-		needsRegeneration := ttsEnabled && strings.TrimSpace(card.RegenTTS) != ""
+		needsRegeneration := ttsEnabled && (strings.TrimSpace(card.RegenTTS) != "" || variantNeedsRegen(card))
 
 		if !hasChanged && !needsRegeneration && !p.forceUpdate {
 			p.logger.AddStat("unchanged", 1)
@@ -427,6 +453,12 @@ func (p *Pusher) updateExistingCards(cards []*models.VocabCard, headers map[stri
 			}
 		}
 
+		if err := p.attachVariantAudio(card, ttsEnabled); err != nil {
+			p.logger.Error("Failed to store secondary word audio for '%s' (row %d): %v", card.English, card.RowNumber, err)
+			errors = append(errors, fmt.Errorf("row %d ('%s', ID %d): %w", card.RowNumber, card.English, card.AnkiID, err))
+			continue
+		}
+
 		// Update note in Anki
 		if err := p.ankiClient.UpdateNoteFields(card.AnkiID, card, audioData, audioFilename); err != nil {
 			// Log error but continue with remaining cards
@@ -444,6 +476,7 @@ func (p *Pusher) updateExistingCards(cards []*models.VocabCard, headers map[stri
 
 		// Prepare update for Checksum column
 		updates = append(updates, sheets.BuildChecksumOnlyUpdate(card.RowNumber, card.StoredChecksum)...)
+		updates = append(updates, p.clearVariantRegen(card, headers, ttsEnabled)...)
 
 		// Clear RegenTTS flag if it was set
 		if ttsEnabled && strings.TrimSpace(card.RegenTTS) != "" {
