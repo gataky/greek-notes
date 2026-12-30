@@ -40,7 +40,7 @@ Then commit `docs/data/study-plan.json` and `exports/anki-verbs.json`, and push,
 ## Notes and the site
 
 - `make serve` serves the site at http://127.0.0.1:8000.
-- A new notes page goes in `docs/notes/grammar/` and needs a `nav` entry in `mkdocs.yml`.
+- A new notes page goes in `docs/notes/grammar/` and needs a `nav` entry in `mkdocs.yml` and a card in `docs/notes/index.md`.
 - Run `make check` before pushing: it runs what CI runs, plus the Go tests.
 
 ## New dictionary build (about once a year)

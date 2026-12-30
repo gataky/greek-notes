@@ -18,23 +18,18 @@ from pathlib import Path
 
 SKIP = {"sw.js", "sitemap.xml.gz"}
 DATA_SUFFIXES = (".db.gz",)
-LUNR = "assets/javascripts/lunr/"
+# Material ships its search's files even with the search off (mkdocs.yml)
+MATERIAL_SEARCH = ("assets/javascripts/lunr/", "assets/javascripts/workers/")
 FONT_CSS = re.compile(r"https://fonts\.googleapis\.com/css2?\?[^\"' )]+")
 
 _command = "build"
 
 
-def _offline(rel, search_langs):
+def _offline(rel):
     """Whether a built file belongs in the offline copy."""
     if rel in SKIP or rel.endswith(".map"):  # source maps are only for browser dev tools
         return False
-    if rel.startswith(LUNR):
-        # Search language packs load only for non-English search languages.
-        extra = [lang for lang in search_langs if lang != "en"]
-        name = rel[len(LUNR):].removeprefix("min/")
-        needed = {"lunr.stemmer.support.min.js", "lunr.multi.min.js"} | {f"lunr.{lang}.min.js" for lang in extra}
-        return bool(extra) and name in needed
-    return True
+    return not rel.startswith(MATERIAL_SEARCH)
 
 
 def on_startup(command, dirty):
@@ -48,15 +43,12 @@ def on_post_build(config):
     site = Path(config["site_dir"])
     worker = site / "sw.js"
 
-    search = next((p for name, p in config["plugins"].items() if name.endswith("search")), None)
-    search_langs = (search.config.get("lang") if search else None) or ["en"]
-
     source = worker.read_text(encoding="utf-8")
     # The version covers the worker's own code too, so changing only sw.js still refreshes the cache.
     files, data_files, fonts, digest = [], {}, set(), hashlib.sha256(source.encode())
     for path in sorted(p for p in site.rglob("*") if p.is_file()):
         rel = path.relative_to(site).as_posix()
-        if path.name.startswith(".") or not _offline(rel, search_langs):
+        if path.name.startswith(".") or not _offline(rel):
             continue
         data = path.read_bytes()
         if rel.endswith(DATA_SUFFIXES):

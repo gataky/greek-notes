@@ -7,7 +7,7 @@ Personal Modern Greek study site (MkDocs Material). A hub at the root links to f
 ```
 docs/                   the site
   index.md              the hub: cards for the four apps
-  notes/                notes app: grammar/ (the notes), tools/ (full-page tools), manifest
+  notes/                notes app: index.md (cards), grammar/ (the notes), tools/ (full-page tools), manifest
   drills/, labs/        index.md (cards), one full-page page per drill or lab, manifest
   dictionary/           index.md (full-page), manifest
   apps/                 standalone HTML apps, embedded by the pages above
@@ -18,7 +18,7 @@ docs/                   the site
   fonts/, icons/        self-hosted Greek font subsets, app icons
   sw.js                 service worker; must stay at the site root
 overrides/              theme templates: main.html (every page), app.html (full-page apps), partials/
-hooks/                  MkDocs hooks: apps.py, redirects.py, version.py, pwa.py
+hooks/                  MkDocs hooks: apps.py, notes.py, redirects.py, version.py, pwa.py
 scripts/                build_*.py / build_*.js: write docs/data/ and exports/
 exports/                anki-verbs.json, for anki/ (not served)
 prototypes/             mock-ups kept for reference (not served)
@@ -57,7 +57,7 @@ make dump               # print every verb's conjugation, for review
 
 ## Site conventions
 
-- **Notes** are Markdown in `docs/notes/grammar/`, each added to `nav` in `mkdocs.yml`. A note's path is its URL, so moving or renaming one breaks links to it.
+- **Notes** are Markdown in `docs/notes/grammar/`. Each needs a `nav` entry in `mkdocs.yml` (its title there is the bar's, so keep it short enough for a phone) and a card in `docs/notes/index.md`. No front matter: `hooks/notes.py` makes every note a full-page page. A note's path is its URL, so moving or renaming one breaks links to it.
 - **Notes are references, not lessons.** They're for looking something up, so keep them short, and go deep only when the owner asks for it. `prepositions.md` is the model.
   - Open with the rule in a line or two, then one table. No introduction, and no "why" unless it helps remember the rule.
   - Each section is the same: a rule of one or two lines, then at most one table. Outside tables, give at most three examples, and at most one trap ("**Watch out:**").
@@ -94,13 +94,17 @@ make dump               # print every verb's conjugation, for review
 - The hub's manifest (`docs/manifest.webmanifest`) is scoped to the whole site, and the other apps are nested in it. Its id is the old notes app's, so don't change it.
 - Icons are `docs/icons/<app>-{512,192,180}.png`. Their source is `scripts/icon.html?app=`, with the commands to render them.
 - **Old URLs:** `hooks/redirects.py` writes redirect pages at the old `grammar/` and `tools/` addresses, keeping the `#fragment`. Never put a new page at an old address. The hub forwards a Greek `/#σπίτι` to `dictionary/#σπίτι`.
-- **Full-page pages** (`template: app.html`): the hub, drills, labs, tools and the dictionary. They have no Material header, menu or footer (hidden by `app-page.css`; they stay in the page for instant navigation), only a sticky bar (`app-bar.js`). Front matter:
+- **Full-page pages** (`template: app.html`): every page. The hub, notes, drills, labs, tools and the dictionary. They have no Material header, menu or footer (hidden by `app-page.css`; they stay in the page for instant navigation), only a sticky bar (`app-bar.js`). Front matter:
   - `app: x.html`: the app in `docs/apps/` to show in an iframe. The page's Markdown then becomes the ⓘ popover. Keep it short.
   - `back`, `back_label`: where the back link goes, relative to the site (`""` is the hub).
   - `pass_hash: true`: forward the page's `#fragment` into the frame (`notes/tools/verb-tables/#γράφω`).
   - `saved_words: true`, `sheet_list: true`: the dictionary's two bar buttons.
-- Without `app` (the hub, the drills' and labs' lists), the Markdown is the page. Their cards (`a.app-card`) use directory links, which the strict build doesn't check, so check them by hand.
+  - `notes_search: true`: the notes' search button. `note: true`: a note's look (`notes.css`). `hooks/notes.py` sets both on every note.
+- Without `app` (the hub, the notes, and the notes', drills' and labs' lists), the Markdown is the page. Their cards (`a.app-card`) use directory links, which the strict build doesn't check, so check them by hand.
 - Nothing links to the bare `apps/x.html` files. `drill-frame.js` (site-wide) hides the app's `<header>` (unless the iframe has `data-keep-header`), sizes the iframe and passes `data-theme` in.
+- **Notes search** (`notes-search.js`): the notes' own, in place of Material's, which is off (`plugins: []`).
+  - `hooks/notes.py` writes `notes/search.json` at build time, one entry per section and fold, and gives each fold an id (`more-<title>`) so a result can open it.
+  - It ignores accents, case and final sigma. `tests/test_notes_search.js` checks the matching and order.
 - **Build stamp:** `hooks/version.py` puts the commit into `config.extra.build`, and `overrides/partials/build.html` shows it on every page. There's no `repo_url`, on purpose: it would add Material's GitHub button to the header.
 
 ## Offline (PWA)

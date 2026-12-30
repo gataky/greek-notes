@@ -1,10 +1,11 @@
 {% extends "main.html" %}
 
-{# A full-page app: the hub, the drills' list, each drill and tool, and the dictionary. No site
+{# A full-page app: the hub, the notes' and drills' lists, each note, drill and tool, and the dictionary. No site
    header, menu or footer (stylesheets/app-page.css hides them; they stay in the page because
    instant navigation expects them), only a slim bar: a back link, the page's title, and the
-   saved words and the list for the sheet (the dictionary only), about, colour theme, Greek font and light/dark buttons. At the bottom, the build stamp and the
-   GitHub link, as in the notes' footer.
+   saved words and the list for the sheet (the dictionary only), search (the notes only), about,
+   colour theme, Greek font and light/dark buttons. At the bottom, the build stamp and the
+   GitHub link.
 
    Front matter:
      back, back_label   where the back link goes, relative to the site ("" is the hub), and its
@@ -17,7 +18,10 @@
                         (saved-words.js)
      sheet_list         the playlist button, which opens the dictionary's list for the vocabulary
                         sheet (sheet-list.js)
-   Without app, the page's Markdown is the page (the hub, the drills' list). #}
+     notes_search       the search button, which searches the notes (notes-search.js)
+     note               the page is a note, styled by notes.css. hooks/notes.py sets this, the
+                        back link and the search for every note
+   Without app, the page's Markdown is the page (the hub, the lists, the notes). #}
 
 {% block hero %}
   <header class="app-bar">
@@ -38,6 +42,12 @@
         {# Opens the dictionary's list for the vocabulary sheet (sheet-list.js); Material Symbols' "playlist_add" #}
         <button class="app-bar__button" type="button" data-sheet-list-open aria-label="For the sheet" title="For the sheet">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24" width="24" fill="currentColor" aria-hidden="true"><path d="M3,16v-2h8v2H3Zm0-4v-2h12v2H3Zm0-4V6h12v2H3Zm13,12v-4h-4v-2h4v-4h2v4h4v2h-4v4h-2Z"/></svg>
+        </button>
+      {% endif %}
+      {% if page.meta.notes_search %}
+        {# Searches the notes (notes-search.js) #}
+        <button class="app-bar__button" type="button" data-notes-search-open aria-label="Search the notes" title="Search the notes">
+          {% include ".icons/material/magnify.svg" %}
         </button>
       {% endif %}
       {% if page.meta.app %}
@@ -69,7 +79,7 @@
     {# scrolling="no": the page scrolls, never the frame (drill-frame.js) #}
     <iframe class="drill-frame" scrolling="no"{% if page.meta.pass_hash %} data-pass-hash{% endif %} src="{{ ('apps/' ~ page.meta.app) | url }}" title="{{ page.title }}"></iframe>
   {% else %}
-    <div class="app-content">{{ page.content }}</div>
+    <div class="app-content{% if page.meta.note %} note{% endif %}">{{ page.content }}</div>
   {% endif %}
   {# These pages have no footer: the commit this page was built from, and the repository on the right #}
   <footer class="app-build">

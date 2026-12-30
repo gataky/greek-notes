@@ -1,4 +1,4 @@
-/* Full-page apps (overrides/app.html): the hub, the drills' list, each drill and tool, and the
+/* Full-page apps (overrides/app.html): the hub, the lists, each note, drill and tool, and the
    dictionary. The site's header, menu and footer are hidden, the page is a slim bar and the
    app under it. Uses :has() so this applies however the page was reached, including instant
    navigation, which swaps the content but keeps the <body>. */

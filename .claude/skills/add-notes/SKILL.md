@@ -43,7 +43,7 @@ Read the pages the notes could belong to (`docs/notes/grammar/`), and search the
 1. **Already covered:** the page says it. Change nothing; the row is done.
 2. **Sharpen what's there:** correct or extend an existing line, table row or trap.
 3. **A new section** on an existing page: a heading that names the question, then a line or two, with a table only if the note is one.
-4. **A new page,** only when no page fits the topic. It needs a `nav` entry in `mkdocs.yml`. Suggest it in the preview; don't assume it.
+4. **A new page,** only when no page fits the topic. It needs a `nav` entry in `mkdocs.yml` and a card in `docs/notes/index.md`. Suggest it in the preview; don't assume it.
 
 Several notes on one question make one section. A `deep` row gets the short version in view and the rest in a fold under `## More`.
 

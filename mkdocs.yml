@@ -15,15 +15,9 @@ theme:
   custom_dir: overrides
   favicon: icons/home-192.png
   language: en
-  font:
-    text: Noto Serif
-    code: Roboto Mono
+  font: false   # tables.css loads Commissioner, the apps' font
   features:
     - navigation.instant
-    - navigation.sections
-    - navigation.top
-    - search.highlight
-    - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -46,6 +40,7 @@ extra_css:
   - stylesheets/tables.css
   - stylesheets/folds.css
   - stylesheets/app-page.css
+  - stylesheets/notes.css
   - stylesheets/greek-font.css
   - stylesheets/pickers.css
 
@@ -56,17 +51,19 @@ extra_javascript:
   - javascripts/app-bar.js
   - javascripts/saved-words.js
   - javascripts/sheet-list.js
+  - javascripts/notes-search.js
   - javascripts/tables.js
   - javascripts/pwa.js
 
 hooks:
   - hooks/apps.py
+  - hooks/notes.py
   - hooks/redirects.py
   - hooks/version.py
   - hooks/pwa.py
 
-plugins:
-  - search
+# The notes have their own search (hooks/notes.py, notes-search.js), so Material's is off
+plugins: []
 
 markdown_extensions:
   - tables
@@ -84,14 +81,14 @@ nav:
       - Articles: notes/grammar/articles.md
       - Adjectives: notes/grammar/adjectives.md
       - Pronouns:
-          - Overview: notes/grammar/pronouns/index.md
+          - Pronouns: notes/grammar/pronouns/index.md
           - Personal: notes/grammar/pronouns/personal.md
           - Possessive: notes/grammar/pronouns/possessive.md
           - Demonstrative: notes/grammar/pronouns/demonstrative.md
           - Interrogative: notes/grammar/pronouns/interrogative.md
           - Relative: notes/grammar/pronouns/relative.md
           - Indefinite: notes/grammar/pronouns/indefinite.md
-          - Reflexive and emphatic: notes/grammar/pronouns/reflexive.md
+          - Reflexive: notes/grammar/pronouns/reflexive.md
       - Numerals: notes/grammar/numerals.md
       - Conjunctions: notes/grammar/conjunctions.md
       - Prepositions: notes/grammar/prepositions.md
