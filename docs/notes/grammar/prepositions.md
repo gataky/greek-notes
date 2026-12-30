@@ -40,7 +40,9 @@ A place word + **σε** or **από**. With a pronoun, most drop the σε or α�
 
 ## Time: on Monday, in May, at five
 
-Clock times and dates take **σε**. Days, months, seasons, years and parts of the day take only the article, in the accusative.
+**A point on the clock or calendar takes σε + article**: times and dates. **A named period takes only the article**, in the accusative: parts of the day, days, months, seasons and years.
+
+**Watch out:** the first of the month usually has no σε: **την** πρώτη Μαΐου (on the 1st of May).
 
 | English | Greek |
 | --- | --- |
