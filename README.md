@@ -20,6 +20,14 @@ The Anki tool's config and keys go in `~/.config/sync/` ([anki/SETUP.md](anki/SE
 4. `make anki DRY=1` to preview, then `make anki` to push both decks.
 5. Commit `docs/data/` and `exports/`, then push.
 
+## Notes from class and chats
+
+Rough notes go in the sheet's `notes` tab, one row per rule or question. Leave `status` blank, and put `deep` in `depth` only for a full explanation. Then ask Claude Code to "add my notes": the `add-notes` skill checks the Greek, puts each note on its page and previews it before changing anything. It also takes a photo or PDF of class notes directly.
+
+To save from a Claude chat, put this in the instructions of a Claude project with the Google Sheets connector on, and say "save this to my Greek notes":
+
+> When I say "save this to my Greek notes", add a row to the `notes` tab of my Google Sheet Λεξιλόγιο, one row per rule or question. Columns: date (YYYY-MM-DD), source (`chat`), topic (such as articles or prepositions), note (the rule in one or two plain sentences), example (one short Greek sentence — its English translation), depth (blank, or `deep` only if I ask for the full explanation), status (always blank). Keep it a reference, not a lesson. Leave out names and personal details. Change no other tab, and show me the row you added.
+
 ## New study week
 
 ```sh
@@ -32,7 +40,7 @@ Then commit `docs/data/study-plan.json` and `exports/anki-verbs.json`, and push,
 ## Notes and the site
 
 - `make serve` serves the site at http://127.0.0.1:8000.
-- A new note goes in `docs/notes/grammar/` and needs a `nav` entry in `mkdocs.yml`.
+- A new notes page goes in `docs/notes/grammar/` and needs a `nav` entry in `mkdocs.yml`.
 - Run `make check` before pushing: it runs what CI runs, plus the Go tests.
 
 ## New dictionary build (about once a year)

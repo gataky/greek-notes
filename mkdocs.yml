@@ -44,6 +44,7 @@ extra_css:
   - stylesheets/theme.css
   - stylesheets/frames.css
   - stylesheets/tables.css
+  - stylesheets/folds.css
   - stylesheets/app-page.css
   - stylesheets/greek-font.css
   - stylesheets/pickers.css
@@ -71,6 +72,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  - pymdownx.details
 
 # One nav for the apps: each page's menu shows only its own app's part (hooks/apps.py). Drills,
 # tools and the dictionary are full-page (overrides/app.html) and show no menu, but their titles

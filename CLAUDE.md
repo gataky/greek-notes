@@ -24,7 +24,7 @@ exports/                anki-verbs.json, for anki/ (not served)
 prototypes/             mock-ups kept for reference (not served)
 tests/                  test_*.js, run by tests/run.js
 anki/                   the Anki sync tool (Go; its own README)
-.claude/skills/         add-words (new sheet rows → site → Anki), and the sheet editors it runs: fill-verb-forms, update-examples-notes
+.claude/skills/         add-words (new sheet rows → site → Anki), and the sheet editors it runs: fill-verb-forms, update-examples-notes; add-notes (notes tab or class notes → notes pages)
 ```
 
 Put new files by type, not next to the page that uses them. Apps refer to the rest with `../javascripts/`, `../stylesheets/`, `../data/` and `../vendor/`. Don't name a folder `assets/`: Material writes its own files there.
@@ -58,6 +58,13 @@ make dump               # print every verb's conjugation, for review
 ## Site conventions
 
 - **Notes** are Markdown in `docs/notes/grammar/`, each added to `nav` in `mkdocs.yml`. A note's path is its URL, so moving or renaming one breaks links to it.
+- **Notes are references, not lessons.** They're for looking something up, so keep them short, and go deep only when the owner asks for it. `prepositions.md` is the model; the other notes predate this format.
+  - Open with the rule in a line or two, then one table. No introduction, and no "why" unless it helps remember the rule.
+  - Each section is the same: a rule of one or two lines, then at most one table. Outside tables, give at most three examples, and at most one trap ("**Watch out:**").
+  - A topic page's visible part is at most about three phone screens. A section that answers one question is a few lines.
+  - Anything beyond that (finer points, more examples, formal words) goes under a last `## More` heading, in folds: `??? "Title"` with the content indented four spaces (`folds.css`), closed, one per question, with a title that says what's inside. Add a fold only when the owner asks for depth, or to keep material an older note already had.
+  - Keep the headings other pages link to.
+  - Rough notes wait in the sheet's `notes` tab (`date`, `source`, `topic`, `note`, `example`, `depth`, `status`; a blank `status` is waiting). The `add-notes` skill files them. No script reads that tab.
 - **Colours** live only in `docs/stylesheets/theme.css`: `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`(`-soft`), `--good`/`--warn`/`--bad` (with `-soft`), `--aug`, and the dictionary's part-of-speech and gender colours, light and dark. Don't define colours anywhere else.
   - Every app in `docs/apps/` links `theme.css` first. The site loads it through `extra_css`, where it also sets Material's `--md-*` colours.
   - `theme-color` in the manifests and `main.html` repeats `--bg`. `pwa.js` keeps the phone's bars in step with light/dark and the colour theme.
