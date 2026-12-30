@@ -175,7 +175,7 @@ Each drill is a page in `docs/drills/` and an app in `docs/apps/`, with a browse
 
 - **Sentence files** are one object per line. Use only words from the sheet's words tab. Mark the verb or phrase in the English once, `*like this*`, and write "you (sg)" or "you (pl)".
 - **Marking** (Exact / Accents optional / Forgiving) only decides whether accent and spelling slips count as right (`MARKING`, `countsAsRight()` in `voice-drill.js`). A wrong person, voice, aspect, tense or particle never counts as right.
-- The six newer drills share `drill.css` and `drill-kit.js`; prepositions and object pronouns also share `gap-drill-page.js` and `gap-sentences.js`. The passive and tense-aspect apps still inline their own.
+- Every drill shares `drill.css`; an app's own `<style>` holds only what no other drill needs. All but passive-verbs and tense-aspect, which still inline those pieces, also share `drill-kit.js`. Prepositions and object pronouns share `gap-drill-page.js` and `gap-sentences.js` too.
 
 **Active or passive** (`passive-verbs`, `voice-drill.js`, `voice-sentences.json`)
 - Present tense: the learner picks the active or the -μαι form, and the person.

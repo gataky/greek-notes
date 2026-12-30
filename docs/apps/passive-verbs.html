@@ -9,135 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="../stylesheets/theme.css">
 <script src="../javascripts/palette.js"></script>
+<link rel="stylesheet" href="../stylesheets/drill.css">
 <script src="../javascripts/greek-font.js"></script>
 <style>
-/* One calm column: the drill card is the hero; endings and stats sit around it. */
-@font-face {
-  font-family: "Greek Neohellenic";
-  src: url("../fonts/gfs-neohellenic-greek.woff2") format("woff2");
-  unicode-range: U+0370-03FF;
-  size-adjust: 124%;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Greek Neohellenic";
-  src: url("../fonts/gfs-neohellenic-greek-bold.woff2") format("woff2");
-  font-weight: 700;
-  unicode-range: U+0370-03FF;
-  size-adjust: 124%;
-  font-display: swap;
-}
-/* Colours: theme.css */
-:root {
-  --display: "Chosen Greek", "Greek Neohellenic", "GFS Neohellenic", "Noto Sans", system-ui, sans-serif;
-  --body: "Chosen Greek", "Commissioner", "Noto Sans", system-ui, sans-serif;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5;
-  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
-}
-.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
-.wrap > *, .slip > * { min-width: 0; }
-header { display: flex; flex-direction: column; gap: 4px; }
-.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; }
-.sub { color: var(--muted); margin: 0; max-width: 60ch; }
-.g { font-family: var(--display); }
-
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
-.tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted);
-  font: 600 15px var(--body); padding: 10px 14px; cursor: pointer; margin-bottom: -1px; }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.tab:focus-visible, button:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-.prompt { display: flex; flex-direction: column; gap: 8px; }
-.prompt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.counter { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.english { font-size: clamp(22px, 5vw, 28px); line-height: 1.3; margin: 0; text-wrap: pretty; }
-.pair { font-family: var(--display); font-size: 20px; color: var(--muted); margin: 0; }
-.pair b { color: var(--ink); font-weight: 400; }
-.linkbtn { appearance: none; background: none; border: 0; padding: 0; color: var(--accent); font: 600 14px var(--body); cursor: pointer; align-self: flex-start; }
-
-.answer-row { display: flex; gap: 10px; flex-wrap: wrap; }
-#answer { flex: 1 1 220px; width: 0; min-width: 0; font: 400 24px var(--display); padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
-#answer:focus { border-color: var(--accent); outline: none; }
-#answer::placeholder { font: 400 16px var(--body); color: var(--muted); }
-.btn { appearance: none; border: 1.5px solid var(--accent); background: var(--accent); color: var(--surface); font: 600 15px var(--body); padding: 10px 18px; border-radius: 10px; cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--accent); }
-.btn:disabled { opacity: .45; cursor: default; }
-
-.feedback { border-radius: 10px; padding: 12px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
-.feedback.good { background: var(--good-soft); color: var(--good); }
-.feedback.warn { background: var(--warn-soft); color: var(--warn); }
-.feedback.bad { background: var(--bad-soft); color: var(--bad); }
-.feedback strong { font-weight: 700; }
-.feedback .msg { color: var(--ink); }
-.feedback .fix { font-family: var(--display); font-size: 22px; color: var(--ink); }
-.feedback .fix s { color: var(--bad); text-decoration-thickness: 1.5px; }
-.feedback .fix b { color: var(--good); font-weight: 400; }
-.feedback .fix mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; padding: 0 1px; }
-
-.reveal { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
-.greek { font-family: var(--display); font-size: clamp(24px, 5.5vw, 30px); line-height: 1.25; margin: 0; }
-.greek b { color: var(--accent); font-weight: 400; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
-.why { display: flex; flex-direction: column; gap: 6px; }
-.reason { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
-.why p { margin: 0; font-size: 15px; }
-.why .note { color: var(--muted); }
-
-table.para { border-collapse: collapse; width: 100%; }
-.para th { text-align: left; font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--muted); padding: 0 8px 6px; }
-.para td { padding: 5px 8px; border-top: 1px solid var(--line); font-family: var(--display); font-size: 19px; }
-.para td.who { color: var(--muted); font-size: 15px; width: 1%; white-space: nowrap; padding-left: 0; }
-.para td span.end { color: var(--accent); }
-.para td.hit { background: var(--accent-soft); }
-.para td.miss { background: var(--bad-soft); }
-
-.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.stats b { color: var(--ink); font-weight: 600; }
-
-.section { display: flex; flex-direction: column; gap: 10px; }
-.section h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 600; }
-.section .help { font-size: 14px; color: var(--muted); margin: 0; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px; cursor: pointer; font-size: 14px; background: var(--surface); user-select: none; }
-.chip input { accent-color: var(--accent); margin: 0; }
-.chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-
-.slip { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; font-variant-numeric: tabular-nums; }
-.slip .h { font-size: 12px; font-weight: 600; color: var(--muted); align-self: end; }
-.slip .rl { font-family: var(--display); font-size: 17px; color: var(--muted); align-self: center; padding-right: 6px; }
-.cell { border-radius: 10px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
-.cell b { font-size: 16px; }
-.cell span { font-size: 12px; color: var(--muted); }
-.cell.lo { background: var(--bad-soft); border-color: transparent; }
-.cell.mid { background: var(--warn-soft); border-color: transparent; }
-.cell.hi { background: var(--good-soft); border-color: transparent; }
-.errs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.errs li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; font-size: 14px; }
-
-.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-.tcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.tcard h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; }
-.tcard p { margin: 0; font-size: 14px; color: var(--muted); }
-.tcard table { border-collapse: collapse; width: 100%; }
-.tcard td { padding: 5px 0; border-top: 1px solid var(--line); font-family: var(--display); }
-.tcard td:first-child { color: var(--muted); font-size: 16px; width: 1%; white-space: nowrap; padding-right: 12px; }
-.tcard td:last-child { font-size: 20px; }
-.tcard span.end { color: var(--accent); }
-.tips { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
-.tips ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
-.tips .g { font-size: 17px; }
-.empty { color: var(--muted); font-size: 14px; margin: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .feedback { animation: rise .18s ease-out; }
-  @keyframes rise { from { transform: translateY(4px); opacity: .6; } to { transform: none; opacity: 1; } }
-}
+.slip { grid-template-columns: auto 1fr 1fr; }
+/* Three tables side by side: the two εσείς forms wrap. */
+.tables td { white-space: normal; }
 </style>
 </head>
 <body>
@@ -153,7 +30,7 @@ table.para { border-collapse: collapse; width: 100%; }
     <button class="tab" role="tab" id="tab-tables" aria-selected="false" aria-controls="panel-tables">Endings</button>
   </nav>
 
-  <section id="panel-drill" role="tabpanel" aria-labelledby="tab-drill" class="wrap" style="gap:22px">
+  <section id="panel-drill" role="tabpanel" aria-labelledby="tab-drill" class="wrap">
     <div class="card" id="card">
       <div class="prompt">
         <div class="prompt-top">
@@ -166,7 +43,7 @@ table.para { border-collapse: collapse; width: 100%; }
       </div>
 
       <form class="answer-row" id="form" autocomplete="off">
-        <input id="answer" type="text" lang="el" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Just the verb…" aria-label="Your answer" disabled>
+        <input class="answer" id="answer" type="text" lang="el" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Just the verb…" aria-label="Your answer" disabled>
         <button class="btn" id="check" type="submit" disabled>Check</button>
       </form>
 
@@ -179,7 +56,7 @@ table.para { border-collapse: collapse; width: 100%; }
           <p id="why"></p>
           <p class="note" id="note" hidden></p>
         </div>
-        <table class="para" id="para" lang="el"></table>
+        <div class="scroll"><table class="para" id="para" lang="el"></table></div>
       </div>
 
       <div class="actions">
@@ -504,7 +381,7 @@ function renderParadigm(it, g) {
   const tables = cols.map(([, v]) => G.conjugate(v).indicative.present.continuous);
   VD.PERSONS.forEach((p, i) => {
     const tr = t.insertRow();
-    const who = tr.insertCell(); who.className = "who"; who.textContent = PRON[p];
+    const who = tr.insertCell(); who.className = "who g"; who.textContent = PRON[p];
     cols.forEach(([voice], c) => {
       const td = tr.insertCell();
       td.innerHTML = tables[c][i].map(endingHTML).join(" / ");
@@ -548,7 +425,7 @@ function renderSlips() {
   const div = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; return d; };
   grid.append(div("h", ""), div("h", "Singular"), div("h", "Plural"));
   [["εγώ", "εμείς", "1"], ["εσύ", "εσείς", "2"], ["αυτός", "αυτοί", "3"]].forEach(([sg, pl, n]) => {
-    grid.append(div("rl", `${sg} · ${pl}`));
+    grid.append(div("rl g", `${sg} · ${pl}`));
     for (const num of ["sg", "pl"]) {
       const rows = recent.filter(r => r.p === n + num);
       const right = rows.filter(r => formRight(r.r)).length;
@@ -588,7 +465,7 @@ function renderTables() {
     const v = verbOf(g);
     if (!v) return "";
     const rows = G.conjugate(v).indicative.present.continuous
-      .map((cell, i) => `<tr><td>${PRON[VD.PERSONS[i]]}</td><td>${cell.map(endingHTML).join(" / ")}</td></tr>`).join("");
+      .map((cell, i) => `<tr><td class="who g">${PRON[VD.PERSONS[i]]}</td><td>${cell.map(endingHTML).join(" / ")}</td></tr>`).join("");
     return `<div class="tcard"><h3 lang="el">${esc(v.greek)}</h3><p>${label} · ${note}</p><table lang="el">${rows}</table></div>`;
   }).join("");
 }
