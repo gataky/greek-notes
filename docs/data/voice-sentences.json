@@ -449,5 +449,17 @@
 {"verb": "γιορτάζω", "person": "2pl", "reason": "intransitive", "en": "Are you (pl) celebrating at home or at the restaurant?", "el": "Γιορτάζετε στο σπίτι ή στο εστιατόριο;"},
 {"verb": "γιορτάζω", "person": "3pl", "reason": "object", "en": "The neighbours are celebrating their wedding in the square.", "el": "Οι γείτονες γιορτάζουν τον γάμο τους στην πλατεία."},
 {"verb": "γιορτάζομαι", "person": "3sg", "reason": "done", "en": "The wedding is being celebrated at the restaurant.", "el": "Ο γάμος γιορτάζεται στο εστιατόριο."},
-{"verb": "γιορτάζομαι", "person": "3pl", "reason": "done", "en": "In Greece, holidays are celebrated with the family.", "el": "Στην Ελλάδα οι γιορτές γιορτάζονται με την οικογένεια."}
+{"verb": "γιορτάζομαι", "person": "3pl", "reason": "done", "en": "In Greece, holidays are celebrated with the family.", "el": "Στην Ελλάδα οι γιορτές γιορτάζονται με την οικογένεια."},
+{"verb": "ντύνω", "person": "1sg", "reason": "object", "en": "I dress the baby every morning.", "el": "Ντύνω το μωρό κάθε πρωί."},
+{"verb": "ντύνω", "person": "2sg", "reason": "object", "en": "You (sg) dress the children for school.", "el": "Ντύνεις τα παιδιά για το σχολείο."},
+{"verb": "ντύνω", "person": "3sg", "reason": "object", "en": "The mother dresses her daughter.", "el": "Η μητέρα ντύνει την κόρη της."},
+{"verb": "ντύνω", "person": "1pl", "reason": "object", "en": "We dress the children every morning.", "el": "Ντύνουμε τα παιδιά κάθε πρωί."},
+{"verb": "ντύνω", "person": "2pl", "reason": "object", "en": "You (pl) dress the boy for the party.", "el": "Ντύνετε το αγόρι για τη γιορτή."},
+{"verb": "ντύνω", "person": "3pl", "reason": "object", "en": "The women dress the baby.", "el": "Οι γυναίκες ντύνουν το μωρό."},
+{"verb": "ντύνομαι", "person": "1sg", "reason": "self", "en": "I get dressed after the shower.", "el": "Ντύνομαι μετά το ντους."},
+{"verb": "ντύνομαι", "person": "2sg", "reason": "self", "en": "You (sg) get dressed for work.", "el": "Ντύνεσαι για τη δουλειά."},
+{"verb": "ντύνομαι", "person": "3sg", "reason": "self", "en": "My sister gets dressed in her room.", "el": "Η αδελφή μου ντύνεται στο δωμάτιό της."},
+{"verb": "ντύνομαι", "person": "1pl", "reason": "self", "en": "We get dressed for the wedding.", "el": "Ντυνόμαστε για τον γάμο."},
+{"verb": "ντύνομαι", "person": "2pl", "reason": "self", "en": "You (pl) get dressed very slowly.", "el": "Ντύνεστε πολύ αργά."},
+{"verb": "ντύνομαι", "person": "3pl", "reason": "self", "en": "The children get dressed by themselves.", "el": "Τα παιδιά ντύνονται μόνα τους."}
 ]
