@@ -1,6 +1,6 @@
 # Personal Pronouns
 
-Greek has two sets. **Strong** pronouns carry their own stress and stand alone. **Weak** pronouns are short and lean on a verb or noun. Weak is the default; strong adds emphasis.
+**Weak** pronouns lean on a verb and are the default. **Strong** ones stand alone or add emphasis.
 
 ## Forms
 
@@ -23,41 +23,30 @@ Greek has two sets. **Strong** pronouns carry their own stress and stand alone. 
 <tr><td class="who">they n.</td><td>αυτά</td><td>αυτά</td><td class="gap"></td><td>τα</td><td>τους</td></tr>
 </tbody>
 </table>
-<p class="grid-note"><strong>εσείς</strong> is also the polite "you" for one person. In speech, εμένα and εσένα usually drop the first ε after a preposition: για <strong>μένα</strong>, για <strong>σένα</strong>. The third-person strong forms are the <a href="../demonstrative/">demonstrative</a> αυτός, which also has a genitive: αυτού, αυτής, αυτών.</p>
+<p class="grid-note"><strong>εσείς</strong> is also the polite "you" for one person. After a preposition, εμένα and εσένα usually drop the first ε: για <strong>μένα</strong>.</p>
 </div>
 
-## Leave out the subject
-
-The verb ending already shows the person, so εγώ, εσύ and the rest are only for emphasis or contrast: **Εγώ** δουλεύω κι **εσύ** κοιμάσαι (*I'm* working and *you're* sleeping). Plain "I'm working" is just Δουλεύω.
+**Leave out the subject**: "I'm working" is just Δουλεύω. Εγώ is for emphasis or contrast.
 
 ## Weak pronouns
 
-**Accusative is the direct object, genitive is "to" someone:**
+Accusative is the direct object: **Τον** βλέπω (I see him). Genitive is "to" someone: **Του** μιλάω (I'm talking to him).
 
-| English | Greek |
-| --- | --- |
-| I see him. | **Τον** βλέπω. |
-| I'm talking to him. | **Του** μιλάω. |
-| She gave me the keys. | **Μου** έδωσε τα κλειδιά. |
-| I sent it to her. | **Της** το έστειλα. |
-
-**Where they go:**
-
-| English | Greek | Rule |
+| Where it goes | Greek | English |
 | --- | --- | --- |
-| I know her. | **Την** ξέρω. | Before the verb |
-| I don't know her. | Δεν **την** ξέρω. | After δεν, μην |
-| I'll tell you. | Θα **σου** πω. | After θα, να |
-| Give it to me. | Δώσ' **μου το**. | After an imperative |
-| Seeing him… | Βλέποντάς **τον**… | After -οντας |
-| Don't tell him. | Μην **του** το πεις. | Negative imperative: before the verb |
+| Before the verb | **Την** ξέρω. | I know her. |
+| After δεν, μην | Δεν **την** ξέρω. | I don't know her. |
+| After θα, να | Θα **σου** πω. | I'll tell you. |
+| After an imperative | Δώσ' **μου το**. | Give it to me. |
+| After -οντας | Βλέποντάς **τον**… | Seeing him… |
 
-- **Two together: genitive first.** **Μου το** έδωσε (he gave it to me). After an imperative, δώσ' **το μου** is just as common.
-- **A second accent appears** when a verb stressed on its third-last syllable takes a pronoun: διάβασ**έ** το (read it), τηλεφώνησ**έ** μου (phone me).
-- **Spoken Greek often doubles the object**, repeating it as a weak pronoun: **Τον** ξέρω **τον Νίκο**. **Το** βιβλίο **το** διάβασα.
-- **The nominative has weak forms too**, only after να and πού 'ν': **Να τος!** (There he is!) **Πού 'ν' τη;** (Where is she?) The rest are το, τοι, τες, τα.
+**Two together: genitive first.** **Μου το** έδωσε (he gave it to me).
 
-**Some common verbs put the person in the genitive or accusative**, where English uses a subject:
+**Watch out:** a negative imperative goes back to before the verb: Μην **του** το πεις (don't tell him).
+
+## Verbs that turn the person around
+
+These put the person in the genitive (με λένε takes the accusative), where English often makes them the subject.
 
 | English | Greek |
 | --- | --- |
@@ -67,14 +56,29 @@ The verb ending already shows the person, so εγώ, εσύ and the rest are onl
 | It suits you. | **Σου** πάει. |
 | My name is Nikos. | **Με** λένε Νίκο. |
 
-## Strong pronouns
+## More
 
-Use them where a weak pronoun can't go, or to stress who you mean.
+??? "Strong pronouns: when to use them"
 
-| English | Greek | Use |
-| --- | --- | --- |
-| Who? Me. | Ποιος; **Εγώ**. | Alone |
-| Who did you see? Him. | Ποιον είδες; **Αυτόν**. | Alone |
-| It's you I want, not him. | **Εσένα** θέλω, όχι **αυτόν**. | Contrast |
-| *I* like it. | **Εμένα** μου αρέσει. | Emphasis, doubled |
-| This is for you. | Αυτό είναι για **σένα**. | After a [preposition](../prepositions.md#pronouns-after-a-preposition) |
+    | English | Greek | Use |
+    | --- | --- | --- |
+    | Who? Me. | Ποιος; **Εγώ**. | Alone |
+    | Who did you see? Him. | Ποιον είδες; **Αυτόν**. | Alone |
+    | *I'm* working and *you're* sleeping. | **Εγώ** δουλεύω κι **εσύ** κοιμάσαι. | Contrast |
+    | It's you I want, not him. | **Εσένα** θέλω, όχι **αυτόν**. | Contrast |
+    | *I* like it. | **Εμένα** μου αρέσει. | Emphasis, doubled |
+    | This is for you. | Αυτό είναι για **σένα**. | After a [preposition](../prepositions.md#pronouns-after-a-preposition) |
+
+    The third-person strong forms are the [demonstrative](demonstrative.md) αυτός, which also has a genitive: αυτού, αυτής, αυτών.
+
+??? "Weak pronouns: finer points"
+
+    | English | Greek |
+    | --- | --- |
+    | She gave me the keys. | **Μου** έδωσε τα κλειδιά. |
+    | I sent it to her. | **Της** το έστειλα. |
+
+    - **After an imperative, the order can flip**: δώσ' **το μου** is just as common.
+    - **A second accent appears** when a verb stressed on its third-last syllable takes a pronoun: διάβασ**έ** το (read it), τηλεφώνησ**έ** μου (phone me).
+    - **Spoken Greek often doubles the object**, repeating it as a weak pronoun: **Τον** ξέρω **τον Νίκο**. **Το** βιβλίο **το** διάβασα.
+    - **The nominative has weak forms too**, only after να and πού 'ν': **Να τος!** (There he is!) **Πού 'ν' τη;** (Where is she?) The rest are το, τοι, τες, τα.

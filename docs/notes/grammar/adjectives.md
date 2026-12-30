@@ -1,6 +1,6 @@
 # Greek Adjectives
 
-Adjectives describe nouns and almost always change to **agree** with them in gender, number and case. Learn an adjective as its three nominative singular forms (masculine, feminine, neuter), for example ψηλός, ψηλή, ψηλό.
+An adjective agrees with its noun in gender, number and case. Learn its three nominative forms: ψηλός, ψηλή, ψηλό.
 
 ## Ending groups
 
@@ -23,8 +23,6 @@ Adjectives describe nouns and almost always change to **agree** with them in gen
 
 ## Full forms of the most common group
 
-The endings follow the same pattern as the [articles](articles.md) and nouns.
-
 **ψηλός, ψηλή, ψηλό (tall)**
 
 | Case | Masculine | Feminine | Neuter |
@@ -36,63 +34,50 @@ The endings follow the same pattern as the [articles](articles.md) and nouns.
 | Accusative plural | ψηλούς | ψηλές | ψηλά |
 | Genitive plural | ψηλών | ψηλών | ψηλών |
 
-The "stem ends in a vowel" group is the same, except the feminine singular uses -α: ωραία, ωραία, ωραίας. The feminine plural is still -ες: ωραίες.
+After a vowel, the feminine singular has -α instead: ωραία, ωραία, ωραίας. The plural is still ωραίες.
 
-## Agreement in action
+## Agreement
 
-The adjective usually comes **before** the noun, and the article goes in front of the adjective.
+The order is article, adjective, noun, and all three agree. After είμαι, use the nominative: Η γυναίκα είναι ψηλ**ή**.
 
 | English | Greek |
 | --- | --- |
 | the tall man | **ο** ψηλ**ός** άντρας |
 | the tall woman | **η** ψηλ**ή** γυναίκα |
 | the tall child | **το** ψηλ**ό** παιδί |
-| the tall men | **οι** ψηλ**οί** άντρες |
 | I see the tall man. | Βλέπω **τον** ψηλ**ό** άντρα. |
-| I see the tall woman. | Βλέπω **την** ψηλ**ή** γυναίκα. |
-
-After είμαι ("to be"), the adjective stays in the **nominative** and still agrees:
-
-- Ο άντρας είναι ψηλ**ός**.
-- Η γυναίκα είναι ψηλ**ή**.
-- Τα παιδιά είναι ψηλ**ά**.
-
-Indeclinable adjectives stay the same everywhere: **το** μπλε αυτοκίνητο, **η** μπλε φούστα, **τα** μπλε αυτοκίνητα.
 
 ## Degrees of comparison
 
-<div class="grid-card">
-<table class="grid">
-<thead>
-<tr><th></th><th class="group" colspan="2">Pattern</th><th class="gap"></th><th class="group" colspan="2">Example</th></tr>
-<tr><th></th><th class="sub">with πιο</th><th class="sub">with an ending</th><th class="gap"></th><th class="sub">Greek</th><th class="sub">meaning</th></tr>
-</thead>
-<tbody>
-<tr><td class="who">simple</td><td colspan="2">[x]</td><td class="gap"></td><td>ψηλός</td><td class="gloss">tall</td></tr>
-<tr><td class="who">comparative</td><td><span class="pre">πιο</span> [χ]</td><td>[χ]<span class="end">-τερος</span></td><td class="gap"></td><td><span class="pre">πιο</span> ψηλός<br>ψηλ<span class="end">ότερος</span></td><td class="gloss">taller</td></tr>
-<tr><td class="who">relative superlative</td><td><span class="pre">ο πιο</span> [χ]</td><td><span class="pre">ο</span> [χ]<span class="end">-τερος</span></td><td class="gap"></td><td><span class="pre">ο πιο</span> ψηλός<br><span class="pre">ο</span> ψηλ<span class="end">ότερος</span></td><td class="gloss">the tallest</td></tr>
-<tr><td class="who">absolute superlative</td><td class="span">—</td><td>[χ]<span class="end">-τατος</span></td><td class="gap"></td><td>ψηλ<span class="end">ότατος</span></td><td class="gloss">exceptionally tall</td></tr>
-</tbody>
-</table>
-</div>
+**πιο** + adjective is always safe. "Than" is **από** + accusative: πιο ψηλός **από τη** Μαρία (taller than Maria).
 
-- **πιο + adjective** works with almost any adjective, so it's the safe choice.
-- The -τερος and -τατος forms change like ψηλός: ψηλότερος, ψηλότερη, ψηλότερο.
-- The relative superlative is just the comparative with an article in front.
-- **"Than" is από**, followed by the accusative.
+| | With πιο | With an ending |
+| --- | --- | --- |
+| taller | **πιο** ψηλός | ψηλ**ότερος** |
+| the tallest | **ο πιο** ψηλός | **ο** ψηλ**ότερος** |
+| extremely tall | | ψηλ**ότατος** |
 
-| English | Greek |
-| --- | --- |
-| Giannis is taller than Maria. | Ο Γιάννης είναι πιο ψηλός **από τη** Μαρία. |
-| Maria is taller than Giannis. | Η Μαρία είναι ψηλότερ**η** **από τον** Γιάννη. |
-| Giannis is the tallest in the class. | Ο Γιάννης είναι **ο πιο ψηλός** στην τάξη. |
-| The mountain is extremely high. | Το βουνό είναι ψηλότατο. |
+**Irregular:** καλός → **καλύτερος** (better), κακός → **χειρότερος** (worse), μεγάλος → **μεγαλύτερος** (bigger), πολύς → **περισσότερος** (more).
 
-**Common irregular comparatives:**
+## More
 
-| Simple | Comparative |
-| --- | --- |
-| καλός (good) | καλύτερος (better) |
-| κακός (bad) | χειρότερος (worse) |
-| μεγάλος (big) | μεγαλύτερος (bigger) |
-| πολύς (much, many) | περισσότερος (more) |
+??? "Agreement: more examples, indeclinable adjectives"
+
+    | English | Greek |
+    | --- | --- |
+    | the tall men | **οι** ψηλ**οί** άντρες |
+    | I see the tall woman. | Βλέπω **την** ψηλ**ή** γυναίκα. |
+    | The man is tall. | Ο άντρας είναι ψηλ**ός**. |
+    | The children are tall. | Τα παιδιά είναι ψηλ**ά**. |
+
+    Indeclinable adjectives stay the same everywhere: **το** μπλε αυτοκίνητο, **η** μπλε φούστα, **τα** μπλε αυτοκίνητα.
+
+??? "Comparison: more examples"
+
+    | English | Greek |
+    | --- | --- |
+    | Maria is taller than Giannis. | Η Μαρία είναι ψηλότερ**η** **από τον** Γιάννη. |
+    | Giannis is the tallest in the class. | Ο Γιάννης είναι **ο πιο ψηλός** στην τάξη. |
+    | The mountain is extremely high. | Το βουνό είναι ψηλότατο. |
+
+    The -τερος and -τατος forms change like ψηλός: ψηλότερος, ψηλότερη, ψηλότερο.

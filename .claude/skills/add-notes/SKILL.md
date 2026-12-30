@@ -47,7 +47,7 @@ Read the pages the notes could belong to (`docs/notes/grammar/`), and search the
 
 Several notes on one question make one section. A `deep` row gets the short version in view and the rest in a fold under `## More`.
 
-Keep the page within the format's length. If a note would push it over, suggest which existing part to move into a fold. If a page is still in the older, longer style, add the note in the short style and leave the rest of the page alone. Offer to condense it separately.
+Keep the page within the format's length. If a note would push it over, suggest which existing part to move into a fold.
 
 Don't rename headings that other pages link to (`grep -rn '<page>.md#' docs`).
 

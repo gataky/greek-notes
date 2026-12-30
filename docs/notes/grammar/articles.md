@@ -1,6 +1,6 @@
 # Greek Articles
 
-Greek articles change with **gender** (masculine, feminine, neuter), **case** (nominative, accusative, genitive) and **number** (singular, plural). The article usually tells you a noun's gender and case faster than the noun's ending does.
+The article changes with gender, case and number, and usually shows a noun's gender and case faster than the noun's ending does.
 
 ## Definite article (the)
 
@@ -16,21 +16,10 @@ Greek articles change with **gender** (masculine, feminine, neuter), **case** (n
 <tr><td class="who">neu<span class="full">ter</span><span class="abbr">.</span></td><td>το</td><td>τα</td><td class="gap"></td><td>το</td><td>τα</td><td class="gap"></td><td>του</td><td>των</td></tr>
 </tbody>
 </table>
-<p class="grid-note">The feminine accusative singular form <strong>must have</strong> the final -<strong>ν</strong> when the word immediately following begins with a vowel or with any of the following consonants or consonant clusters: <strong>κ, π, τ, γκ, μπ, ντ, ξ, ψ</strong>. Before other consonants the -ν <strong>may be</strong> omitted (and normally is not pronounced).</p>
+<p class="grid-note">Keep the -ν of <strong>την</strong> before a vowel or <strong>κ, π, τ, ξ, ψ, γκ, μπ, ντ</strong>: <strong>την</strong> Αθήνα, <strong>την</strong> πόρτα. Otherwise it can drop: <strong>τη</strong> θάλασσα.</p>
 </div>
 
-**Examples of the -ν rule:**
-
-| Keeps -ν | Drops -ν |
-| --- | --- |
-| **την** Αθήνα (vowel) | **τη** Μαρία |
-| **την** πόρτα (π) | **τη** θάλασσα |
-| **την** καρέκλα (κ) | **τη** βροχή |
-| **την** ντομάτα (ντ) | **τη** γάτα |
-
 ## Indefinite article (a, an)
-
-The indefinite article is the same word as the number **one**. It has no plural.
 
 <div class="grid-card">
 <table class="grid">
@@ -44,76 +33,58 @@ The indefinite article is the same word as the number **one**. It has no plural.
 <tr><td class="who">neu<span class="full">ter</span><span class="abbr">.</span></td><td>ένα</td><td class="gap"></td><td>ένα</td><td class="gap"></td><td>ενός</td></tr>
 </tbody>
 </table>
-<p class="grid-note">The final -ν of the accusative forms of the masculine and feminine is not obligatory, but may be used before words beginning with a vowel or any of the consonants κ, π, τ, ξ or ψ.</p>
+<p class="grid-note">The same word as the number one. In everyday Greek, <strong>έναν</strong> is common before any word, while <strong>μιαν</strong> is rare.</p>
 </div>
 
-In everyday Greek, **έναν** is common before any word, while **μιαν** is rare.
+**It has no plural.** Just drop the article: Έχω **φίλους** στην Αθήνα (I have friends in Athens).
 
-### No plural: just drop the article
+## Which case to use
 
-Where English uses "some" or nothing at all, Greek usually has no article.
+| Case | Use it for | Example |
+| --- | --- | --- |
+| Nominative | the subject | **Ο** φούρναρης ψήνει το ψωμί. (The baker bakes the bread.) |
+| | the word after "to be" | **Η** Μαρία είναι δασκάλα. (Maria is a teacher.) |
+| Accusative | the direct object | Ανοίγω **την** πόρτα. (I open the door.) |
+| | after σε, για, με, από | Πάω **στον** κινηματογράφο. (I'm going to the cinema.) |
+| | how long, how far | Δουλεύω όλη **τη** μέρα. (I work all day.) |
+| Genitive | "of", possession: after the thing owned | Το όνομα **της** γάτας (the cat's name) |
 
-- Έχω **φίλους** στην Αθήνα. (I have friends in Athens.)
-- Αγοράζω **μήλα**. (I'm buying apples.)
+σε joins onto the article: στον, στη(ν), στο; στους, στις, στα. See [prepositions](prepositions.md).
 
-## Patterns that help
+## More
 
-- **Neuter nominative = accusative**, always: το/το, τα/τα, ένα/ένα.
-- **Genitive plural is των** for every gender.
-- **Masculine and neuter share the genitive singular:** του (definite) and ενός (indefinite).
-- **οι** is the nominative plural for both masculine and feminine.
+??? "The -ν rule: more examples"
 
-## How each case is used
+    | Keeps -ν | Drops -ν |
+    | --- | --- |
+    | **την** Αθήνα (vowel) | **τη** Μαρία |
+    | **την** πόρτα (π) | **τη** θάλασσα |
+    | **την** καρέκλα (κ) | **τη** βροχή |
+    | **την** ντομάτα (ντ) | **τη** γάτα |
 
-### Nominative: the subject
+    - Before other consonants the -ν **may be** dropped, and normally isn't pronounced.
+    - The -ν of έναν and μιαν is never obligatory.
 
-Use the nominative for:
+??? "Patterns that help"
 
-- **The subject**, the person or thing doing the action.
-- **The word after "to be"** (είμαι, γίνομαι) that renames or describes the subject.
+    - **Neuter nominative = accusative**, always: το/το, τα/τα, ένα/ένα.
+    - **Genitive plural is των** for every gender.
+    - **Masculine and neuter share the genitive singular:** του (definite) and ενός (indefinite).
+    - **οι** is the nominative plural for both masculine and feminine.
 
-| English | Greek |
-| --- | --- |
-| The baker bakes the bread. | **Ο** φούρναρης ψήνει το ψωμί. |
-| The child is sleeping. | **Το** παιδί κοιμάται. |
-| Maria is a teacher. | **Η** Μαρία είναι δασκάλα. |
-| A friend is coming tonight. | **Ένας** φίλος έρχεται απόψε. |
+??? "Each case: more examples"
 
-### Accusative: the object, prepositions, time and distance
-
-Use the accusative for:
-
-- **The direct object**, the person or thing the action is done to.
-- **After most prepositions**, especially σε, για, με, από.
-- **How long or how far:** duration and distance.
-
-| English | Greek |
-| --- | --- |
-| I see my friend. | Βλέπω **τον** φίλο μου. |
-| I open the door. | Ανοίγω **την** πόρτα. |
-| I'm buying a car. | Αγοράζω **ένα** αυτοκίνητο. |
-| I'm waiting for an hour. | Περιμένω **μια** ώρα. |
-| I work all day. | Δουλεύω όλη **τη** μέρα. |
-
-**σε + article joins into one word:**
-
-| | Masculine | Feminine | Neuter |
-| --- | --- | --- | --- |
-| Singular | στον | στη(ν) | στο |
-| Plural | στους | στις | στα |
-
-- Πάω **στον** κινηματογράφο. (I'm going to the cinema.)
-- Βρέχομαι **στη** βροχή. (I get wet in the rain.)
-- Καθόμαστε **στο** ίδιο τραπέζι. (We sit at the same table.)
-
-### Genitive: "of" and possession
-
-Use the genitive for possession, origin or relationship. Think of English "of" or "'s." In Greek, the genitive comes **after** the thing owned.
-
-| English | Greek |
-| --- | --- |
-| The teacher's book | Το βιβλίο **του** δασκάλου |
-| The door of the house | Η πόρτα **του** σπιτιού |
-| The cat's name | Το όνομα **της** γάτας |
-| The children's toys | Τα παιχνίδια **των** παιδιών |
-| A friend's house | Το σπίτι **ενός** φίλου |
+    | English | Greek |
+    | --- | --- |
+    | The child is sleeping. | **Το** παιδί κοιμάται. |
+    | A friend is coming tonight. | **Ένας** φίλος έρχεται απόψε. |
+    | I see my friend. | Βλέπω **τον** φίλο μου. |
+    | I'm buying a car. | Αγοράζω **ένα** αυτοκίνητο. |
+    | I'm buying apples. | Αγοράζω **μήλα**. |
+    | I've been waiting for an hour. | Περιμένω **μια** ώρα. |
+    | I get wet in the rain. | Βρέχομαι **στη** βροχή. |
+    | We sit at the same table. | Καθόμαστε **στο** ίδιο τραπέζι. |
+    | the teacher's book | Το βιβλίο **του** δασκάλου |
+    | the door of the house | Η πόρτα **του** σπιτιού |
+    | the children's toys | Τα παιχνίδια **των** παιδιών |
+    | a friend's house | Το σπίτι **ενός** φίλου |

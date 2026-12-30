@@ -1,10 +1,8 @@
 # Greek Numerals
 
-**Cardinals** (ένα, δύο) say how many, **ordinals** (πρώτος, δεύτερος) say which one, and **nominal numbers** are nouns made from numbers (δεκάδα, εικοσαριά). Most cardinals never change. Ordinals are always ordinary adjectives.
+Most cardinals (ένα, δύο) never change. Ordinals (πρώτος, δεύτερος) are ordinary adjectives and always agree.
 
 ## Cardinal numbers
-
-### 1 to 19
 
 <div class="grid-card">
 <table class="grid">
@@ -23,10 +21,8 @@
 <tr><td class="who">9</td><td>εννιά<span class="alt">εννέα</span></td><td class="gap"></td><td>δεκαεννιά<span class="alt">δεκαεννέα</span></td></tr>
 </tbody>
 </table>
-<p class="grid-note">Endings in colour <strong>change with gender and case</strong>, and the small line has the other genders. Elsewhere the small line is a second spelling: επτά, οκτώ and εννέα are more formal. 0 is <strong>μηδέν</strong> and 10 is <strong>δέκα</strong>.</p>
+<p class="grid-note">Endings in colour <strong>change with gender and case</strong>, and the small line has the other genders. Elsewhere it's a second, more formal spelling: επτά, οκτώ, εννέα. 0 is <strong>μηδέν</strong>.</p>
 </div>
-
-### Tens and hundreds
 
 <div class="grid-card">
 <table class="grid">
@@ -45,18 +41,14 @@
 <tr><td class="who">9</td><td>ενενήντα</td><td class="gap"></td><td>εννιακόσι<span class="end">οι</span><span class="alt">εννεακόσιοι</span></td></tr>
 </tbody>
 </table>
-<p class="grid-note">The tens and <strong>εκατό</strong> never change, but εκατό becomes <strong>εκατόν</strong> before another number: εκατόν ένα. 1000 is <strong>χίλιοι, χίλιες, χίλια</strong>.</p>
+<p class="grid-note"><strong>εκατό</strong> becomes <strong>εκατόν</strong> before another number: εκατόν ένα. 1000 is <strong>χίλιοι, χίλιες, χίλια</strong>.</p>
 </div>
 
-### Bigger numbers
-
-- **From 21 up, each part is a separate word**, largest first, with no "and": είκοσι ένα, εκατόν είκοσι τρία.
-- **No "one" before 100 or 1000**: just εκατό and χίλια.
-- **Thousands from 2000 up** use the feminine noun **χιλιάδα** (plural χιλιάδες). **A million** is the neuter **εκατομμύριο** (plural εκατομμύρια), and a billion is **δισεκατομμύριο**.
-- **Thousands take a full stop and decimals a comma**: 2.300.000 and 3,5 (τρία κόμμα πέντε).
+**From 21 up, say each part separately**, largest first, with no "and" and no "one" before 100 or 1000.
 
 | Number | Greek |
 | --- | --- |
+| 21 | είκοσι ένα |
 | 350 | τριακόσια πενήντα |
 | 1984 | χίλια εννιακόσια ογδόντα τέσσερα |
 | 2026 | δύο χιλιάδες είκοσι έξι |
@@ -64,29 +56,7 @@
 
 ## Which cardinals decline
 
-Only these change form, and they agree with the noun like adjectives. Every other number has one form: **πέντε** άντρες, **πέντε** γυναίκες, **πέντε** παιδιά.
-
-- **1, 3 and 4**, and compounds ending in them, such as 13, 21 and 34, where only the last part changes. 11 and 12 aren't in this group.
-- **The hundreds from 200 to 900, and 1000.**
-- **χιλιάδα and εκατομμύριο**, which are ordinary nouns.
-
-### ένας, μία, ένα (one)
-
-<div class="grid-card">
-<table class="grid">
-<thead>
-<tr><th></th><th class="group">Nominative</th><th class="gap"></th><th class="group">Accusative</th><th class="gap"></th><th class="group">Genitive</th></tr>
-</thead>
-<tbody>
-<tr><td class="who">masc<span class="full">uline</span><span class="abbr">.</span></td><td>έν<span class="end">ας</span></td><td class="gap"></td><td>έν<span class="end">αν</span></td><td class="gap"></td><td>εν<span class="end">ός</span></td></tr>
-<tr><td class="who">fem<span class="full">inine</span><span class="abbr">.</span></td><td>μ<span class="end">ία</span></td><td class="gap"></td><td>μ<span class="end">ία(ν)</span></td><td class="gap"></td><td>μ<span class="end">ίας</span></td></tr>
-<tr><td class="who">neu<span class="full">ter</span><span class="abbr">.</span></td><td>έν<span class="end">α</span></td><td class="gap"></td><td>έν<span class="end">α</span></td><td class="gap"></td><td>εν<span class="end">ός</span></td></tr>
-</tbody>
-</table>
-<p class="grid-note">The same word as the <a href="../articles/#indefinite-article-a-an">indefinite article</a>. The feminine is also spelled <strong>μια, μιας</strong>, but μία is more usual for the number. In compounds it stays singular: είκοσι <strong>ένας</strong> άντρες.</p>
-</div>
-
-### τρεις and τέσσερις (three and four)
+Only **1, 3, 4** (also inside 13, 21, 34…), the **hundreds from 200** and **1000**. They agree with the noun: τρ**εις** γυναίκες, τρ**ία** παιδιά, διακόσι**ες** γυναίκες.
 
 <div class="grid-card">
 <table class="grid">
@@ -100,64 +70,14 @@ Only these change form, and they agree with the noun like adjectives. Every othe
 <tr><td class="who">gen<span class="full">itive</span><span class="abbr">.</span></td><td>τρ<span class="end">ιών</span></td><td>τρ<span class="end">ιών</span></td><td class="gap"></td><td>τεσσάρ<span class="end">ων</span></td><td>τεσσάρ<span class="end">ων</span></td></tr>
 </tbody>
 </table>
-<p class="grid-note"><strong>Spelling traps:</strong> τρεις has -ει- but τέσσερις has -ι- (never "τέσσερεις"), and τεσσάρων has an α. τρεις has one syllable, so no accent, but δεκατρείς has one.</p>
+<p class="grid-note"><strong>Watch out:</strong> τρεις has -ει- but τέσσερις has -ι-, and τεσσάρων has an α.</p>
 </div>
 
-You need the genitive for ages and for "of three/four": Η κόρη μου είναι **τριών** χρονών (my daughter is three), η μητέρα **τριών** παιδιών (the mother of three children).
-
-### Hundreds and χίλιοι
-
-<div class="grid-card">
-<table class="grid">
-<thead>
-<tr><th></th><th class="group">Masculine</th><th class="gap"></th><th class="group">Feminine</th><th class="gap"></th><th class="group">Neuter</th></tr>
-</thead>
-<tbody>
-<tr><td class="who">nom<span class="full">inative</span><span class="abbr">.</span></td><td>διακόσι<span class="end">οι</span></td><td class="gap"></td><td>διακόσι<span class="end">ες</span></td><td class="gap"></td><td>διακόσι<span class="end">α</span></td></tr>
-<tr><td class="who">acc<span class="full">usative</span><span class="abbr">.</span></td><td>διακόσι<span class="end">ους</span></td><td class="gap"></td><td>διακόσι<span class="end">ες</span></td><td class="gap"></td><td>διακόσι<span class="end">α</span></td></tr>
-<tr><td class="who">gen<span class="full">itive</span><span class="abbr">.</span></td><td>διακοσί<span class="end">ων</span></td><td class="gap"></td><td>διακοσί<span class="end">ων</span></td><td class="gap"></td><td>διακοσί<span class="end">ων</span></td></tr>
-</tbody>
-</table>
-<p class="grid-note">Every hundred from 200 to 900 follows this pattern, and so does <strong>χίλιοι, χίλιες, χίλια</strong> (genitive χιλίων). The accent moves forward in the genitive.</p>
-</div>
-
-### Agreement in compound numbers
-
-Each part that declines agrees with the noun being counted, except the number in front of **χιλιάδες** (always feminine) or **εκατομμύρια** (always neuter).
-
-| English | Greek |
-| --- | --- |
-| 23 women | είκοσι **τρεις** γυναίκες |
-| 23 children | είκοσι **τρία** παιδιά |
-| 400 women | **τετρακόσιες** γυναίκες |
-| 3.400 children | **τρεις** χιλιάδες **τετρακόσια** παιδιά |
-| 200.000 euros | **διακόσιες** χιλιάδες ευρώ |
-| 4.000.000 euros | **τέσσερα** εκατομμύρια ευρώ |
-
-### Which gender without a noun
-
-| Use | Gender | Example |
-| --- | --- | --- |
-| Counting, maths, phone numbers, prices | neuter | **Τρία** και **τέσσερα** κάνουν εφτά. |
-| Clock time (ώρα) | feminine | Είναι **μία**. στις **τρεις**, στις **τέσσερις** και μισή |
-| Dates | feminine | στις **τρεις** Μαΐου, but the 1st is ordinal: την **πρώτη** Μαΐου |
-| "Times" (φορά) | feminine | **τρεις** φορές |
-
-### Halves
-
-μισός, μισή, μισό (half) is an adjective: μισή ώρα, μισό κιλό. "And a half" joins onto the number as -μισι, and only 1, 3 and 4 change with gender:
-
-| | Masculine | Feminine | Neuter |
-| --- | --- | --- | --- |
-| 1½ | ενάμισης | μιάμιση | ενάμισι |
-| 2½ | δυόμισι | δυόμισι | δυόμισι |
-| 3½ | τρεισήμισι | τρεισήμισι | τριάμισι |
-| 4½ | τεσσερισήμισι | τεσσερισήμισι | τεσσεράμισι |
-| 5½ | πεντέμισι | πεντέμισι | πεντέμισι |
+**With no noun, count in the neuter** (τρία, τέσσερα). Hours, dates and "times" are feminine: στις **τρεις**, **τρεις** φορές.
 
 ## Ordinal numbers
 
-Every ordinal declines like [ψηλός](adjectives.md): ο πρώτος, η πρώτη, το πρώτο. στον **τρίτο** όροφο (on the third floor), η **δεύτερη** φορά (the second time).
+They decline like [ψηλός](adjectives.md): η **δεύτερη** φορά (the second time), στον **τρίτο** όροφο (on the third floor).
 
 | | Ordinal | | Ordinal |
 | --- | --- | --- | --- |
@@ -167,59 +87,122 @@ Every ordinal declines like [ψηλός](adjectives.md): ο πρώτος, η π�
 | 4th | τέταρτος | 9th | ένατος |
 | 5th | πέμπτος | 10th | δέκατος |
 
-| | Ordinal |
-| --- | --- |
-| 11th | ενδέκατος (εντέκατος) |
-| 12th | δωδέκατος |
-| 13th | δέκατος τρίτος |
-| 20th | εικοστός |
-| 21st | εικοστός πρώτος |
-| 30th | τριακοστός |
-| 40th | τεσσαρακοστός |
-| 50th | πεντηκοστός |
-| 60th | εξηκοστός |
-| 70th | εβδομηκοστός |
-| 80th | ογδοηκοστός |
-| 90th | ενενηκοστός |
-| 100th | εκατοστός |
-| 200th | διακοσιοστός |
-| 1000th | χιλιοστός |
-| 1.000.000th | εκατομμυριοστός |
+## More
 
-- **Every part of a compound ordinal declines**: η **εικοστή πρώτη** σελίδα (the 21st page), του **δέκατου τρίτου** αιώνα (of the 13th century).
-- **From 20th up, ordinals use older stems**: σαράντα becomes τεσσαρακοστός.
-- **Spelling traps:** ένατος and ενενήντα have one ν, but εννιά and εννιακόσια have two. όγδοος has a double ο.
-- **Abbreviations add the ending to the digit,** keeping the word's accent: 1ος, 3η, 21ος, but 20ός (from εικοστός).
+??? "Bigger numbers: thousands, millions, decimals"
 
-### Fractions and percentages
+    - **Thousands from 2000 up** use the feminine noun **χιλιάδα** (plural χιλιάδες).
+    - **A million** is the neuter **εκατομμύριο** (plural εκατομμύρια), and a billion is **δισεκατομμύριο**.
+    - **Thousands take a full stop and decimals a comma**: 2.300.000 and 3,5 (τρία κόμμα πέντε).
 
-The top of a fraction is a neuter cardinal and the bottom a neuter ordinal: ένα **τρίτο** (⅓), δύο **τρίτα** (⅔), τρία **τέταρτα** (¾). ½ is ένα **μισό**, and 20% is είκοσι **τοις εκατό**.
+??? "Forms of ένας and of the hundreds"
 
-τέταρτο also gives "quarter past" and "quarter to": στις τρεις **και τέταρτο**, στις τρεις **παρά τέταρτο**.
+    | | Masculine | Feminine | Neuter |
+    | --- | --- | --- | --- |
+    | Nominative | ένας | μία | ένα |
+    | Accusative | έναν | μία(ν) | ένα |
+    | Genitive | ενός | μίας | ενός |
 
-### Greek letters as numbers
+    ένας is the same word as the [indefinite article](articles.md#indefinite-article-a-an). The feminine is also spelled **μια, μιας**, but μία is more usual for the number. In compounds it stays singular: είκοσι **ένας** άντρες.
 
-School years, kings, popes and numbered lists use letters with a mark after them: **Α΄ Β΄ Γ΄ Δ΄ Ε΄ ΣΤ΄ Ζ΄ Η΄ Θ΄ Ι΄** are 1 to 10. They are read as ordinals and agree with the noun:
+    | | Masculine | Feminine | Neuter |
+    | --- | --- | --- | --- |
+    | Nominative | διακόσιοι | διακόσιες | διακόσια |
+    | Accusative | διακόσιους | διακόσιες | διακόσια |
+    | Genitive | διακοσίων | διακοσίων | διακοσίων |
 
-| Written | Read |
-| --- | --- |
-| η Γ΄ Λυκείου | η **τρίτη** Λυκείου (τάξη) |
-| Κωνσταντίνος Β΄ | Κωνσταντίνος ο **Δεύτερος** |
+    Every hundred from 200 to 900 follows this pattern, and so does **χίλιοι, χίλιες, χίλια** (genitive χιλίων). The accent moves forward in the genitive.
 
-## Nominal numbers
+??? "Agreement in compound numbers"
 
-**A number used as a name is neuter**: Μένω **στο** 25 (I live at number 25), Θα πάρω **το** 7 (I'll take the 7 bus). Ages use the plural: Είναι γύρω **στα** πενήντα (she's about fifty).
+    Each part that declines agrees with the noun being counted, except the number in front of **χιλιάδες** (always feminine) or **εκατομμύρια** (always neuter). 11 and 12 never change.
 
-Suffixes turn numbers into nouns:
+    | English | Greek |
+    | --- | --- |
+    | 23 women | είκοσι **τρεις** γυναίκες |
+    | 23 children | είκοσι **τρία** παιδιά |
+    | 400 women | **τετρακόσιες** γυναίκες |
+    | 3.400 children | **τρεις** χιλιάδες **τετρακόσια** παιδιά |
+    | 200.000 euros | **διακόσιες** χιλιάδες ευρώ |
+    | 4.000.000 euros | **τέσσερα** εκατομμύρια ευρώ |
 
-| Suffix | Means | Examples |
-| --- | --- | --- |
-| -άδα (fem.) | an exact group | μονάδα (unit, point), δυάδα (pair), τριάδα, δεκάδα, δωδεκάδα (dozen), εκατοντάδα, χιλιάδα |
-| -αριά (fem.) | about that many | δεκαριά, δωδεκαριά, εικοσαριά, τριανταριά, πενηνταριά; about a hundred is εκατοστή |
-| -άρι (neut.) | a thing with that number | δυάρι (two-room flat), τριάρι (three-room flat), δεκάρι (a mark of 10), εικοσάρι (a mark of 20) |
-| -άρικο (neut.) | a banknote | πεντάρικο, δεκάρικο, εικοσάρικο, πενηντάρικο, κατοστάρικο |
-| -άρης, -άρα | a person of that age | σαραντάρης, σαραντάρα (a man, a woman in their forties) |
+??? "Gender without a noun, and ages"
 
-- **The plurals of -άδα say "tens of", "hundreds of", "thousands of"**, and the noun after them takes the same case: **δεκάδες** άνθρωποι (dozens of people), **χιλιάδες** ευρώ (thousands of euros).
-- **-αριά usually follows καμιά** (about, some), and the noun takes the same case: Ήρθαν **καμιά εικοσαριά** άτομα (about twenty people came). καμιά also works with small numbers: **καμιά δυο** μέρες (a couple of days).
-- **Double and triple** are διπλός, τριπλός: ένα **διπλό** δωμάτιο (a double room). "Twice as much" and "three times as much" are διπλάσιος, τριπλάσιος.
+    | Use | Gender | Example |
+    | --- | --- | --- |
+    | Counting, maths, phone numbers, prices | neuter | **Τρία** και **τέσσερα** κάνουν εφτά. |
+    | Clock time (ώρα) | feminine | Είναι **μία**. στις **τρεις**, στις **τέσσερις** και μισή |
+    | Dates | feminine | στις **τρεις** Μαΐου, but the 1st is ordinal: την **πρώτη** Μαΐου |
+    | "Times" (φορά) | feminine | **τρεις** φορές |
+
+    **Ages and "of three/four" take the genitive**: Η κόρη μου είναι **τριών** χρονών (my daughter is three), η μητέρα **τριών** παιδιών (the mother of three children).
+
+??? "Halves, fractions and percentages"
+
+    μισός, μισή, μισό (half) is an adjective: μισή ώρα, μισό κιλό. "And a half" joins onto the number as -μισι, and only 1, 3 and 4 change with gender:
+
+    | | Masculine | Feminine | Neuter |
+    | --- | --- | --- | --- |
+    | 1½ | ενάμισης | μιάμιση | ενάμισι |
+    | 2½ | δυόμισι | δυόμισι | δυόμισι |
+    | 3½ | τρεισήμισι | τρεισήμισι | τριάμισι |
+    | 4½ | τεσσερισήμισι | τεσσερισήμισι | τεσσεράμισι |
+    | 5½ | πεντέμισι | πεντέμισι | πεντέμισι |
+
+    - **Fractions** are a neuter cardinal over a neuter ordinal: ένα **τρίτο** (⅓), δύο **τρίτα** (⅔), τρία **τέταρτα** (¾). ½ is ένα **μισό**.
+    - **20%** is είκοσι **τοις εκατό**.
+    - **Quarter past, quarter to**: στις τρεις **και τέταρτο**, στις τρεις **παρά τέταρτο**.
+
+??? "Ordinals from 11th up"
+
+    | | Ordinal |
+    | --- | --- |
+    | 11th | ενδέκατος (εντέκατος) |
+    | 12th | δωδέκατος |
+    | 13th | δέκατος τρίτος |
+    | 20th | εικοστός |
+    | 21st | εικοστός πρώτος |
+    | 30th | τριακοστός |
+    | 40th | τεσσαρακοστός |
+    | 50th | πεντηκοστός |
+    | 60th | εξηκοστός |
+    | 70th | εβδομηκοστός |
+    | 80th | ογδοηκοστός |
+    | 90th | ενενηκοστός |
+    | 100th | εκατοστός |
+    | 200th | διακοσιοστός |
+    | 1000th | χιλιοστός |
+    | 1.000.000th | εκατομμυριοστός |
+
+    - **Every part of a compound ordinal declines**: η **εικοστή πρώτη** σελίδα (the 21st page), του **δέκατου τρίτου** αιώνα (of the 13th century).
+    - **Abbreviations add the ending to the digit,** keeping the word's accent: 1ος, 3η, 21ος, but 20ός (from εικοστός).
+
+??? "Spelling traps"
+
+    - ένατος and ενενήντα have one ν, but εννιά and εννιακόσια have two. όγδοος has a double ο.
+    - τρεις has one syllable, so no accent, but δεκατρείς has one.
+
+??? "Greek letters as numbers"
+
+    School years, kings, popes and numbered lists use letters with a mark after them: **Α΄ Β΄ Γ΄ Δ΄ Ε΄ ΣΤ΄ Ζ΄ Η΄ Θ΄ Ι΄** are 1 to 10. They are read as ordinals and agree with the noun:
+
+    | Written | Read |
+    | --- | --- |
+    | η Γ΄ Λυκείου | η **τρίτη** Λυκείου (τάξη) |
+    | Κωνσταντίνος Β΄ | Κωνσταντίνος ο **Δεύτερος** |
+
+??? "Numbers as nouns: a dozen, about twenty, a ten-euro note"
+
+    **A number used as a name is neuter**: Μένω **στο** 25 (I live at number 25), Θα πάρω **το** 7 (I'll take the 7 bus). Ages use the plural: Είναι γύρω **στα** πενήντα (she's about fifty).
+
+    | Suffix | Means | Examples |
+    | --- | --- | --- |
+    | -άδα (fem.) | an exact group | μονάδα (unit, point), δυάδα (pair), τριάδα, δεκάδα, δωδεκάδα (dozen), εκατοντάδα, χιλιάδα |
+    | -αριά (fem.) | about that many | δεκαριά, δωδεκαριά, εικοσαριά, τριανταριά, πενηνταριά; about a hundred is εκατοστή |
+    | -άρι (neut.) | a thing with that number | δυάρι (two-room flat), τριάρι (three-room flat), δεκάρι (a mark of 10), εικοσάρι (a mark of 20) |
+    | -άρικο (neut.) | a banknote | πεντάρικο, δεκάρικο, εικοσάρικο, πενηντάρικο, κατοστάρικο |
+    | -άρης, -άρα | a person of that age | σαραντάρης, σαραντάρα (a man, a woman in their forties) |
+
+    - **The plurals of -άδα say "tens of", "hundreds of", "thousands of"**, and the noun after them takes the same case: **δεκάδες** άνθρωποι (dozens of people), **χιλιάδες** ευρώ (thousands of euros).
+    - **-αριά usually follows καμιά** (about, some), and the noun takes the same case: Ήρθαν **καμιά εικοσαριά** άτομα (about twenty people came). καμιά also works with small numbers: **καμιά δυο** μέρες (a couple of days).
+    - **Double and triple** are διπλός, τριπλός: ένα **διπλό** δωμάτιο (a double room). "Twice as much" and "three times as much" are διπλάσιος, τριπλάσιος.

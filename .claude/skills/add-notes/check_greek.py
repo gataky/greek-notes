@@ -40,6 +40,9 @@ def enclitic(word):
 def main():
     text = "\n".join(pathlib.Path(p).read_text() for p in sys.argv[1:]) or sys.stdin.read()
     text = unicodedata.normalize("NFC", text)
+    # Rejoin words split by markup (ψηλ**ός**, αυτ<span class="end">όν</span>)
+    text = text.replace('<span class="alt">', " ")  # a second spelling, not part of the word
+    text = re.sub(r"\*+|</?(?:span|strong|b|em)\b[^>]*>", "", text)
     # A word before an apostrophe is elided (απ' το), and one beside a hyphen is an ending
     words = re.findall(r"(?<![\w-])[Ͱ-Ͽἀ-῿]{2,}(?![\w'’-])", text)
     with tempfile.NamedTemporaryFile(suffix=".db") as tmp:

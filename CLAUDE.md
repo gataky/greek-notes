@@ -58,7 +58,7 @@ make dump               # print every verb's conjugation, for review
 ## Site conventions
 
 - **Notes** are Markdown in `docs/notes/grammar/`, each added to `nav` in `mkdocs.yml`. A note's path is its URL, so moving or renaming one breaks links to it.
-- **Notes are references, not lessons.** They're for looking something up, so keep them short, and go deep only when the owner asks for it. `prepositions.md` is the model; the other notes predate this format.
+- **Notes are references, not lessons.** They're for looking something up, so keep them short, and go deep only when the owner asks for it. `prepositions.md` is the model.
   - Open with the rule in a line or two, then one table. No introduction, and no "why" unless it helps remember the rule.
   - Each section is the same: a rule of one or two lines, then at most one table. Outside tables, give at most three examples, and at most one trap ("**Watch out:**").
   - A topic page's visible part is at most about three phone screens. A section that answers one question is a few lines.

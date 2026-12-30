@@ -1,6 +1,6 @@
 # Demonstrative Pronouns
 
-**αυτός** covers both "this" and "that", and is also the everyday "he, she, it". **εκείνος** is for something further off or in contrast.
+**αυτός** is both "this" and "that", and the everyday "he, she, it". **εκείνος** is for something further off, or a contrast.
 
 ## αυτός, εκείνος
 
@@ -22,22 +22,11 @@
 <tr><td class="who">gen<span class="full">itive</span><span class="abbr">.</span></td><td>αυτ<span class="end">ών</span></td><td>αυτ<span class="end">ών</span></td><td>αυτ<span class="end">ών</span></td></tr>
 </tbody>
 </table>
-<p class="grid-note"><strong>εκείνος</strong> has the same endings but keeps the accent on -κεί-: εκείνος, εκείνη, εκείνο, εκείνου, εκείνων. The -ν of αυτή(ν) follows <a href="../../articles/#definite-article-the">the same rule as the article</a>.</p>
+<p class="grid-note"><strong>εκείνος</strong> has the same endings, with the accent on -κεί-: εκείνος, εκείνη, εκείνο. The -ν of αυτή(ν) follows <a href="../../articles/#definite-article-the">the same rule as the article</a>.</p>
 </div>
 
-| English | Greek |
-| --- | --- |
-| This wine is good. | **Αυτό το** κρασί είναι καλό. |
-| I like that house. | Μου αρέσει **εκείνο το** σπίτι. |
-| This is Maria. | **Αυτή** είναι η Μαρία. |
-| These are my keys. | **Αυτά** είναι τα κλειδιά μου. |
-| This one here or that one there? | **Αυτό** εδώ ή **εκείνο** εκεί; |
-| That's why I left. | Γι' **αυτό** έφυγα. |
-
-- **The article stays**: **αυτό το** βιβλίο or **το** βιβλίο **αυτό**, never "αυτό βιβλίο".
-- **It agrees with the noun it points to**, where English says "this" for anything: **αυτή** είναι η Μαρία, **αυτός** είναι ο Νίκος.
-- **The genitive mostly goes with a noun**: το όνομα **αυτού** του ανθρώπου (this person's name). For plain "his, her", use [του, της](possessive.md).
-- **τούτος**, -η, -ο means "this one here". You'll meet it in older writing and some regional speech.
+- **Keep the article**: **αυτό το** κρασί or **το** κρασί **αυτό** (this wine), never "αυτό κρασί".
+- **It agrees with the noun it points to**: **αυτή** είναι η Μαρία (this is Maria), **αυτά** είναι τα κλειδιά μου (these are my keys).
 
 ## τέτοιος, τόσος: such, so much
 
@@ -45,5 +34,18 @@
 | --- | --- | --- |
 | such, like this | τέτοιος, τέτοια, τέτοιο | Δεν έχω δει **τέτοιο** πράγμα. (I've never seen such a thing.) |
 | so much, so many | τόσος, τόση, τόσο | Έχω **τόση** δουλειά! (I have so much work!) |
+| so (adverb) | τόσο | Είναι **τόσο** ωραία! (It's so nice!) |
 
-**τόσο** alone is the adverb "so": είναι **τόσο** ωραία (it's so nice).
+## More
+
+??? "αυτός and εκείνος: more examples, the genitive, τούτος"
+
+    | English | Greek |
+    | --- | --- |
+    | This wine is good. | **Αυτό το** κρασί είναι καλό. |
+    | I like that house. | Μου αρέσει **εκείνο το** σπίτι. |
+    | This one here or that one there? | **Αυτό** εδώ ή **εκείνο** εκεί; |
+    | That's why I left. | Γι' **αυτό** έφυγα. |
+
+    - **The genitive mostly goes with a noun**: το όνομα **αυτού** του ανθρώπου (this person's name). For plain "his, her", use [του, της](possessive.md).
+    - **τούτος**, -η, -ο means "this one here". You'll meet it in older writing and some regional speech.

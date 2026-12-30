@@ -1,6 +1,6 @@
 # Greek Pronouns
 
-Pronouns stand in for a noun: *I, this, who, someone*. Greek has the same kinds as English, but most of them change form.
+Most pronouns decline like [adjectives](../adjectives.md), agreeing in gender, number and case: ποι**ος** άντρας, ποι**α** γυναίκα, ποι**ο** παιδί.
 
 | Type | Greek | English |
 | --- | --- | --- |
@@ -12,8 +12,5 @@ Pronouns stand in for a noun: *I, this, who, someone*. Greek has the same kinds 
 | [Indefinite](indefinite.md) | κάποιος, κάτι, κανένας, τίποτα | someone, something, no one, nothing |
 | [Reflexive and emphatic](reflexive.md) | ο εαυτός μου, ο ίδιος, μόνος μου | myself, the same, by myself |
 
-Three things hold across all of them:
-
-- **Most decline like adjectives**, agreeing in gender, number and case: ποι**ος** άντρας, ποι**α** γυναίκα, ποι**ο** παιδί. See [adjectives](../adjectives.md).
 - **Most work alone or with a noun**: **αυτό** είναι καλό (this is good), **αυτό** το κρασί (this wine).
 - **Masculine covers mixed groups**: **αυτοί** είναι οι γονείς μου (these are my parents).
