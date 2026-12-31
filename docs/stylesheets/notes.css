@@ -10,7 +10,7 @@
 .md-typeset .app-content.note h2 {
   margin: 40px 0 10px;
   color: var(--ink);
-  font: 600 20px/1.3 var(--gn-greek);
+  font: 600 var(--text-l)/1.3 var(--gn-greek);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -39,10 +39,10 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-l);
   background: var(--surface);
   color: var(--ink);
-  font: 400 15px/1.4 var(--gn-greek);
+  font: 400 var(--text-m)/1.4 var(--gn-greek);
 }
 .notes-search[open] { display: flex; flex-direction: column; }
 .notes-search::backdrop { background: rgb(0 0 0 / 0.4); }
@@ -54,21 +54,21 @@
   min-width: 0;
   padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   background: var(--bg);
   color: var(--ink);
-  font: 400 16px/1.4 var(--gn-greek);
+  font: 400 var(--text-m)/1.4 var(--gn-greek);
 }
 .notes-search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.notes-search button { padding: 0 12px; border-radius: 8px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.notes-search button { padding: 0 12px; border-radius: var(--radius-s); color: var(--accent); font-weight: 600; cursor: pointer; }
 .notes-search button:hover { background: var(--accent-soft); }
 
 .notes-search__results { overflow: auto; padding: 6px; }
-.notes-search__results a { display: block; padding: 8px 10px; border-radius: 8px; }
+.notes-search__results a { display: block; padding: 8px 10px; border-radius: var(--radius-s); }
 .notes-search__results a:hover,
 .notes-search__results a:focus-visible { background: var(--accent-soft); outline: none; }
 .notes-search__name { display: block; }
 .notes-search__name b { font-weight: 600; }
-.notes-search__text { display: block; color: var(--muted); font-size: 14px; }
+.notes-search__text { display: block; color: var(--muted); font-size: var(--text-s); }
 .notes-search__text mark { background: none; color: var(--accent); font-weight: 600; }
 .notes-search__empty { margin: 0; padding: 12px 10px; color: var(--muted); }

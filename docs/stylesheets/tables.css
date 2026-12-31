@@ -11,29 +11,11 @@
 /* Same stylesheet the tool pages load, so the offline app caches it once (only Commissioner is used here) */
 @import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
-/* Greek letters only: anything else in the same cell falls through to Commissioner.
-   size-adjust lines Neohellenic's small letters up with Commissioner's. (OFL, see
-   fonts/OFL-GFS-Neohellenic.txt) The prose's Greek uses it too (greek-font.css). */
-@font-face {
-  font-family: "Greek Neohellenic";
-  src: url("../fonts/gfs-neohellenic-greek.woff2") format("woff2");
-  unicode-range: U+0370-03FF;
-  size-adjust: 124%;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Greek Neohellenic";
-  src: url("../fonts/gfs-neohellenic-greek-bold.woff2") format("woff2");
-  font-weight: 700;
-  unicode-range: U+0370-03FF;
-  size-adjust: 124%;
-  font-display: swap;
-}
-
-/* Fonts; the colours (--surface, --ink ...) are theme.css's */
+/* Fonts; the colours, text sizes and corners are theme.css's, and so is "Greek Neohellenic",
+   which covers Greek letters only: anything else in the same cell falls through to Commissioner */
 :root {
-  --gn-body: "Chosen Greek", "Commissioner", "Noto Sans", system-ui, sans-serif;
-  --gn-greek: "Chosen Greek", "Greek Neohellenic", var(--gn-body);
+  --gn-body: var(--body);
+  --gn-greek: var(--display);
 }
 
 /* ---------- The card, shared by both kinds ---------- */
@@ -42,7 +24,7 @@
 .md-typeset .grid-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.7rem;
+  border-radius: var(--radius-l);
   color: var(--ink);
 }
 
@@ -56,7 +38,7 @@
   border-spacing: 0;
   padding: 0.6rem 1rem 0.5rem;
   font-family: var(--gn-greek);
-  font-size: 0.8rem;
+  font-size: var(--text-m);
   line-height: 1.45;
 }
 .md-typeset table:not([class]) th {
@@ -64,7 +46,7 @@
   min-width: 0;
   padding: 0 0.6rem 0.3rem 0;
   border-bottom: 2px solid var(--accent);
-  font: 600 0.6rem/1.4 var(--gn-body);
+  font: 600 var(--text-xs)/1.4 var(--gn-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
@@ -73,7 +55,7 @@
 .md-typeset table:not([class]) th.has-greek {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.7rem;
+  font-size: var(--text-s);
   font-family: var(--gn-greek);
 }
 .md-typeset table:not([class]) td {
@@ -87,7 +69,7 @@
 /* In a table with Greek, Greek cells carry the content and the rest are glosses or labels. */
 .md-typeset table:not([class]):has(td:lang(el)) td:not(:lang(el)) {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--text-s);
   padding-top: 0.42rem;
 }
 /* Bold inside Greek marks the part to notice, like the highlighted endings on the verb pages. */
@@ -108,11 +90,11 @@
   width: 100%;
   margin: 0;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: var(--text-m);
 }
 .md-typeset table.grid th {
   text-align: left;
-  font: 600 0.6rem/1.4 var(--gn-body);
+  font: 600 var(--text-xs)/1.4 var(--gn-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -130,7 +112,7 @@
   letter-spacing: 0;
   text-transform: none;
   font-weight: 500;
-  font-size: 0.65rem;
+  font-size: var(--text-s);
   padding-top: 0.3rem;
 }
 .md-typeset table.grid th.gap,
@@ -140,18 +122,18 @@
   padding: 0.25rem 0.6rem 0.25rem 0;
   vertical-align: top;
   font-family: var(--gn-greek);
-  font-size: 0.82rem;  /* with size-adjust, Greek comes out at the verb grid's 19px */
+  font-size: var(--text-m);
   white-space: nowrap;
 }
 .md-typeset table.grid td.who {
   font-family: var(--gn-body);
-  font-size: 0.7rem;
+  font-size: var(--text-s);
   color: var(--muted);
   padding-top: 0.4rem;
 }
 .md-typeset table.grid td.gloss {
   font-family: var(--gn-body);
-  font-size: 0.72rem;
+  font-size: var(--text-s);
   color: var(--muted);
   padding-top: 0.4rem;
   white-space: normal;
@@ -159,7 +141,7 @@
 .md-typeset table.grid td.span { color: var(--muted); }
 .md-typeset table.grid .end { color: var(--accent); }
 .md-typeset table.grid .pre { color: var(--muted); }
-.md-typeset table.grid .alt { display: block; font-size: 0.8rem; color: var(--muted); }
+.md-typeset table.grid .alt { display: block; font-size: var(--text-m); color: var(--muted); }
 
 /* A note under the grid, like the legend under the verb grid */
 .md-typeset .grid-card .grid-note {
@@ -167,7 +149,7 @@
   padding-top: 0.5rem;
   border-top: 1px solid var(--line);
   font-family: var(--gn-greek);  /* Greek letters in Neohellenic, the rest in Commissioner */
-  font-size: 0.7rem;
+  font-size: var(--text-s);
   line-height: 1.6;
   color: var(--muted);
 }

@@ -7,8 +7,8 @@
    part-of-speech bars 3:1. Change colours there, not here. The rest of this file is by hand.
 
    Loaded by every app in docs/apps/ (before its own stylesheet) and by the site's pages
-   (mkdocs.yml), so the notes, the drills and the dictionary look alike. Only colours are here;
-   each stylesheet keeps its own fonts.
+   (mkdocs.yml), so the notes, the drills and the dictionary look alike. The fonts, text sizes and
+   corners every page shares are here too.
 
    A theme other than the default is data-palette on <html>, set by palette.js (and early, before
    the page draws, by overrides/main.html). The apps pick dark from prefers-color-scheme unless
@@ -167,6 +167,51 @@
   color-scheme: dark;
 }
 /* END THEMES */
+
+/* ---------- Fonts, text sizes and corners, the same in every theme ---------- */
+
+/* GFS Neohellenic, Greek letters only. size-adjust lines its small letters up with Commissioner's,
+   so Greek and English at the same --text size look the same size. (OFL, see
+   fonts/OFL-GFS-Neohellenic.txt) */
+@font-face {
+  font-family: "Greek Neohellenic";
+  src: url("../fonts/gfs-neohellenic-greek.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+  size-adjust: 124%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Greek Neohellenic";
+  src: url("../fonts/gfs-neohellenic-greek-bold.woff2") format("woff2");
+  font-weight: 700;
+  unicode-range: U+0370-03FF;
+  size-adjust: 124%;
+  font-display: swap;
+}
+
+:root {
+  /* --display is for Greek: its other letters fall through to Commissioner. */
+  --body: "Chosen Greek", "Commissioner", "Noto Sans", system-ui, sans-serif;
+  --display: "Chosen Greek", "Greek Neohellenic", var(--body);
+
+  /* Every size and corner on the site is one of these (tests/test_sizes.js) */
+  --text-xs: 12px;   /* small capitals, counts */
+  --text-s: 14px;    /* help, glosses, labels */
+  --text-m: 16px;    /* reading text, tables, buttons; iPhones zoom into an input any smaller */
+  --text-l: 18px;    /* a card's name, a drill's Greek */
+  --text-xl: 22px;   /* the answer box, a card's heading */
+  --text-2xl: clamp(24px, 5.5vw, 28px);  /* the sentence asked */
+  --text-3xl: clamp(30px, 7vw, 40px);    /* one word on its own */
+
+  --radius-xs: 3px;     /* marks inside text, thin bars */
+  --radius-s: 8px;      /* buttons, inputs, rows */
+  --radius-l: 14px;     /* cards, dialogs */
+  --radius-full: 999px; /* pills, dots */
+}
+
+/* Commissioner's space is narrow between Neohellenic's words */
+[lang="el"], .g { word-spacing: .08em; }
+[lang="en"] { word-spacing: normal; }
 
 /* Tints of the feedback colours, worked out where the colours are set so they follow the theme */
 :root,

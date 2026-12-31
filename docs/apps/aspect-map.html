@@ -36,25 +36,25 @@
   --o-psi: #3987e5; --o-xi: #d95926; --o-sigma: #199e70; --o-eta-sigma: #c98500;
   --o-vowel-sigma: #d55181; --o-no-sigma: #008300; --o-short: #9085e9; --o-same: #e66767;
 }
-.card h2.small { font-family: var(--body); font-size: 20px; font-weight: 600; line-height: 1.2; }
+.card h2.small { font-family: var(--body); font-size: var(--text-l); font-weight: 600; line-height: 1.2; }
 .card p { margin: 0; }
-.muted { color: var(--muted); font-size: 14px; }
+.muted { color: var(--muted); font-size: var(--text-s); }
 
 /* Filters: two segmented switches */
 .controls { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-.seg-label { font-size: 13px; color: var(--muted); margin-right: 8px; }
-.seg button { font: 500 14px var(--body); color: var(--ink); background: none; border: 0; padding: 6px 14px; cursor: pointer; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-full); overflow: hidden; background: var(--surface); }
+.seg-label { font-size: var(--text-s); color: var(--muted); margin-right: 8px; }
+.seg button { font: 500 var(--text-s) var(--body); color: var(--ink); background: none; border: 0; padding: 6px 14px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
 /* Charts: wide SVGs that scroll inside their card on a phone, not the page */
 .chart { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
 .chart svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--body); }
-.chart text { fill: var(--ink); font-size: 13px; }
-.chart text.el { font-family: var(--display); font-size: 16px; }
-.chart text.count { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.chart text.col { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.chart text { fill: var(--ink); font-size: var(--text-s); }
+.chart text.el { font-family: var(--display); font-size: var(--text-s); }
+.chart text.count { fill: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.chart text.col { fill: var(--muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .chart .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .chart .link { fill: none; stroke-opacity: .45; cursor: pointer; transition: stroke-opacity .15s; }
 .chart .link:hover { stroke-opacity: .75; }
@@ -67,19 +67,19 @@
 .chart .slope text { cursor: pointer; }
 .chart .axis { stroke: var(--line); }
 
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--text-s); color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.legend b { font-family: var(--display); font-size: 16px; font-weight: 400; color: var(--ink); }
+.legend i { width: 12px; height: 12px; border-radius: var(--radius-xs); display: inline-block; }
+.legend b { font-family: var(--display); font-size: var(--text-s); font-weight: 400; color: var(--ink); }
 
-#tip { position: fixed; pointer-events: none; z-index: 10; max-width: 340px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgb(0 0 0 / .15); }
-#tip .el { font-family: var(--display); font-size: 16px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; max-width: 340px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 8px 10px; font-size: var(--text-s); box-shadow: 0 4px 14px rgb(0 0 0 / .15); }
+#tip .el { font-family: var(--display); font-size: var(--text-s); }
 
 /* The selected path's verbs */
 .path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.path .step { font-family: var(--display); font-size: 20px; }
+.path .step { font-family: var(--display); font-size: var(--text-m); }
 .path .arrow { color: var(--muted); }
-#clear { font: 500 13px var(--body); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+#clear { font: 500 var(--text-s) var(--body); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
 /* One row per verb, the five forms in columns: perfective on the outside, continuous around the
    present, in the site's aspect colours (aspect-fork.css: imperfective accent, perfective warn) */
 .table-wrap { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
@@ -88,13 +88,13 @@
 .verbs th.p { color: var(--warn); }
 .verbs th.i { color: var(--accent); }
 .verbs th.group.past, .verbs th.group.future { border-bottom-color: var(--line); }
-.verbs td { font-size: 18px; padding-right: 18px; }
+.verbs td { font-size: var(--text-m); padding-right: 18px; }
 .verbs td.p { background: color-mix(in srgb, var(--warn-soft) 45%, transparent); }
 .verbs td.now { font-weight: 600; }
-.verbs td .star { color: var(--accent); font-family: var(--body); font-size: 13px; margin-left: 4px; }
-.verbs td.gloss { font-family: var(--body); font-size: 14px; color: var(--muted); white-space: normal; min-width: 180px; padding-top: 8px; }
-.verbs td .also { display: block; font-size: 13px; }
-#more { align-self: flex-start; font: 600 14px var(--body); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.verbs td .star { color: var(--accent); font-family: var(--body); font-size: var(--text-s); margin-left: 4px; }
+.verbs td.gloss { font-family: var(--body); font-size: var(--text-s); color: var(--muted); white-space: normal; min-width: 180px; }
+.verbs td .also { display: block; font-size: var(--text-xs); }
+#more { align-self: flex-start; font: 600 var(--text-s) var(--body); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: var(--radius-full); padding: 6px 14px; cursor: pointer; }
 </style>
 </head>
 <body>

@@ -11,7 +11,8 @@ body:has(.app-bar) .md-footer { display: none; }
 
 body:has(.app-bar) .md-grid { max-width: none; margin: 0; }
 body:has(.app-bar) .md-main__inner { margin: 0; }
-body:has(.app-bar) .md-content__inner { margin: 0; padding: 0; }
+/* !important: on wide screens Material leaves a gap here for its menu, though it's hidden */
+body:has(.app-bar) .md-content__inner { margin: 0 !important; padding: 0; }
 body:has(.app-bar) .md-content__inner::before { display: none; }
 body:has(.app-bar) .md-typeset iframe.drill-frame { margin: 0; border-radius: 0; }
 
@@ -36,9 +37,9 @@ body:has(.app-bar) .md-typeset iframe.drill-frame { margin: 0; border-radius: 0;
   display: flex;
   align-items: center;
   padding: 6px 8px 6px 2px;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   color: var(--accent);
-  font-size: 15px;
+  font-size: var(--text-s);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -51,7 +52,7 @@ body:has(.app-bar) .md-typeset iframe.drill-frame { margin: 0; border-radius: 0;
   margin: 0 0 0 4px;
   overflow: hidden;
   color: var(--ink);
-  font-size: 17px;
+  font-size: var(--text-m);
   font-weight: 600;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -65,7 +66,7 @@ body:has(.app-bar) .md-typeset iframe.drill-frame { margin: 0; border-radius: 0;
   display: flex;
   padding: 8px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -99,11 +100,11 @@ body[data-md-color-scheme="slate"] .app-bar__to-light { display: flex !important
   padding: 4px 18px;
   overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-l);
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
-  font: 400 15px/1.5 var(--gn-body);
+  font: 400 var(--text-m)/1.5 var(--gn-body);
 }
 .app-about h1 { display: none; }
 .app-about p { margin: 12px 0; }
@@ -117,13 +118,14 @@ body[data-md-color-scheme="slate"] .app-bar__to-light { display: flex !important
   margin: 0 auto;
   padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
   font-family: var(--gn-body);
+  font-size: var(--text-m);  /* not Material's, which grows on very wide windows; the apps don't */
 }
 /* The bar has the title */
 .md-typeset .app-content h1 { display: none; }
 .md-typeset .app-content h2 {
   margin: 36px 0 8px;
   color: var(--muted);
-  font: 600 12px/1.4 var(--gn-body);
+  font: 600 var(--text-xs)/1.4 var(--gn-body);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -141,16 +143,16 @@ body[data-md-color-scheme="slate"] .app-bar__to-light { display: flex !important
   align-content: center;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-l);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
 }
 .md-typeset a.app-card:hover,
 .md-typeset a.app-card:focus-visible { border-color: var(--accent); outline: none; }
-.app-card img { grid-row: span 2; width: 52px; height: 52px; border-radius: 12px; }
-.app-card__name { font-size: 18px; font-weight: 600; }
-.app-card__text { grid-column: 2; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.app-card img { grid-row: span 2; width: 52px; height: 52px; border-radius: var(--radius-l); }
+.app-card__name { font-size: var(--text-l); font-weight: 600; }
+.app-card__text { grid-column: 2; color: var(--muted); font-size: var(--text-s); line-height: 1.45; }
 /* Drill cards have no icon */
 .app-cards--drills .app-card { grid-template-columns: 1fr; }
 .app-cards--drills .app-card__text { grid-column: 1; }
@@ -163,10 +165,10 @@ body[data-md-color-scheme="slate"] .app-bar__to-light { display: flex !important
   padding: 20px max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 .md-typeset .build-stamp, .md-copyright .build-stamp {
-  font-family: var(--gn-body); font-size: 12px; color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums;
+  font-family: var(--gn-body); font-size: var(--text-xs); color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums;
 }
 .md-typeset .build-stamp:hover, .md-copyright .build-stamp:hover { color: var(--accent); text-decoration: underline; }
 .md-copyright .build-stamp { display: block; }
-.md-typeset .app-build__repo { display: flex; padding: 6px; border-radius: 8px; color: var(--muted); }
+.md-typeset .app-build__repo { display: flex; padding: 6px; border-radius: var(--radius-s); color: var(--muted); }
 .md-typeset .app-build__repo:hover { color: var(--ink); background: var(--accent-soft); }
 .app-build__repo svg { width: 22px; height: 22px; fill: currentColor; }

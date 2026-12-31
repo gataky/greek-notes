@@ -12,7 +12,7 @@ docs/                   the site
   dictionary/           index.md (full-page), manifest
   apps/                 standalone HTML apps, embedded by the pages above
   javascripts/          all JS: site-wide scripts (listed in mkdocs.yml) and the apps' modules
-  stylesheets/          all CSS; theme.css holds every colour
+  stylesheets/          all CSS; theme.css holds every colour, text size and corner
   data/                 JSON the apps fetch, and the gzipped dictionary (downloaded, not in git)
   vendor/               sql.js/, d3/ (d3 and d3-sankey), vendored for offline use
   fonts/, icons/        self-hosted Greek font subsets, app icons
@@ -69,6 +69,9 @@ make dump               # print every verb's conjugation, for review
   - Every app in `docs/apps/` links `theme.css` first. The site loads it through `extra_css`, where it also sets Material's `--md-*` colours.
   - `theme-color` in the manifests and `main.html` repeats `--bg`. `pwa.js` keeps the phone's bars in step with light/dark and the colour theme.
   - Apps get dark tokens under both `prefers-color-scheme` and `[data-theme="dark"]`; site pages under `[data-md-color-scheme="slate"]`.
+- **Text sizes and corners** also live only in `theme.css`: `--text-xs` to `--text-3xl` and `--radius-xs`, `-s`, `-l`, `-full`, each with a comment on its use. Elsewhere, use one of them (or `em`, relative to the text around it).
+  - `tests/test_sizes.js` fails on any other size or corner in `docs/stylesheets`, `docs/apps`, `docs/javascripts` and `overrides`.
+  - The same step looks the same size in Greek and in English, so don't make Greek bigger to match.
 - **Colour themes** (`palette.js`) are `data-palette` on `<html>`, none for the default.
   - `scripts/build_themes.py` holds every theme's colours, and writes them between the `BEGIN THEMES` markers in `theme.css` and `palette.js`. Change colours there, never in the generated part.
   - The script also fixes contrast: text and pills need 4.5:1, part-of-speech bars 3:1, `--line` 1.7:1.
@@ -76,7 +79,7 @@ make dump               # print every verb's conjugation, for review
   - `overrides/main.html` sets the theme from localStorage before the page draws. The manifests and icons keep the default's colours.
 - **Greek font picker** (`greek-font.js`, `FONTS`): a choice registers the font's Greek subset as "Chosen Greek".
   - **Every font stack starts with `"Chosen Greek"`**, and every app loads `greek-font.js`. Until a choice is made, no such font exists and the stacks fall through to their own fonts.
-  - The default Greek font is GFS Neohellenic. Where Greek and English mix, it's the self-hosted Greek-only subset "Greek Neohellenic" (`docs/fonts/`, `size-adjust: 124%`), so Latin falls through to Commissioner. The apps' `--display` uses Google's full GFS Neohellenic.
+  - The default Greek font is GFS Neohellenic, always as the self-hosted Greek-only subset "Greek Neohellenic" (`docs/fonts/`, `size-adjust: 124%`), so other letters fall through to Commissioner. `theme.css` defines it and the two stacks, `--display` (Greek) and `--body`; the site pages' `--gn-greek` and `--gn-body` are the same two.
 - **Theme and font choices reach the app frames.** The page passes a new colour theme or font into its frames, and `drill-frame.js` passes them into frames that load later. The pickers share `pickers.css` (`.picker*`).
 - **Tables** on note pages (`tables.css`) match the verb grid (`verb-grid.css`); keep the two looking alike.
   - Plain Markdown tables need no markup: `tables.js` marks Greek cells `lang="el"`, and the other cells are muted as glosses. Bold in a Greek cell shows in the accent colour.

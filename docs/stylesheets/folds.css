@@ -4,7 +4,7 @@
 .md-typeset details {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.7rem;
+  border-radius: var(--radius-l);
   box-shadow: none;
   color: var(--ink);
   font-size: inherit;
@@ -16,7 +16,7 @@
 /* [dir] matches the weight of Material's own rule, which leaves room for its icon */
 [dir] .md-typeset summary {
   background: none;
-  border-radius: 0.7rem;
+  border-radius: var(--radius-l);
   font-weight: 600;
   margin: 0 -1rem;
   min-height: 0;
@@ -26,7 +26,7 @@
 .md-typeset summary::after { color: var(--muted); right: 0.9rem; top: 0.75rem; }
 [dir] .md-typeset details[open] > summary {
   border-bottom: 1px solid var(--line);
-  border-radius: 0.7rem 0.7rem 0 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
 }
 
 /* The fold is already a card, so a table in it isn't a second one */

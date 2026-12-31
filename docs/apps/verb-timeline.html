@@ -15,8 +15,8 @@
 /* The aspects, as on the verb grid and the aspect forks: continuous the accent, simple the warm
    colour. A dot is the simple aspect (one finished event), a line the continuous (ongoing). */
 .mark { display: inline-block; vertical-align: middle; flex: none; }
-.mark.simple { width: 12px; height: 12px; border-radius: 50%; background: var(--warn); }
-.mark.continuous { width: 26px; height: 5px; border-radius: 3px; background: var(--accent); }
+.mark.simple { width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--warn); }
+.mark.continuous { width: 26px; height: 5px; border-radius: var(--radius-xs); background: var(--accent); }
 
 /* The timeline: past, now and future, each a group of slots, the asked one filled in its
    aspect's colour and the others faint */
@@ -24,49 +24,49 @@
 .strip { display: flex; align-items: flex-start; gap: 14px; }
 .strip .seg { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .strip .slots { display: flex; gap: 5px; }
-.strip .tick { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.strip .slot { width: 50px; height: 30px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.strip .tick { font-size: var(--text-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.strip .slot { width: 50px; height: 30px; border: 1.5px solid var(--line); border-radius: var(--radius-s); background: var(--bg); display: flex; align-items: center; justify-content: center; }
 .strip .slot .mark { opacity: .4; }
 .strip .slot.on .mark { opacity: 1; }
 .strip .slot.on.simple { border-color: var(--warn); background: var(--warn-soft); }
 .strip .slot.on.continuous { border-color: var(--accent); background: var(--accent-soft); }
 .strip .seg.now .slot { border-style: dashed; }
 .strip .seg.now .slot.on { border-style: solid; }
-.cell-name { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.cell-name { font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .cell-name.simple { color: var(--warn); }
 .cell-name.continuous { color: var(--accent); }
 
 /* The person: one figure or two, and the pronoun */
 .who { display: inline-flex; align-items: center; gap: 6px; }
 .who svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
-.who .num { font-size: .62em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; }
+.who .num { font-size: .62em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: var(--radius-full); }
 .english .who { color: var(--accent); font-weight: 600; }
-.prompt .verbline { font-size: 15px; color: var(--muted); margin: 0; }
-.prompt .verbline .g { font-size: 19px; color: var(--ink); }
+.prompt .verbline { font-size: var(--text-m); color: var(--muted); margin: 0; }
+.prompt .verbline .g { font-size: var(--text-l); color: var(--ink); }
 
 /* The panel is a .wrap too; without a width its auto margins size it to the grid, not the screen */
 #panel-drill { width: 100%; }
 .card > *, .reveal > *, .prompt > * { min-width: 0; }
 .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.choice { font-size: 26px; overflow-wrap: anywhere; }
+.choice { overflow-wrap: anywhere; }
 
 /* The verb's grid: tap a cell, then it fills with the forms */
 .grid-wrap { overflow-x: auto; }
 table.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; }
-.vgrid th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 4px; text-align: center; vertical-align: bottom; }
+.vgrid th { font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 4px 4px; text-align: center; vertical-align: bottom; }
 .vgrid th .mark { display: block; margin: 0 auto 6px; }
 .vgrid th.simple { color: var(--warn); }
 .vgrid th.continuous { color: var(--accent); }
-.vgrid td.p { font-size: 14px; color: var(--muted); white-space: nowrap; padding-right: 6px; position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.vgrid td.p { font-size: var(--text-s); color: var(--muted); white-space: nowrap; padding-right: 6px; position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .vgrid td.p .who { gap: 5px; }
 .vgrid td.p svg { width: 16px; height: 16px; }
-.vgrid td.p .num { font-size: 10px; padding: 0 5px; }
+.vgrid td.p .num { font-size: var(--text-xs); padding: 0 5px; }
 .vgrid td.f { padding: 0; }
-.vgrid .spot { appearance: none; width: 100%; min-width: 56px; min-height: 40px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg);
-  color: var(--ink); font: 400 18px var(--display); padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+.vgrid .spot { appearance: none; width: 100%; min-width: 56px; min-height: 40px; border: 1.5px solid var(--line); border-radius: var(--radius-s); background: var(--bg);
+  color: var(--ink); font: 400 var(--text-l) var(--display); padding: 6px 8px; cursor: pointer; white-space: nowrap; }
 .vgrid .spot:hover:not(:disabled) { border-color: var(--accent); }
 .vgrid .spot:disabled { cursor: default; }
-.vgrid .spot.filled { font-size: 16px; padding: 6px 5px; min-height: 36px; }
+.vgrid .spot.filled { font-size: var(--text-m); padding: 6px 5px; min-height: 36px; }
 .vgrid td.simple .spot.filled { background: color-mix(in srgb, var(--warn-soft) 45%, var(--bg)); }
 .vgrid .spot.asked { outline: 2px solid var(--ink); outline-offset: 1px; }
 .vgrid .spot.right { border-color: var(--good); background: var(--good-soft); }
@@ -76,18 +76,18 @@ table.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; }
 /* The timeline tab */
 .legend { display: grid; grid-template-columns: 36px 1fr; gap: 10px 14px; align-items: center; margin: 0; }
 .legend dt { display: flex; justify-content: center; }
-.legend dd { margin: 0; font-size: 15px; }
+.legend dd { margin: 0; font-size: var(--text-m); }
 .weeks { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .weeks li { display: flex; flex-direction: column; gap: 2px; }
-.weeks .wk { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.weeks .wk { font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .weeks li.now .wk { color: var(--accent); }
 .weeks li.later { opacity: .5; }
-.weeks .vs { font-family: var(--display); font-size: 18px; }
+.weeks .vs { font-family: var(--display); font-size: var(--text-l); }
 .slip { grid-template-columns: auto 1fr 1fr; }
 .slip .rl { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 480px) {
-  .choice { font-size: 20px; padding: 12px 6px; }
-  .vgrid .spot { font-size: 16px; min-width: 44px; padding: 6px 4px; }
+  .choice { font-size: var(--text-l); padding: 12px 6px; }
+  .vgrid .spot { font-size: var(--text-m); min-width: 44px; padding: 6px 4px; }
   .strip .slot { width: 36px; }
 }
 </style>
@@ -398,7 +398,7 @@ function finish(result, wrong) {
   const right = item.dir === "grid" ? item.places : [{ cell: item.cell, person: item.person }];
   $("grid").hidden = true;
   $("revealGrid").innerHTML = gridHTML(item.verb, { filled: true, right, wrong, asked: { cell: item.cell, person: item.person } })
-    + `<p class="help" style="margin:10px 0 0;font-size:14px"><a href="${tablesHref(item.verb.greek)}" target="_top" style="color:var(--accent)">All of ${K.esc(item.verb.greek)}'s forms</a></p>`;
+    + `<p class="help" style="margin:10px 0 0;font-size:var(--text-s)"><a href="${tablesHref(item.verb.greek)}" target="_top" style="color:var(--accent)">All of ${K.esc(item.verb.greek)}'s forms</a></p>`;
   $("reveal").hidden = false;
   $("show").disabled = true; $("next").disabled = false;
   K.focus($("next"));
